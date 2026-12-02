@@ -32,7 +32,12 @@
 }
 
 *{ box-sizing: border-box; }
-html{ scroll-behavior: smooth; }
+html{
+  scroll-behavior: smooth;
+  /* o menu fica fixo no topo (.nav é sticky) — sem isso, um link com
+     "#âncora" rola o alvo pra debaixo dele, escondendo o título */
+  scroll-padding-top: 90px;
+}
 
 body{
   margin:0;
@@ -212,12 +217,19 @@ hr.rule{ border: none; border-top: 1px solid var(--line); margin: 0; }
   display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px;
   font-size: 0.82rem; color: var(--ink-soft);
 }
+@media (max-width: 640px){
+  /* com "space-between" + flex-wrap, a última linha do grid espalhava as
+     colunas igual às de cima, desalinhando tudo — em coluna única não tem
+     esse problema */
+  .footer-grid{ flex-direction: column; gap: 24px; }
+}
 
 /* =========================================================
    HERO (shared pattern, per-page variants)
    ========================================================= */
 .hero{
-  padding: clamp(28px, 4vw, 44px) 0 clamp(32px, 4vw, 48px);
+  padding-top: clamp(28px, 4vw, 44px);
+  padding-bottom: clamp(32px, 4vw, 48px);
   display:grid; grid-template-columns: 1fr 0.92fr; gap: clamp(28px,4vw,56px);
   align-items:center;
   min-height: 0;
