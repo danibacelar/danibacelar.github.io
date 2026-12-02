@@ -96,23 +96,27 @@ export async function cadastrar(
   nomeResponsavel: string,
   email: string,
   senha: string
-): Promise<{ ok: boolean; erro?: string }> {
+): Promise<{ ok: boolean; erro?: string; precisaConfirmarEmail?: boolean }> {
   if (!nomeResponsavel.trim()) return { ok: false, erro: "Digite seu nome." };
 
   const supabase = createClient();
   const { data, error } = await supabase.auth.signUp({
     email: email.trim(),
     password: senha,
-    options: { data: { nome: nomeResponsavel.trim() } },
+    options: {
+      data: { nome: nomeResponsavel.trim() },
+      // mesma página que trata o retorno do login com Google — serve
+      // igualmente bem pra confirmar e-mail (claim de aparelho + /pais)
+      emailRedirectTo: `${window.location.origin}/login/google-callback`,
+    },
   });
 
   if (error) return { ok: false, erro: traduzirErroAuth(error.message) };
+
+  // Com "Confirm email" ligado no Supabase, a conta já é criada mas sem
+  // sessão ativa até a pessoa clicar no link de confirmação por e-mail.
   if (!data.session || !data.user) {
-    return {
-      ok: false,
-      erro:
-        "Conta criada, mas a confirmação de e-mail está ligada no Supabase. Desligue \"Confirm email\" em Authentication → Providers → Email e tente entrar de novo.",
-    };
+    return { ok: true, precisaConfirmarEmail: true };
   }
 
   await reivindicarAparelho(data.user.id);

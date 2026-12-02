@@ -35,6 +35,7 @@ export default function LoginPage() {
   const [carregando, setCarregando] = useState(false);
   const [aceitouTermos, setAceitouTermos] = useState(false);
   const [linkEnviado, setLinkEnviado] = useState(false);
+  const [cadastroPendente, setCadastroPendente] = useState(false);
 
   useEffect(() => {
     if (new URLSearchParams(window.location.search).get("modo") === "criar") {
@@ -54,7 +55,11 @@ export default function LoginPage() {
     setCarregando(false);
     if (resultado.ok) {
       setErro(null);
-      router.push("/pais");
+      if ("precisaConfirmarEmail" in resultado && resultado.precisaConfirmarEmail) {
+        setCadastroPendente(true);
+      } else {
+        router.push("/pais");
+      }
     } else {
       setErro(resultado.erro ?? "Não foi possível entrar.");
     }
@@ -165,6 +170,11 @@ export default function LoginPage() {
                     </form>
                   </>
                 )
+              ) : cadastroPendente ? (
+                <p style={{ margin: 0 }}>
+                  Conta criada! Enviamos um link de confirmação para o seu
+                  e-mail — clique nele para começar a usar sua conta.
+                </p>
               ) : (
                 <>
                   <h3 style={{ marginBottom: 16 }}>
@@ -256,6 +266,7 @@ export default function LoginPage() {
                             setModo("esqueci");
                             setErro(null);
                             setLinkEnviado(false);
+                            setCadastroPendente(false);
                           }}
                         >
                           Esqueci minha senha
@@ -312,6 +323,7 @@ export default function LoginPage() {
                         setModo("entrar");
                         setErro(null);
                         setLinkEnviado(false);
+                        setCadastroPendente(false);
                       }}
                     >
                       Entrar
@@ -327,6 +339,7 @@ export default function LoginPage() {
                       onClick={() => {
                         setModo("criar");
                         setErro(null);
+                        setCadastroPendente(false);
                       }}
                     >
                       Criar conta
@@ -342,6 +355,7 @@ export default function LoginPage() {
                       onClick={() => {
                         setModo("entrar");
                         setErro(null);
+                        setCadastroPendente(false);
                       }}
                     >
                       Entrar
