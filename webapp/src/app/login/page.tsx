@@ -5,7 +5,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import Nav from "../components/Nav";
 import Footer from "../components/Footer";
 import VoltarInicio from "../components/VoltarInicio";
-import { cadastrar, login, pedirRedefinicaoSenha } from "../lib/auth";
+import { cadastrar, login, loginComGoogle, pedirRedefinicaoSenha } from "../lib/auth";
 
 function AvisoOutroAparelho() {
   const searchParams = useSearchParams();
@@ -57,6 +57,16 @@ export default function LoginPage() {
       router.push("/pais");
     } else {
       setErro(resultado.erro ?? "Não foi possível entrar.");
+    }
+  }
+
+  async function handleGoogle() {
+    setErro(null);
+    setCarregando(true);
+    const resultado = await loginComGoogle();
+    if (!resultado.ok) {
+      setCarregando(false);
+      setErro(resultado.erro ?? "Não foi possível continuar com o Google.");
     }
   }
 
@@ -160,6 +170,49 @@ export default function LoginPage() {
                   <h3 style={{ marginBottom: 16 }}>
                     {modo === "entrar" ? "Entrar" : "Criar minha conta"}
                   </h3>
+                  <button
+                    type="button"
+                    onClick={handleGoogle}
+                    disabled={carregando}
+                    style={{
+                      width: "100%",
+                      display: "flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      gap: 10,
+                      padding: "11px 16px",
+                      marginBottom: 18,
+                      borderRadius: "var(--radius-sm, 10px)",
+                      border: "1px solid #d8dde1",
+                      background: "#fff",
+                      color: "#3c4043",
+                      fontWeight: 600,
+                      fontSize: "0.95rem",
+                      cursor: carregando ? "default" : "pointer",
+                    }}
+                  >
+                    <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true">
+                      <path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.9 29.3 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.1 8 3l5.7-5.7C34.6 6.1 29.6 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.7-.4-3.5z" />
+                      <path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.6 16 19 13 24 13c3.1 0 5.8 1.1 8 3l5.7-5.7C34.6 6.1 29.6 4 24 4 16.3 4 9.7 8.3 6.3 14.7z" />
+                      <path fill="#4CAF50" d="M24 44c5.5 0 10.5-2.1 14.2-5.6l-6.6-5.6C29.6 34.7 27 35.6 24 35.6c-5.3 0-9.7-3.1-11.3-7.7l-6.6 5.1C9.6 39.7 16.3 44 24 44z" />
+                      <path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.3-2.3 4.2-4.3 5.6l6.6 5.6C40.4 36.8 44 31 44 24c0-1.3-.1-2.7-.4-3.5z" />
+                    </svg>
+                    Continuar com o Google
+                  </button>
+                  <div
+                    style={{
+                      display: "flex",
+                      alignItems: "center",
+                      gap: 12,
+                      marginBottom: 18,
+                      color: "var(--ink-light, #7a8788)",
+                      fontSize: "0.85rem",
+                    }}
+                  >
+                    <span style={{ flex: 1, height: 1, background: "#e3e7e8" }} />
+                    ou
+                    <span style={{ flex: 1, height: 1, background: "#e3e7e8" }} />
+                  </div>
                   <form onSubmit={handleSubmit}>
                     {modo === "criar" && (
                       <div className="field">

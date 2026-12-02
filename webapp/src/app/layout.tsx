@@ -17,6 +17,9 @@ import "./site-components.css";
 export const metadata: Metadata = {
   title: "Mrs. Dani — Jogos (novo site)",
   description: "Nova versão do site, com login e créditos de verdade.",
+  other: {
+    google: "notranslate",
+  },
 };
 
 export default function RootLayout({
@@ -25,7 +28,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="pt-BR">
+    <html lang="pt-BR" translate="no" className="notranslate">
       <body>{children}</body>
     </html>
   );

@@ -156,6 +156,28 @@ export async function redefinirSenha(
   return { ok: true };
 }
 
+export async function loginComGoogle(): Promise<{ ok: boolean; erro?: string }> {
+  const supabase = createClient();
+  const { error } = await supabase.auth.signInWithOAuth({
+    provider: "google",
+    options: { redirectTo: `${window.location.origin}/login/google-callback` },
+  });
+  if (error) return { ok: false, erro: traduzirErroAuth(error.message) };
+  return { ok: true };
+}
+
+// Chamado pela página /login/google-callback assim que o Google devolve o
+// usuário pro site — reivindica este aparelho igual login()/cadastrar() já
+// fazem, já que o login via Google não passa por nenhuma dessas funções.
+export async function concluirLoginOAuth(): Promise<{ ok: boolean }> {
+  const supabase = createClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+  if (user) await reivindicarAparelho(user.id);
+  return { ok: !!user };
+}
+
 export async function logout() {
   const supabase = createClient();
   await supabase.auth.signOut();
