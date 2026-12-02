@@ -1,37 +1,38 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import type { Game } from "../data/games";
 
 const FILTER_GROUPS = [
   {
     label: "Ano escolar",
     group: "grade",
     options: [
-      { value: "3", label: "3º ano" },
-      { value: "4", label: "4º ano" },
-      { value: "5", label: "5º ano" },
-      { value: "8", label: "8º ano" },
+      { value: "3º ano", label: "3º ano" },
+      { value: "4º ano", label: "4º ano" },
+      { value: "5º ano", label: "5º ano" },
+      { value: "8º ano", label: "8º ano" },
     ],
   },
   {
     label: "Habilidade",
     group: "skill",
     options: [
-      { value: "Bilingual", label: "Bilíngue" },
-      { value: "Grammar", label: "Gramática" },
-      { value: "Vocabulary", label: "Vocabulário" },
-      { value: "Reading", label: "Leitura" },
-      { value: "Writing", label: "Escrita" },
-      { value: "Listening", label: "Escuta" },
+      { value: "Bilíngue", label: "Bilíngue" },
+      { value: "Gramática", label: "Gramática" },
+      { value: "Vocabulário", label: "Vocabulário" },
+      { value: "Leitura", label: "Leitura" },
+      { value: "Escrita", label: "Escrita" },
+      { value: "Escuta", label: "Escuta" },
     ],
   },
   {
     label: "Dificuldade",
     group: "difficulty",
     options: [
-      { value: "Beginner", label: "Iniciante" },
-      { value: "Intermediate", label: "Intermediário" },
-      { value: "Advanced", label: "Avançado" },
+      { value: "Iniciante", label: "Iniciante" },
+      { value: "Intermediário", label: "Intermediário" },
+      { value: "Avançado", label: "Avançado" },
     ],
   },
 ] as const;
@@ -48,9 +49,16 @@ function rotuloDaOpcao(group: GroupId, value: string): string {
   return grupo?.options.find((o) => o.value === value)?.label ?? value;
 }
 
-export default function SearchAndFilters({ resultCount }: { resultCount: number }) {
+export default function SearchAndFilters({
+  games,
+  onResult,
+}: {
+  games: Game[];
+  onResult: (filtrados: Game[]) => void;
+}) {
   const [openGroup, setOpenGroup] = useState<string | null>(null);
   const [selected, setSelected] = useState<Selected>(novoVazio);
+  const [busca, setBusca] = useState("");
 
   // Clicar fora de um filtro aberto fecha ele.
   useEffect(() => {
@@ -76,6 +84,7 @@ export default function SearchAndFilters({ resultCount }: { resultCount: number 
 
   function limparTudo() {
     setSelected(novoVazio());
+    setBusca("");
   }
 
   const chips = FILTER_GROUPS.flatMap((grupo) =>
@@ -86,6 +95,28 @@ export default function SearchAndFilters({ resultCount }: { resultCount: number 
     }))
   );
 
+  const filtrados = useMemo(() => {
+    const texto = busca.trim().toLowerCase();
+    return games.filter((game) => {
+      if (texto && !game.title.toLowerCase().includes(texto)) return false;
+      if (selected.grade.size > 0 && !(game.grade && selected.grade.has(game.grade))) {
+        return false;
+      }
+      if (selected.skill.size > 0 && !game.skills.some((s) => selected.skill.has(s))) {
+        return false;
+      }
+      if (selected.difficulty.size > 0 && !selected.difficulty.has(game.difficulty)) {
+        return false;
+      }
+      return true;
+    });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [games, busca, selected.grade, selected.skill, selected.difficulty]);
+
+  useEffect(() => {
+    onResult(filtrados);
+  }, [filtrados, onResult]);
+
   return (
     <>
       <div className="search-bar">
@@ -94,6 +125,8 @@ export default function SearchAndFilters({ resultCount }: { resultCount: number 
           className="search-input"
           placeholder="Digite um nome..."
           aria-label="Buscar jogo pelo nome"
+          value={busca}
+          onChange={(event) => setBusca(event.target.value)}
         />
         <button className="search-btn" type="button">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -144,8 +177,16 @@ export default function SearchAndFilters({ resultCount }: { resultCount: number 
         })}
       </div>
 
-      <div className="active-filters-row" hidden={chips.length === 0}>
+      <div className="active-filters-row" hidden={chips.length === 0 && !busca}>
         <div className="filter-chips">
+          {busca && (
+            <span className="filter-chip">
+              &quot;{busca}&quot;
+              <button type="button" aria-label="Remover busca" onClick={() => setBusca("")}>
+                &times;
+              </button>
+            </span>
+          )}
           {chips.map((chip) => (
             <span className="filter-chip" key={`${chip.group}-${chip.value}`}>
               {chip.label}
@@ -165,7 +206,7 @@ export default function SearchAndFilters({ resultCount }: { resultCount: number 
       </div>
 
       <div className="library-results-head" style={{ marginTop: 24 }}>
-        <span className="library-count">{resultCount} atividades</span>
+        <span className="library-count">{filtrados.length} atividades</span>
       </div>
     </>
   );

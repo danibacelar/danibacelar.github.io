@@ -135,6 +135,27 @@ export async function login(
   return { ok: true };
 }
 
+export async function pedirRedefinicaoSenha(
+  email: string
+): Promise<{ ok: boolean; erro?: string }> {
+  const supabase = createClient();
+  const { error } = await supabase.auth.resetPasswordForEmail(email.trim(), {
+    redirectTo: `${window.location.origin}/login/redefinir-senha`,
+  });
+  if (error) return { ok: false, erro: traduzirErroAuth(error.message) };
+  return { ok: true };
+}
+
+export async function redefinirSenha(
+  novaSenha: string
+): Promise<{ ok: boolean; erro?: string }> {
+  const supabase = createClient();
+  const { data, error } = await supabase.auth.updateUser({ password: novaSenha });
+  if (error) return { ok: false, erro: traduzirErroAuth(error.message) };
+  if (data.user) await reivindicarAparelho(data.user.id);
+  return { ok: true };
+}
+
 export async function logout() {
   const supabase = createClient();
   await supabase.auth.signOut();

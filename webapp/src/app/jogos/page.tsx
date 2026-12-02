@@ -6,11 +6,12 @@ import Footer from "../components/Footer";
 import VoltarInicio from "../components/VoltarInicio";
 import GameCard from "../components/GameCard";
 import SearchAndFilters from "../components/SearchAndFilters";
-import { GAMES } from "../data/games";
+import { GAMES, type Game } from "../data/games";
 import { getSession, type Session } from "../lib/auth";
 
 export default function TodosOsJogosPage() {
   const [session, setSession] = useState<Session | null | undefined>(undefined);
+  const [jogosFiltrados, setJogosFiltrados] = useState<Game[]>(GAMES);
 
   useEffect(() => {
     getSession().then(setSession);
@@ -40,7 +41,7 @@ export default function TodosOsJogosPage() {
 
       <section className="section" style={{ paddingTop: 16 }}>
         <div className="wrap">
-          <SearchAndFilters resultCount={GAMES.length} />
+          <SearchAndFilters games={GAMES} onResult={setJogosFiltrados} />
 
           <div className="prototype-note" style={{ marginTop: 24 }}>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
@@ -50,17 +51,20 @@ export default function TodosOsJogosPage() {
             <span>
               Teste — com créditos suficientes, &quot;Comprar&quot; desconta
               do saldo da conta (já salvo de verdade) e libera o jogo por 30
-              dias. A busca e os filtros ainda não filtram de verdade.
+              dias.
             </span>
           </div>
 
           <div className="game-grid" style={{ marginTop: 24 }}>
             {session === undefined
               ? null
-              : GAMES.map((game) => (
+              : jogosFiltrados.map((game) => (
                   <GameCard game={game} session={session} onChange={refresh} key={game.slug} />
                 ))}
           </div>
+          {session !== undefined && jogosFiltrados.length === 0 && (
+            <p style={{ marginTop: 24 }}>Nenhum jogo encontrado com esses filtros.</p>
+          )}
         </div>
       </section>
 

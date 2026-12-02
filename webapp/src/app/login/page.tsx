@@ -5,7 +5,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import Nav from "../components/Nav";
 import Footer from "../components/Footer";
 import VoltarInicio from "../components/VoltarInicio";
-import { cadastrar, login } from "../lib/auth";
+import { cadastrar, login, pedirRedefinicaoSenha } from "../lib/auth";
 
 function AvisoOutroAparelho() {
   const searchParams = useSearchParams();
@@ -27,13 +27,14 @@ function AvisoOutroAparelho() {
 
 export default function LoginPage() {
   const router = useRouter();
-  const [modo, setModo] = useState<"entrar" | "criar">("entrar");
+  const [modo, setModo] = useState<"entrar" | "criar" | "esqueci">("entrar");
   const [nomeResponsavel, setNomeResponsavel] = useState("");
   const [email, setEmail] = useState("");
   const [senha, setSenha] = useState("");
   const [erro, setErro] = useState<string | null>(null);
   const [carregando, setCarregando] = useState(false);
   const [aceitouTermos, setAceitouTermos] = useState(false);
+  const [linkEnviado, setLinkEnviado] = useState(false);
 
   useEffect(() => {
     if (new URLSearchParams(window.location.search).get("modo") === "criar") {
@@ -59,6 +60,19 @@ export default function LoginPage() {
     }
   }
 
+  async function handleEsqueciSenha(event: React.FormEvent) {
+    event.preventDefault();
+    setCarregando(true);
+    const resultado = await pedirRedefinicaoSenha(email);
+    setCarregando(false);
+    if (resultado.ok) {
+      setErro(null);
+      setLinkEnviado(true);
+    } else {
+      setErro(resultado.erro ?? "Não foi possível enviar o link.");
+    }
+  }
+
   return (
     <>
       <Nav variant="login" />
@@ -68,7 +82,7 @@ export default function LoginPage() {
         <div className="wrap">
           <div style={{ maxWidth: 640, margin: "0 auto" }}>
             <h1 style={{ fontSize: "2rem", marginBottom: 8 }} className="center">
-              {modo === "criar" ? "Criar conta" : "Entrar"}
+              {modo === "criar" ? "Criar conta" : modo === "esqueci" ? "Esqueci minha senha" : "Entrar"}
             </h1>
             {modo === "criar" && (
               <p className="center" style={{ marginBottom: 20 }}>
@@ -102,80 +116,155 @@ export default function LoginPage() {
             }}
           >
             <div className="callout">
-              <h3 style={{ marginBottom: 16 }}>
-                {modo === "entrar" ? "Entrar" : "Criar minha conta"}
-              </h3>
-              <form onSubmit={handleSubmit}>
-                {modo === "criar" && (
-                  <div className="field">
-                    <label htmlFor="nomeResponsavel">Seu nome</label>
-                    <input
-                      id="nomeResponsavel"
-                      type="text"
-                      placeholder="Ex: Ana Almeida"
-                      value={nomeResponsavel}
-                      onChange={(event) => setNomeResponsavel(event.target.value)}
-                    />
-                  </div>
-                )}
-                <div className="field">
-                  <label htmlFor="email">E-mail</label>
-                  <input
-                    id="email"
-                    type="email"
-                    placeholder="voce@exemplo.com"
-                    value={email}
-                    onChange={(event) => setEmail(event.target.value)}
-                  />
-                </div>
-                <div className="field">
-                  <label htmlFor="senha">Senha</label>
-                  <input
-                    id="senha"
-                    type="password"
-                    placeholder="••••••••"
-                    value={senha}
-                    onChange={(event) => setSenha(event.target.value)}
-                  />
-                </div>
-                {modo === "criar" && (
-                  <div style={{ marginBottom: 18 }}>
-                    <label
-                      htmlFor="aceitouTermos"
-                      style={{ display: "flex", alignItems: "flex-start", gap: 8, fontWeight: 400 }}
-                    >
+              {modo === "esqueci" ? (
+                linkEnviado ? (
+                  <p style={{ margin: 0 }}>
+                    Se esse e-mail tiver uma conta, enviamos um link para
+                    redefinir a senha. Confira sua caixa de entrada (e o spam).
+                  </p>
+                ) : (
+                  <>
+                    <h3 style={{ marginBottom: 8 }}>Redefinir senha</h3>
+                    <p style={{ marginBottom: 16 }}>
+                      Digite seu e-mail e enviaremos um link para você criar
+                      uma senha nova.
+                    </p>
+                    <form onSubmit={handleEsqueciSenha}>
+                      <div className="field">
+                        <label htmlFor="emailEsqueci">E-mail</label>
+                        <input
+                          id="emailEsqueci"
+                          type="email"
+                          placeholder="voce@exemplo.com"
+                          value={email}
+                          onChange={(event) => setEmail(event.target.value)}
+                        />
+                      </div>
+                      {erro && <p style={{ color: "var(--amber-dark)", marginBottom: 14 }}>{erro}</p>}
+                      <button
+                        type="submit"
+                        className="btn btn-primary"
+                        style={{ width: "100%", justifyContent: "center" }}
+                        disabled={carregando}
+                      >
+                        {carregando ? "Enviando..." : "Enviar link"}
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                          <path d="M5 12h14M13 6l6 6-6 6" />
+                        </svg>
+                      </button>
+                    </form>
+                  </>
+                )
+              ) : (
+                <>
+                  <h3 style={{ marginBottom: 16 }}>
+                    {modo === "entrar" ? "Entrar" : "Criar minha conta"}
+                  </h3>
+                  <form onSubmit={handleSubmit}>
+                    {modo === "criar" && (
+                      <div className="field">
+                        <label htmlFor="nomeResponsavel">Seu nome</label>
+                        <input
+                          id="nomeResponsavel"
+                          type="text"
+                          placeholder="Ex: Ana Almeida"
+                          value={nomeResponsavel}
+                          onChange={(event) => setNomeResponsavel(event.target.value)}
+                        />
+                      </div>
+                    )}
+                    <div className="field">
+                      <label htmlFor="email">E-mail</label>
                       <input
-                        id="aceitouTermos"
-                        type="checkbox"
-                        checked={aceitouTermos}
-                        onChange={(event) => setAceitouTermos(event.target.checked)}
-                        style={{ width: "auto", padding: 0, marginTop: 3, flexShrink: 0 }}
+                        id="email"
+                        type="email"
+                        placeholder="voce@exemplo.com"
+                        value={email}
+                        onChange={(event) => setEmail(event.target.value)}
                       />
-                      <span>
-                        Li e concordo com os{" "}
-                        <a href="/termos" target="_blank" rel="noopener" className="link-inline" style={{ display: "inline" }}>
-                          Termos de Uso
-                        </a>
-                        .
-                      </span>
-                    </label>
-                  </div>
-                )}
-                {erro && <p style={{ color: "var(--amber-dark)", marginBottom: 14 }}>{erro}</p>}
-                <button
-                  type="submit"
-                  className="btn btn-primary"
-                  style={{ width: "100%", justifyContent: "center" }}
-                  disabled={carregando || (modo === "criar" && !aceitouTermos)}
-                >
-                  {carregando ? "Enviando..." : modo === "entrar" ? "Entrar" : "Criar conta"}
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                    <path d="M5 12h14M13 6l6 6-6 6" />
-                  </svg>
-                </button>
-              </form>
+                    </div>
+                    <div className="field">
+                      <label htmlFor="senha">Senha</label>
+                      <input
+                        id="senha"
+                        type="password"
+                        placeholder="••••••••"
+                        value={senha}
+                        onChange={(event) => setSenha(event.target.value)}
+                      />
+                    </div>
+                    {modo === "entrar" && (
+                      <p style={{ marginTop: -10, marginBottom: 16 }}>
+                        <button
+                          type="button"
+                          className="link-inline"
+                          style={{ background: "none", border: "none", cursor: "pointer", padding: 0, display: "inline", fontSize: "0.85rem" }}
+                          onClick={() => {
+                            setModo("esqueci");
+                            setErro(null);
+                            setLinkEnviado(false);
+                          }}
+                        >
+                          Esqueci minha senha
+                        </button>
+                      </p>
+                    )}
+                    {modo === "criar" && (
+                      <div style={{ marginBottom: 18 }}>
+                        <label
+                          htmlFor="aceitouTermos"
+                          style={{ display: "flex", alignItems: "flex-start", gap: 8, fontWeight: 400 }}
+                        >
+                          <input
+                            id="aceitouTermos"
+                            type="checkbox"
+                            checked={aceitouTermos}
+                            onChange={(event) => setAceitouTermos(event.target.checked)}
+                            style={{ width: "auto", padding: 0, marginTop: 3, flexShrink: 0 }}
+                          />
+                          <span>
+                            Li e concordo com os{" "}
+                            <a href="/termos" target="_blank" rel="noopener" className="link-inline" style={{ display: "inline" }}>
+                              Termos de Uso
+                            </a>
+                            .
+                          </span>
+                        </label>
+                      </div>
+                    )}
+                    {erro && <p style={{ color: "var(--amber-dark)", marginBottom: 14 }}>{erro}</p>}
+                    <button
+                      type="submit"
+                      className="btn btn-primary"
+                      style={{ width: "100%", justifyContent: "center" }}
+                      disabled={carregando || (modo === "criar" && !aceitouTermos)}
+                    >
+                      {carregando ? "Enviando..." : modo === "entrar" ? "Entrar" : "Criar conta"}
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                        <path d="M5 12h14M13 6l6 6-6 6" />
+                      </svg>
+                    </button>
+                  </form>
+                </>
+              )}
               <p className="form-note">
-                {modo === "entrar" ? (
+                {modo === "esqueci" ? (
+                  <>
+                    Lembrou a senha?{" "}
+                    <button
+                      type="button"
+                      className="link-inline"
+                      style={{ background: "none", border: "none", cursor: "pointer", padding: 0, display: "inline" }}
+                      onClick={() => {
+                        setModo("entrar");
+                        setErro(null);
+                        setLinkEnviado(false);
+                      }}
+                    >
+                      Entrar
+                    </button>
+                  </>
+                ) : modo === "entrar" ? (
                   <>
                     Ainda não tem uma conta?{" "}
                     <button
