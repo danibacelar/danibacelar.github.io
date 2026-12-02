@@ -190,54 +190,29 @@ export function getCompra(session: Session, slug: string): Compra | undefined {
   return session.jogosComprados.find((c) => c.slug === slug);
 }
 
+// A conferência de crédito suficiente e o desconto acontecem dentro da
+// função comprar_jogo_com_creditos no banco (SECURITY DEFINER), não aqui —
+// de propósito, pra ninguém conseguir liberar um jogo ou mexer nos próprios
+// créditos direto pelo "Inspecionar" do navegador.
 export async function comprarJogo(
   slug: string,
   custo: number
 ): Promise<{ ok: boolean; erro?: string }> {
   const supabase = createClient();
-  const {
-    data: { user },
-  } = await supabase.auth.getUser();
-  if (!user) return { ok: false, erro: "Você precisa entrar primeiro." };
+  const { error } = await supabase.rpc("comprar_jogo_com_creditos", {
+    p_jogo_slug: slug,
+    p_custo: custo,
+  });
 
-  const { data: existente } = await supabase
-    .from("compras")
-    .select("expira_em")
-    .eq("responsavel_id", user.id)
-    .eq("jogo_slug", slug)
-    .maybeSingle();
-
-  if (existente && new Date(existente.expira_em).getTime() > Date.now()) {
-    return { ok: true };
+  if (error) {
+    if (error.message.includes("creditos_insuficientes")) {
+      return { ok: false, erro: "Créditos insuficientes." };
+    }
+    if (error.message.includes("not_authenticated")) {
+      return { ok: false, erro: "Você precisa entrar primeiro." };
+    }
+    return { ok: false, erro: "Não foi possível concluir a compra." };
   }
-
-  const { data: responsavel } = await supabase
-    .from("responsaveis")
-    .select("creditos")
-    .eq("id", user.id)
-    .single();
-
-  if ((responsavel?.creditos ?? 0) < custo) {
-    return { ok: false, erro: "Créditos insuficientes." };
-  }
-
-  const expiraEm = new Date();
-  expiraEm.setDate(expiraEm.getDate() + VALIDADE_DIAS);
-
-  const { error: erroCompra } = await supabase.from("compras").upsert(
-    {
-      responsavel_id: user.id,
-      jogo_slug: slug,
-      expira_em: expiraEm.toISOString(),
-    },
-    { onConflict: "responsavel_id,jogo_slug" }
-  );
-  if (erroCompra) return { ok: false, erro: "Não foi possível concluir a compra." };
-
-  await supabase
-    .from("responsaveis")
-    .update({ creditos: (responsavel?.creditos ?? 0) - custo })
-    .eq("id", user.id);
 
   return { ok: true };
 }
