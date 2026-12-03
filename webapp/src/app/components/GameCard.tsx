@@ -31,6 +31,7 @@ export default function GameCard({
 }) {
   const router = useRouter();
   const [pagandoAvulso, setPagandoAvulso] = useState(false);
+  const [comprando, setComprando] = useState(false);
   const compra = session ? getCompra(session, game.slug) : undefined;
   const valido = estaValido(compra);
   const expirado = !!compra && !valido;
@@ -39,6 +40,8 @@ export default function GameCard({
   const temCreditoSuficiente = creditosDisponiveis >= game.credits;
 
   async function handleComprarComCreditos() {
+    if (comprando) return;
+    setComprando(true);
     const resultado = await comprarJogo(game.slug, game.credits);
     if (resultado.ok) {
       onChange?.();
@@ -86,10 +89,11 @@ export default function GameCard({
       <button
         type="button"
         className="link-inline"
-        style={{ background: "none", border: "none", cursor: "pointer", padding: 0 }}
+        style={{ background: "none", border: "none", cursor: comprando ? "default" : "pointer", padding: 0, opacity: comprando ? 0.6 : 1 }}
         onClick={handleComprarComCreditos}
+        disabled={comprando}
       >
-        {expirado ? "Comprar de novo" : "Comprar"}
+        {comprando ? "Comprando..." : expirado ? "Comprar de novo" : "Comprar"}
         <ArrowIcon />
       </button>
     );

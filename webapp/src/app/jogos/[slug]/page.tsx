@@ -23,6 +23,7 @@ export default function JogoDetalhePage() {
   const router = useRouter();
   const [session, setSession] = useState<Session | null | undefined>(undefined);
   const [pagandoAvulso, setPagandoAvulso] = useState(false);
+  const [comprando, setComprando] = useState(false);
 
   useEffect(() => {
     getSession().then(setSession);
@@ -70,9 +71,15 @@ export default function JogoDetalhePage() {
   const temCreditoSuficiente = creditosDisponiveis >= game.credits;
 
   async function handleComprarComCreditos() {
+    if (comprando) return;
+    setComprando(true);
     const resultado = await comprarJogo(game!.slug, game!.credits);
-    if (resultado.ok) refresh();
-    else router.push(`/creditos?jogo=${game!.slug}`);
+    if (resultado.ok) {
+      refresh();
+      setComprando(false);
+    } else {
+      router.push(`/creditos?jogo=${game!.slug}`);
+    }
   }
 
   function handlePagoAvulso() {
@@ -105,8 +112,8 @@ export default function JogoDetalhePage() {
     );
   } else if (temCreditoSuficiente) {
     acao = (
-      <button type="button" className="btn btn-primary" onClick={handleComprarComCreditos}>
-        {expirado ? "Comprar de novo" : "Comprar"}
+      <button type="button" className="btn btn-primary" onClick={handleComprarComCreditos} disabled={comprando}>
+        {comprando ? "Comprando..." : expirado ? "Comprar de novo" : "Comprar"}
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
           <path d="M5 12h14M13 6l6 6-6 6" />
         </svg>
