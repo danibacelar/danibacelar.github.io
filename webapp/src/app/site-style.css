@@ -29,6 +29,17 @@
   --radius-sm: 6px;
 
   --shadow-card: 0 1px 2px rgba(34,56,58,0.07), 0 8px 24px rgba(34,56,58,0.06);
+
+  /* ---- escala tipográfica (proporção áurea, o limite da sequência de
+     Fibonacci: 3/2, 5/3, 8/5, 13/8... se aproxima de ~1.618) — usada por
+     enquanto só na home; ir migrando as outras páginas aos poucos ---- */
+  --fs-xs:  0.786rem;  /* rótulos pequenos (eyebrow) */
+  --fs-sm:  1rem;      /* corpo de texto */
+  --fs-md:  1.272rem;  /* texto de destaque (lede) */
+  --fs-lg:  1.618rem;  /* h3 / subtítulo de seção */
+  --fs-xl:  2.058rem;  /* h2 / título de seção */
+  --fs-2xl: 2.618rem;  /* h1 em telas pequenas */
+  --fs-3xl: 4.236rem;  /* h1 em telas grandes */
 }
 
 *{ box-sizing: border-box; }
@@ -270,27 +281,45 @@ hr.rule{ border: none; border-top: 1px solid var(--line); margin: 0; }
   .hero-actions{ justify-content:center; }
 }
 
-.hero-photo-wrap{ width:100%; max-width: 520px; margin: 0 auto; }
-.hero-photo{
-  width: 100%;
-  aspect-ratio: 4/3;
-  object-fit: cover;
-  object-position: 68% center;
-  border-radius: var(--radius);
-  box-shadow: var(--shadow-card);
-  display: block;
+.hero-cta-primary{ font-size: 1.05rem; padding: 16px 28px; }
+
+/* ---- hero da home: foto de fundo em tela cheia, escrita por cima ---- */
+.hero-bg{
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: clamp(440px, 48vw, 600px);
+  background: url("/assets/hero/mae-filho-tablet.jpg") 65% center / cover no-repeat;
 }
+.hero-bg::before{
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, rgba(34,56,58,0.68) 0%, rgba(34,56,58,0.42) 42%, rgba(34,56,58,0.08) 72%);
+}
+.hero-bg-content{
+  position: relative;
+  z-index: 1;
+  max-width: 560px;
+  padding-top: clamp(32px, 5vw, 56px);
+  padding-bottom: clamp(32px, 5vw, 56px);
+}
+.hero-bg-content h1{
+  color: #fff;
+  max-width: 18ch;
+  font-size: clamp(1.9rem, 2.8vw, 2.75rem);
+  margin-bottom: 18px;
+}
+.hero-bg-content .lede{ color: rgba(255,255,255,0.88); }
 @media (max-width: 880px){
-  .hero-photo{ aspect-ratio: 16/10; max-height: 320px; }
+  .hero-bg{ min-height: clamp(420px, 90vw, 540px); background-position: 70% center; }
+  .hero-bg-content h1{ max-width: none; }
 }
 @media (max-width: 600px){
-  .hero-photo{ aspect-ratio: 4/3; max-height: 280px; }
+  .hero-bg{ min-height: 460px; }
+  .hero-bg-content h1{ font-size: 1.7rem; line-height: 1.22; }
+  .hero-bg-content .lede{ font-size: 0.95rem; }
 }
-
-.hero-cta-primary{ font-size: 1.05rem; padding: 16px 28px; }
-.hero-secondary{ margin-top: 14px; font-size: 0.9rem; color: var(--ink-soft); }
-.hero-secondary a{ font-weight: 600; color: var(--teal); }
-.hero-secondary a:hover{ text-decoration: underline; }
 
 /* fade-in-once for hero headline (single orchestrated moment) */
 @media (prefers-reduced-motion: no-preference){
@@ -372,10 +401,6 @@ hr.rule{ border: none; border-top: 1px solid var(--line); margin: 0; }
 .band-amber .band-body{ background: var(--amber); color: #fff; }
 .band-amber h2{ color: #fff; }
 .band-amber p{ color: rgba(255,255,255,0.9); }
-
-.step-icon{
-  width: 40px; height: 40px; object-fit: contain; margin-bottom: 10px;
-}
 
 /* ---- vídeo menor, dentro da faixa "como funciona" ---- */
 .how-it-works-video{

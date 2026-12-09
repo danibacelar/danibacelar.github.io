@@ -33,6 +33,24 @@ não para seguir como plano de sprints formal. Vale considerar:
   nenhum dado pessoal de criança; a compra pertence à conta toda da
   família, de propósito.
 
+## Design / sistema visual
+- Escala tipográfica baseada na proporção áurea (limite da sequência de
+  Fibonacci, ~1.618) definida em `site-style.css` (`--fs-xs` até
+  `--fs-3xl`). Por pedido da Dani, por enquanto só a home usa essa
+  escala (eyebrow e títulos de seção). Quando for mexer nas outras
+  páginas, trocar os tamanhos de fonte soltos (`fontSize` inline, ou os
+  valores fixos em `h1/h2/h3/.eyebrow`) pelas variáveis da escala, pra
+  manter proporção em todo o site.
+
+## Catálogo — jogos de matemática
+- Sugestão de uma mãe beta-testadora: adicionar jogos de matemática,
+  além dos de inglês. O título da home já foi ajustado para "Pratique
+  o inglês e a matemática...". Ainda faltam: os jogos de matemática em
+  si (conteúdo/imagens a serem combinados com a Dani), e repensar os
+  filtros de `/jogos` — hoje não existe filtro de "matéria" (assumia
+  que tudo era inglês); com duas matérias, provavelmente vai precisar
+  de um filtro novo.
+
 ## Bugs/conteúdo encontrados, ainda não resolvidos
 - Rodapé da home (`src/app/page.tsx`): o link de contato mostra
   literalmente `[INFORMAÇÕES DE CONTATO]` — é um placeholder que nunca

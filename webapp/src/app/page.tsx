@@ -27,38 +27,24 @@ export default function HomePage() {
     <>
       <Nav />
 
-      <header
-        className="hero wrap"
-        style={{ paddingTop: "clamp(14px, 1.6vw, 22px)", paddingBottom: "clamp(16px, 2vw, 24px)" }}
-      >
-        <div className="hero-text">
-          <p className="hero-eyebrow hero-anim">Jogos de inglês escolar</p>
+      <header className="hero-bg">
+        <div className="wrap hero-bg-content">
           <h1 className="hero-anim d2">
-            Pratique o inglês que você aprende na escola — jogando.
+            Pratique o inglês e a matemática que você aprende na escola —
+            jogando.
           </h1>
           <p className="lede hero-anim d3">
             Jogos interativos criados a partir dos conteúdos escolares e das
             dificuldades reais de crianças e adolescentes.
           </p>
           <div className="hero-actions hero-anim d3">
-            <a href="/login?modo=criar" className="btn btn-primary hero-cta-primary">
-              Criar conta grátis
+            <a href="/jogos" className="btn btn-primary hero-cta-primary">
+              Jogos grátis
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                 <path d="M5 12h14M13 6l6 6-6 6" />
               </svg>
             </a>
           </div>
-          <p className="hero-secondary hero-anim d3">
-            <a href="#como-funciona">Como funciona</a> — leva menos de 1 minuto para criar a conta.
-          </p>
-        </div>
-        <div className="hero-photo-wrap">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            className="hero-photo"
-            src="/assets/hero/mae-filho-tablet.jpg"
-            alt="Mãe e filho sentados juntos no sofá, sorrindo enquanto o filho pratica inglês no tablet"
-          />
         </div>
       </header>
 
@@ -69,8 +55,8 @@ export default function HomePage() {
               className="section-head center"
               style={{ marginLeft: "auto", marginRight: "auto", marginBottom: 20 }}
             >
-              <p className="eyebrow" style={{ margin: "0 auto 10px" }}>A diferença</p>
-              <h2 style={{ fontSize: "clamp(1.5rem,2.6vw,2.1rem)" }}>
+              <p className="eyebrow" style={{ margin: "0 auto 10px", fontSize: "var(--fs-xs)" }}>A diferença</p>
+              <h2 style={{ fontSize: "clamp(var(--fs-lg), 2.6vw, var(--fs-xl))" }}>
                 Não são jogos genéricos de inglês.
               </h2>
               <p style={{ margin: "0 auto" }}>
@@ -133,8 +119,8 @@ export default function HomePage() {
           <div className="wrap">
             <Reveal>
               <div className="section-head center" style={{ marginLeft: "auto", marginRight: "auto" }}>
-                <p className="eyebrow">Como funciona</p>
-                <h2 style={{ fontSize: "clamp(1.5rem,2.6vw,2.1rem)" }}>
+                <p className="eyebrow" style={{ fontSize: "var(--fs-xs)" }}>Como funciona</p>
+                <h2 style={{ fontSize: "clamp(var(--fs-lg), 2.6vw, var(--fs-xl))" }}>
                   Simples para os pais, simples para as crianças.
                 </h2>
               </div>
@@ -157,8 +143,6 @@ export default function HomePage() {
             <div className="steps">
               <Reveal delay={0}>
                 <div className="step">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img className="step-icon" src="/assets/mascot/poses/interaction-welcoming-student-1.png" alt="" />
                   <div className="step-num">1</div>
                   <h3>Crie sua conta gratuitamente</h3>
                   <p>
@@ -169,8 +153,6 @@ export default function HomePage() {
               </Reveal>
               <Reveal delay={100}>
                 <div className="step">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img className="step-icon" src="/assets/mascot/poses/expressions-thumbs-up.png" alt="" />
                   <div className="step-num">2</div>
                   <h3>Compre seus créditos</h3>
                   <p>
@@ -182,8 +164,6 @@ export default function HomePage() {
               </Reveal>
               <Reveal delay={200}>
                 <div className="step">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img className="step-icon" src="/assets/mascot/poses/mood-very-happy.png" alt="" />
                   <div className="step-num">3</div>
                   <h3>Seu filho pratica sozinho</h3>
                   <p>
@@ -208,7 +188,7 @@ export default function HomePage() {
                 alt=""
                 style={{ width: 44, height: 44, objectFit: "contain" }}
               />
-              <h2 style={{ fontSize: "clamp(1.5rem,2.6vw,2.1rem)" }}>Conheça os jogos.</h2>
+              <h2 style={{ fontSize: "clamp(var(--fs-lg), 2.6vw, var(--fs-xl))" }}>Conheça os jogos.</h2>
             </div>
           </Reveal>
           <div className="game-grid">
@@ -234,9 +214,9 @@ export default function HomePage() {
         <div className="band-body">
           <div className="wrap final-cta">
             <Reveal>
-              <h2 style={{ fontSize: "clamp(1.5rem,2.6vw,2.1rem)" }}>Pronta para começar?</h2>
-              <a href="/login?modo=criar" className="btn hero-cta-primary" style={{ background: "#fff", color: "var(--amber-dark)" }}>
-                Criar conta grátis
+              <h2 style={{ fontSize: "clamp(var(--fs-lg), 2.6vw, var(--fs-xl))" }}>Pronto...</h2>
+              <a href="/jogos" className="btn hero-cta-primary" style={{ background: "#fff", color: "var(--amber-dark)" }}>
+                Jogos grátis
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                   <path d="M5 12h14M13 6l6 6-6 6" />
                 </svg>
