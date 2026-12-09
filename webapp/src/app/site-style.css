@@ -329,8 +329,9 @@ hr.rule{ border: none; border-top: 1px solid var(--line); margin: 0; }
   .hero-bg-content .hero-actions{ margin-top: clamp(28px, 14vw, 72px); }
 }
 @media (max-width: 600px){
-  .hero-bg{ min-height: 440px; }
+  .hero-bg{ min-height: 520px; }
   .hero-bg-content h1{ font-size: 1.4rem; line-height: 1.24; }
+  .hero-bg-content .hero-actions{ margin-top: clamp(140px, 48vw, 220px); }
 }
 
 /* fade-in-once for hero headline (single orchestrated moment) */
