@@ -28,22 +28,24 @@ export default function HomePage() {
       <Nav />
 
       <header className="hero-bg">
-        <div className="wrap hero-bg-content">
-          <h1 className="hero-anim d2">
-            Pratique o inglês e a matemática que você aprende na escola —
-            jogando.
-          </h1>
-          <p className="lede hero-anim d3">
-            Jogos interativos criados a partir dos conteúdos escolares e das
-            dificuldades reais de crianças e adolescentes.
-          </p>
-          <div className="hero-actions hero-anim d3">
-            <a href="/jogos" className="btn btn-primary hero-cta-primary">
-              Jogos grátis
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                <path d="M5 12h14M13 6l6 6-6 6" />
-              </svg>
-            </a>
+        <div className="wrap">
+          <div className="hero-bg-content">
+            <h1 className="hero-anim d2">
+              Pratique o inglês e a matemática que você aprende na escola —
+              jogando.
+            </h1>
+            <p className="lede hero-anim d3">
+              Jogos interativos criados a partir dos conteúdos escolares e das
+              dificuldades reais de crianças e adolescentes.
+            </p>
+            <div className="hero-actions hero-anim d3">
+              <a href="/jogos" className="btn btn-primary hero-cta-primary">
+                Jogos grátis
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                  <path d="M5 12h14M13 6l6 6-6 6" />
+                </svg>
+              </a>
+            </div>
           </div>
         </div>
       </header>
@@ -55,7 +57,7 @@ export default function HomePage() {
               className="section-head center"
               style={{ marginLeft: "auto", marginRight: "auto", marginBottom: 20 }}
             >
-              <p className="eyebrow" style={{ margin: "0 auto 10px", fontSize: "var(--fs-xs)" }}>A diferença</p>
+              <p className="eyebrow" style={{ margin: "0 auto 10px", fontSize: "var(--fs-sm)", fontWeight: 700 }}>A diferença</p>
               <h2 style={{ fontSize: "clamp(var(--fs-lg), 2.6vw, var(--fs-xl))" }}>
                 Não são jogos genéricos de inglês.
               </h2>
@@ -119,7 +121,7 @@ export default function HomePage() {
           <div className="wrap">
             <Reveal>
               <div className="section-head center" style={{ marginLeft: "auto", marginRight: "auto" }}>
-                <p className="eyebrow" style={{ fontSize: "var(--fs-xs)" }}>Como funciona</p>
+                <p className="eyebrow" style={{ fontSize: "var(--fs-sm)", fontWeight: 700 }}>Como funciona</p>
                 <h2 style={{ fontSize: "clamp(var(--fs-lg), 2.6vw, var(--fs-xl))" }}>
                   Simples para os pais, simples para as crianças.
                 </h2>
@@ -214,9 +216,9 @@ export default function HomePage() {
         <div className="band-body">
           <div className="wrap final-cta">
             <Reveal>
-              <h2 style={{ fontSize: "clamp(var(--fs-lg), 2.6vw, var(--fs-xl))" }}>Pronto...</h2>
-              <a href="/jogos" className="btn hero-cta-primary" style={{ background: "#fff", color: "var(--amber-dark)" }}>
-                Jogos grátis
+              <h2 style={{ fontSize: "clamp(var(--fs-lg), 2.6vw, var(--fs-xl))" }}>Pronto para começar?</h2>
+              <a href="/login?modo=criar" className="btn hero-cta-primary" style={{ background: "#fff", color: "var(--amber-dark)" }}>
+                Criar conta grátis
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                   <path d="M5 12h14M13 6l6 6-6 6" />
                 </svg>

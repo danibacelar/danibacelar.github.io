@@ -283,7 +283,12 @@ hr.rule{ border: none; border-top: 1px solid var(--line); margin: 0; }
 
 .hero-cta-primary{ font-size: 1.05rem; padding: 16px 28px; }
 
-/* ---- hero da home: foto de fundo em tela cheia, escrita por cima ---- */
+/* ---- hero da home: foto de fundo em tela cheia, escrita por cima ----
+   No desktop, a foto inteira fica visível (o recorte é só vertical —
+   a largura já bate certinho com a tela), então a escrita precisa ficar
+   estreita e grudada à esquerda, sobre a área vazia (planta/janela), pra
+   não tampar a mãe e o filho, que começam a aparecer mais ou menos a
+   partir de 1/3 da largura da tela. ---- */
 .hero-bg{
   position: relative;
   display: flex;
@@ -291,16 +296,18 @@ hr.rule{ border: none; border-top: 1px solid var(--line); margin: 0; }
   min-height: clamp(440px, 48vw, 600px);
   background: url("/assets/hero/mae-filho-tablet.jpg") 65% center / cover no-repeat;
 }
+.hero-bg > .wrap{ width: 100%; }
 .hero-bg::before{
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(100deg, rgba(34,56,58,0.68) 0%, rgba(34,56,58,0.42) 42%, rgba(34,56,58,0.08) 72%);
+  background: linear-gradient(90deg, rgba(34,56,58,0.78) 0, rgba(34,56,58,0.6) 26vw, rgba(34,56,58,0.15) 34vw, transparent 40vw);
 }
 .hero-bg-content{
   position: relative;
   z-index: 1;
-  max-width: 560px;
+  max-width: 360px;
+  margin-left: calc(var(--gutter) * -0.4);
   padding-top: clamp(32px, 5vw, 56px);
   padding-bottom: clamp(32px, 5vw, 56px);
 }
@@ -312,13 +319,20 @@ hr.rule{ border: none; border-top: 1px solid var(--line); margin: 0; }
 }
 .hero-bg-content .lede{ color: rgba(255,255,255,0.88); }
 @media (max-width: 880px){
-  .hero-bg{ min-height: clamp(420px, 90vw, 540px); background-position: 70% center; }
-  .hero-bg-content h1{ max-width: none; }
+  .hero-bg{
+    min-height: clamp(420px, 90vw, 540px);
+    background-position: 78% center;
+    align-items: flex-start;
+  }
+  .hero-bg::before{ background: linear-gradient(100deg, rgba(34,56,58,0.72) 0%, rgba(34,56,58,0.3) 65%, rgba(34,56,58,0.08) 100%); }
+  .hero-bg-content{ max-width: none; margin-left: calc(var(--gutter) * -0.6); padding-top: 28px; }
+  .hero-bg-content h1{ max-width: 16ch; }
+  .hero-bg-content .hero-actions{ margin-top: clamp(28px, 14vw, 72px); }
 }
 @media (max-width: 600px){
-  .hero-bg{ min-height: 460px; }
-  .hero-bg-content h1{ font-size: 1.7rem; line-height: 1.22; }
-  .hero-bg-content .lede{ font-size: 0.95rem; }
+  .hero-bg{ min-height: 440px; }
+  .hero-bg-content h1{ font-size: 1.4rem; line-height: 1.24; }
+  .hero-bg-content .lede{ font-size: 0.88rem; }
 }
 
 /* fade-in-once for hero headline (single orchestrated moment) */
