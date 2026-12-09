@@ -57,8 +57,8 @@ export default function HomePage() {
               className="section-head center"
               style={{ marginLeft: "auto", marginRight: "auto", marginBottom: 20 }}
             >
-              <p className="eyebrow" style={{ margin: "0 auto 10px", fontSize: "var(--fs-md)", fontWeight: 700, textAlign: "center" }}>A diferença</p>
-              <h2 style={{ fontSize: "clamp(var(--fs-lg), 2.6vw, var(--fs-xl))" }}>
+              <p className="eyebrow" style={{ margin: "0 auto 10px", fontSize: "var(--fs-lg)", fontWeight: 700, textAlign: "center" }}>A diferença</p>
+              <h2 style={{ fontSize: "clamp(var(--fs-xl), 2.8vw, var(--fs-2xl))" }}>
                 Não são jogos genéricos de inglês.
               </h2>
               <p style={{ margin: "0 auto" }}>
@@ -121,8 +121,8 @@ export default function HomePage() {
           <div className="wrap">
             <Reveal>
               <div className="section-head center" style={{ marginLeft: "auto", marginRight: "auto" }}>
-                <p className="eyebrow" style={{ fontSize: "var(--fs-md)", fontWeight: 700, textAlign: "center" }}>Como funciona</p>
-                <h2 style={{ fontSize: "clamp(var(--fs-lg), 2.6vw, var(--fs-xl))" }}>
+                <p className="eyebrow" style={{ fontSize: "var(--fs-lg)", fontWeight: 700, textAlign: "center" }}>Como funciona</p>
+                <h2 style={{ fontSize: "clamp(var(--fs-xl), 2.8vw, var(--fs-2xl))" }}>
                   Simples para os pais, simples para as crianças.
                 </h2>
               </div>
@@ -190,7 +190,7 @@ export default function HomePage() {
                 alt=""
                 style={{ width: 44, height: 44, objectFit: "contain" }}
               />
-              <h2 style={{ fontSize: "clamp(var(--fs-lg), 2.6vw, var(--fs-xl))" }}>Conheça os jogos.</h2>
+              <h2 style={{ fontSize: "clamp(var(--fs-xl), 2.8vw, var(--fs-2xl))" }}>Conheça os jogos.</h2>
             </div>
           </Reveal>
           <div className="game-grid">
@@ -216,7 +216,7 @@ export default function HomePage() {
         <div className="band-body">
           <div className="wrap final-cta">
             <Reveal>
-              <h2 style={{ fontSize: "clamp(var(--fs-lg), 2.6vw, var(--fs-xl))" }}>Pronto para começar?</h2>
+              <h2 style={{ fontSize: "clamp(var(--fs-xl), 2.8vw, var(--fs-2xl))" }}>Pronto para começar?</h2>
               <a href="/login?modo=criar" className="btn hero-cta-primary" style={{ background: "#fff", color: "var(--amber-dark)" }}>
                 Criar conta grátis
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
