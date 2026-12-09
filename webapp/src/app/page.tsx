@@ -57,7 +57,7 @@ export default function HomePage() {
               className="section-head center"
               style={{ marginLeft: "auto", marginRight: "auto", marginBottom: 20 }}
             >
-              <p className="eyebrow" style={{ margin: "0 auto 10px", fontSize: "var(--fs-sm)", fontWeight: 700 }}>A diferença</p>
+              <p className="eyebrow" style={{ margin: "0 auto 10px", fontSize: "var(--fs-md)", fontWeight: 700, textAlign: "center" }}>A diferença</p>
               <h2 style={{ fontSize: "clamp(var(--fs-lg), 2.6vw, var(--fs-xl))" }}>
                 Não são jogos genéricos de inglês.
               </h2>
@@ -121,7 +121,7 @@ export default function HomePage() {
           <div className="wrap">
             <Reveal>
               <div className="section-head center" style={{ marginLeft: "auto", marginRight: "auto" }}>
-                <p className="eyebrow" style={{ fontSize: "var(--fs-sm)", fontWeight: 700 }}>Como funciona</p>
+                <p className="eyebrow" style={{ fontSize: "var(--fs-md)", fontWeight: 700, textAlign: "center" }}>Como funciona</p>
                 <h2 style={{ fontSize: "clamp(var(--fs-lg), 2.6vw, var(--fs-xl))" }}>
                   Simples para os pais, simples para as crianças.
                 </h2>
