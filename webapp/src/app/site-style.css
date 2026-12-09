@@ -270,6 +270,28 @@ hr.rule{ border: none; border-top: 1px solid var(--line); margin: 0; }
   .hero-actions{ justify-content:center; }
 }
 
+.hero-photo-wrap{ width:100%; max-width: 520px; margin: 0 auto; }
+.hero-photo{
+  width: 100%;
+  aspect-ratio: 4/3;
+  object-fit: cover;
+  object-position: 68% center;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-card);
+  display: block;
+}
+@media (max-width: 880px){
+  .hero-photo{ aspect-ratio: 16/10; max-height: 320px; }
+}
+@media (max-width: 600px){
+  .hero-photo{ aspect-ratio: 4/3; max-height: 280px; }
+}
+
+.hero-cta-primary{ font-size: 1.05rem; padding: 16px 28px; }
+.hero-secondary{ margin-top: 14px; font-size: 0.9rem; color: var(--ink-soft); }
+.hero-secondary a{ font-weight: 600; color: var(--teal); }
+.hero-secondary a:hover{ text-decoration: underline; }
+
 /* fade-in-once for hero headline (single orchestrated moment) */
 @media (prefers-reduced-motion: no-preference){
   .hero-anim{
@@ -316,3 +338,55 @@ hr.rule{ border: none; border-top: 1px solid var(--line); margin: 0; }
   outline: 2px solid var(--teal);
   outline-offset: 2px;
 }
+
+/* =========================================================
+   REVEAL AO ROLAR A PÁGINA (home)
+   ========================================================= */
+.reveal{
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.reveal.in-view{ opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce){
+  .reveal{ opacity: 1; transform: none; transition: none; }
+}
+
+/* =========================================================
+   FAIXAS COLORIDAS COM ONDA (home)
+   ========================================================= */
+.wave-divider{ display:block; width:100%; height:56px; }
+@media (max-width: 600px){ .wave-divider{ height: 32px; } }
+
+.band{ position: relative; }
+.band-body{ padding: clamp(40px, 6vw, 72px) 0; }
+
+.band-teal .band-body{ background: var(--teal); color: #fff; }
+.band-teal .eyebrow, .band-teal h2{ color: #fff; }
+.band-teal p{ color: rgba(255,255,255,0.82); }
+.band-teal .step{ background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.18); }
+.band-teal .step-num{ background: var(--amber); }
+.band-teal .step h3{ color: #fff; }
+.band-teal .step p{ color: rgba(255,255,255,0.78); }
+
+.band-amber .band-body{ background: var(--amber); color: #fff; }
+.band-amber h2{ color: #fff; }
+.band-amber p{ color: rgba(255,255,255,0.9); }
+
+.step-icon{
+  width: 40px; height: 40px; object-fit: contain; margin-bottom: 10px;
+}
+
+/* ---- vídeo menor, dentro da faixa "como funciona" ---- */
+.how-it-works-video{
+  max-width: 360px;
+  margin: 0 auto clamp(32px, 5vw, 48px);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+}
+.how-it-works-video video{ width:100%; display:block; }
+
+/* ---- CTA final antes do rodapé ---- */
+.final-cta{ text-align:center; }
+.final-cta h2{ margin-bottom: 20px; }

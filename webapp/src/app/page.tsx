@@ -4,6 +4,8 @@ import { useEffect, useState } from "react";
 import { GAMES } from "./data/games";
 import Nav from "./components/Nav";
 import GameCard from "./components/GameCard";
+import Reveal from "./components/Reveal";
+import WaveDivider from "./components/WaveDivider";
 import { getSession, type Session } from "./lib/auth";
 
 export default function HomePage() {
@@ -39,133 +41,176 @@ export default function HomePage() {
             dificuldades reais de crianças e adolescentes.
           </p>
           <div className="hero-actions hero-anim d3">
-            <a href="#como-funciona" className="btn-custom">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/assets/mascot/button-tests/home-how-it-works-pt-v2.png" alt="Como funciona" />
-            </a>
-            <a href="/jogos" className="btn-custom">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/assets/mascot/button-tests/home-explore-pt-v2.png" alt="Explorar os jogos" />
+            <a href="/login?modo=criar" className="btn btn-primary hero-cta-primary">
+              Criar conta grátis
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <path d="M5 12h14M13 6l6 6-6 6" />
+              </svg>
             </a>
           </div>
+          <p className="hero-secondary hero-anim d3">
+            <a href="#como-funciona">Como funciona</a> — leva menos de 1 minuto para criar a conta.
+          </p>
         </div>
-        <div className="hero-visual" style={{ maxWidth: 520, margin: "0 auto" }}>
-          <div className="hero-media-wrap">
-            <div className="hero-media">
-              {/* eslint-disable-next-line jsx-a11y/media-has-caption */}
-              <video
-                controls
-                playsInline
-                preload="metadata"
-                poster="/assets/mascot/intro-site-poster.jpg"
-              >
-                <source src="/assets/mascot/intro-site.mp4" type="video/mp4" />
-              </video>
-            </div>
-          </div>
+        <div className="hero-photo-wrap">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            className="hero-photo"
+            src="/assets/hero/mae-filho-tablet.jpg"
+            alt="Mãe e filho sentados juntos no sofá, sorrindo enquanto o filho pratica inglês no tablet"
+          />
         </div>
       </header>
 
       <section className="section" style={{ paddingTop: 4 }}>
         <div className="wrap">
-          <div
-            className="section-head center"
-            style={{ marginLeft: "auto", marginRight: "auto", marginBottom: 20 }}
-          >
-            <p className="eyebrow" style={{ margin: "0 auto 10px" }}>A diferença</p>
-            <h2 style={{ fontSize: "clamp(1.5rem,2.6vw,2.1rem)" }}>
-              Não são jogos genéricos de inglês.
-            </h2>
-            <p style={{ margin: "0 auto" }}>
-              Cada atividade é criada a partir dos conteúdos que os alunos
-              estudam na escola e pensada para reforçar dificuldades
-              específicas.
-            </p>
-          </div>
+          <Reveal>
+            <div
+              className="section-head center"
+              style={{ marginLeft: "auto", marginRight: "auto", marginBottom: 20 }}
+            >
+              <p className="eyebrow" style={{ margin: "0 auto 10px" }}>A diferença</p>
+              <h2 style={{ fontSize: "clamp(1.5rem,2.6vw,2.1rem)" }}>
+                Não são jogos genéricos de inglês.
+              </h2>
+              <p style={{ margin: "0 auto" }}>
+                Cada atividade é criada a partir dos conteúdos que os alunos
+                estudam na escola e pensada para reforçar dificuldades
+                específicas.
+              </p>
+            </div>
+          </Reveal>
           <div className="pillars">
-            <div className="pillar">
-              <div className="pillar-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                  <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
-                  <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
-                </svg>
+            <Reveal delay={0}>
+              <div className="pillar">
+                <div className="pillar-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                    <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+                    <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+                  </svg>
+                </div>
+                <h3 style={{ fontSize: "1.05rem" }}>Conteúdo escolar</h3>
+                <p style={{ maxWidth: "none" }}>
+                  Baseado no que seu filho está estudando em sala de aula agora.
+                </p>
               </div>
-              <h3 style={{ fontSize: "1.05rem" }}>Conteúdo escolar</h3>
-              <p style={{ maxWidth: "none" }}>
-                Baseado no que seu filho está estudando em sala de aula agora.
-              </p>
-            </div>
-            <div className="pillar">
-              <div className="pillar-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                  <circle cx="12" cy="12" r="9" />
-                  <path d="M12 8v4l2.5 2.5" />
-                </svg>
+            </Reveal>
+            <Reveal delay={100}>
+              <div className="pillar">
+                <div className="pillar-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                    <circle cx="12" cy="12" r="9" />
+                    <path d="M12 8v4l2.5 2.5" />
+                  </svg>
+                </div>
+                <h3 style={{ fontSize: "1.05rem" }}>Dificuldades reais</h3>
+                <p style={{ maxWidth: "none" }}>
+                  Criado a partir das dúvidas que alunos de verdade apresentam.
+                </p>
               </div>
-              <h3 style={{ fontSize: "1.05rem" }}>Dificuldades reais</h3>
-              <p style={{ maxWidth: "none" }}>
-                Criado a partir das dúvidas que alunos de verdade apresentam.
-              </p>
-            </div>
-            <div className="pillar">
-              <div className="pillar-icon">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                  <rect x="3" y="4" width="18" height="14" rx="2" />
-                  <path d="M8 21h8M12 18v3" />
-                </svg>
+            </Reveal>
+            <Reveal delay={200}>
+              <div className="pillar">
+                <div className="pillar-icon">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                    <rect x="3" y="4" width="18" height="14" rx="2" />
+                    <path d="M8 21h8M12 18v3" />
+                  </svg>
+                </div>
+                <h3 style={{ fontSize: "1.05rem" }}>Prática interativa</h3>
+                <p style={{ maxWidth: "none" }}>
+                  Aprender jogando, não decorando listas de palavras.
+                </p>
               </div>
-              <h3 style={{ fontSize: "1.05rem" }}>Prática interativa</h3>
-              <p style={{ maxWidth: "none" }}>
-                Aprender jogando, não decorando listas de palavras.
-              </p>
-            </div>
+            </Reveal>
           </div>
         </div>
       </section>
 
-      <section className="section bg-raised" id="como-funciona">
-        <div className="wrap">
-          <div className="section-head">
-            <p className="eyebrow">Como funciona</p>
-            <h2 style={{ fontSize: "clamp(1.5rem,2.6vw,2.1rem)" }}>
-              Simples para os pais, simples para as crianças.
-            </h2>
-          </div>
-          <div className="steps">
-            <div className="step">
-              <div className="step-num">1</div>
-              <h3>Crie sua conta gratuitamente</h3>
-              <p>
-                Leva menos de um minuto, sem cartão de crédito. Você só paga
-                quando decidir começar a jogar.
-              </p>
-            </div>
-            <div className="step">
-              <div className="step-num">2</div>
-              <h3>Compre seus créditos</h3>
-              <p>
-                Quer testar com um jogo só? Compre ele avulso. Quer aproveitar
-                mais? Compre um pacote de créditos e use em quantos jogos
-                quiser.
-              </p>
-            </div>
-            <div className="step">
-              <div className="step-num">3</div>
-              <h3>Seu filho pratica sozinho</h3>
-              <p>
-                Com um acesso simples, seu filho entra e já vê as atividades
-                dele.
-              </p>
+      <div className="band band-teal" id="como-funciona">
+        <WaveDivider fill="#305D60" position="top" />
+        <div className="band-body">
+          <div className="wrap">
+            <Reveal>
+              <div className="section-head center" style={{ marginLeft: "auto", marginRight: "auto" }}>
+                <p className="eyebrow">Como funciona</p>
+                <h2 style={{ fontSize: "clamp(1.5rem,2.6vw,2.1rem)" }}>
+                  Simples para os pais, simples para as crianças.
+                </h2>
+              </div>
+            </Reveal>
+
+            <Reveal>
+              <div className="how-it-works-video">
+                {/* eslint-disable-next-line jsx-a11y/media-has-caption */}
+                <video
+                  controls
+                  playsInline
+                  preload="metadata"
+                  poster="/assets/mascot/intro-site-poster.jpg"
+                >
+                  <source src="/assets/mascot/intro-site.mp4" type="video/mp4" />
+                </video>
+              </div>
+            </Reveal>
+
+            <div className="steps">
+              <Reveal delay={0}>
+                <div className="step">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img className="step-icon" src="/assets/mascot/poses/interaction-welcoming-student-1.png" alt="" />
+                  <div className="step-num">1</div>
+                  <h3>Crie sua conta gratuitamente</h3>
+                  <p>
+                    Leva menos de um minuto, sem cartão de crédito. Você só paga
+                    quando decidir começar a jogar.
+                  </p>
+                </div>
+              </Reveal>
+              <Reveal delay={100}>
+                <div className="step">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img className="step-icon" src="/assets/mascot/poses/expressions-thumbs-up.png" alt="" />
+                  <div className="step-num">2</div>
+                  <h3>Compre seus créditos</h3>
+                  <p>
+                    Quer testar com um jogo só? Compre ele avulso. Quer aproveitar
+                    mais? Compre um pacote de créditos e use em quantos jogos
+                    quiser.
+                  </p>
+                </div>
+              </Reveal>
+              <Reveal delay={200}>
+                <div className="step">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img className="step-icon" src="/assets/mascot/poses/mood-very-happy.png" alt="" />
+                  <div className="step-num">3</div>
+                  <h3>Seu filho pratica sozinho</h3>
+                  <p>
+                    Com um acesso simples, seu filho entra e já vê as atividades
+                    dele.
+                  </p>
+                </div>
+              </Reveal>
             </div>
           </div>
         </div>
-      </section>
+        <WaveDivider fill="#305D60" position="bottom" />
+      </div>
 
       <section className="section">
         <div className="wrap">
-          <div className="section-head">
-            <h2 style={{ fontSize: "clamp(1.5rem,2.6vw,2.1rem)" }}>Conheça os jogos.</h2>
-          </div>
+          <Reveal>
+            <div className="section-head" style={{ display: "flex", alignItems: "center", gap: 14 }}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src="/assets/mascot/poses/expressions-pointing.png"
+                alt=""
+                style={{ width: 44, height: 44, objectFit: "contain" }}
+              />
+              <h2 style={{ fontSize: "clamp(1.5rem,2.6vw,2.1rem)" }}>Conheça os jogos.</h2>
+            </div>
+          </Reveal>
           <div className="game-grid">
             {session === undefined
               ? null
@@ -183,6 +228,23 @@ export default function HomePage() {
           </p>
         </div>
       </section>
+
+      <div className="band band-amber">
+        <WaveDivider fill="#E67B32" position="top" />
+        <div className="band-body">
+          <div className="wrap final-cta">
+            <Reveal>
+              <h2 style={{ fontSize: "clamp(1.5rem,2.6vw,2.1rem)" }}>Pronta para começar?</h2>
+              <a href="/login?modo=criar" className="btn hero-cta-primary" style={{ background: "#fff", color: "var(--amber-dark)" }}>
+                Criar conta grátis
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                  <path d="M5 12h14M13 6l6 6-6 6" />
+                </svg>
+              </a>
+            </Reveal>
+          </div>
+        </div>
+      </div>
 
       <footer className="site-footer">
         <div className="wrap">
