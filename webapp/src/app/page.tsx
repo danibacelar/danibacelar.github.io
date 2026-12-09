@@ -34,10 +34,6 @@ export default function HomePage() {
               Pratique o inglês e a matemática que você aprende na escola —
               jogando.
             </h1>
-            <p className="lede hero-anim d3">
-              Jogos interativos criados a partir dos conteúdos escolares e das
-              dificuldades reais de crianças e adolescentes.
-            </p>
             <div className="hero-actions hero-anim d3">
               <a href="/jogos" className="btn btn-primary hero-cta-primary">
                 Jogos grátis
