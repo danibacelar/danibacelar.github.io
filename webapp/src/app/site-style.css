@@ -331,8 +331,12 @@ hr.rule{ border: none; border-top: 1px solid var(--line); margin: 0; }
 }
 @media (max-width: 600px){
   .hero-bg{ min-height: 440px; }
-  .hero-bg-content h1{ font-size: 1.4rem; line-height: 1.24; }
-  .hero-bg-content .lede{ font-size: 0.88rem; }
+  /* só no celular: o parágrafo vai pra depois do botão, pra não empilhar
+     tanto texto antes dele (pedido da Dani, sem mexer em mais nada) */
+  .hero-bg-content{ display: flex; flex-direction: column; }
+  .hero-bg-content h1{ font-size: 1.4rem; line-height: 1.24; order: 1; }
+  .hero-bg-content .hero-actions{ order: 2; }
+  .hero-bg-content .lede{ font-size: 0.88rem; order: 3; margin-top: 16px; }
 }
 
 /* fade-in-once for hero headline (single orchestrated moment) */
