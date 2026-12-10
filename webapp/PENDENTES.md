@@ -4,6 +4,44 @@ Lista de itens combinados com a Dani para fazer depois, fora da ordem em
 que forem chegando. Atualizar (riscar o que foi feito, adicionar o que
 for pedido) a cada sessão.
 
+## 🎮 JOGOS — leia isto primeiro se a conversa for sobre criar/revisar jogos
+A Dani vai abrir uma conversa separada só pra mexer em jogos (esta aqui
+fica só pra ajustes do site). O que já ficou combinado:
+
+**Elenco de personagens novo** (gerado no Gemini pela Dani, salvo em
+`public/assets/characters/`):
+- `elenco-corpo-inteiro.jpg` — Leo, Nina, Pip e Dona Cora, corpo inteiro,
+  fundo claro (referência de estilo/visual).
+- `elenco-expressoes-sheet.jpg` — sheet com 8 poses/expressões de cada um
+  (normal, saudação, acerto/feliz, pensando, erro/tentar de novo, dando
+  dica, empolgado/level up, + uma pose extra por personagem). Precisam
+  ser recortadas em imagens individuais (igual já foi feito com a
+  raposinha em `public/assets/mascot/poses/`) antes de usar nos jogos.
+
+**Papel de cada um** (decidido com a Dani):
+- 🦊 Raposinha — continua sendo o mascote do SITE (home, menu, marketing).
+  Não mexer nisso.
+- Nina ("English & Culture") — narra/reage dentro dos jogos de **inglês**.
+- Leo ("Math & Logic") — narra/reage dentro dos jogos de **matemática**.
+- Pip (guaxinim curioso) e Dona Cora (vovó moderna) — apoio geral, podem
+  aparecer em qualquer jogo (dica, comemoração, encorajamento), sem
+  depender da matéria.
+
+**Próximo jogo a criar: "Verbo To Be — Presente"** (vai ser o grátis de
+gramática em inglês, narrado pela Nina). Esqueleto já combinado:
+- Fase 0 — exemplo rápido e pulável (I am / You-We-They are / He-She-It is)
+- Fase 1 — afirmativas, 8-10 perguntas múltipla escolha (ex: "She ___ happy")
+- Fase 2 — negativas, 6-8 perguntas (isn't/aren't/am not)
+- Fase 3 — perguntas, 6-8 perguntas ("___ you ready?")
+- Tela final — placar + reação da Nina + gancho pro pacote futuro
+  (passado/futuro do verbo To Be, quando esse pacote existir)
+- Mecânica: múltipla escolha simples, mesmo padrão do jogo "What Time Is It"
+- Feedback por pergunta: acertou → Nina comemora; errou → Nina incentiva
+  e dá a dica, sem travar o jogo
+
+Esse jogo ainda não foi construído (arquivo jogável) — só o planejamento
+está pronto. A conversa nova pode seguir direto pra construção.
+
 ## Próximo item já combinado
 - Aviso de expiração de créditos por e-mail: mandar aviso ~3 dias antes
   de um jogo comprado vencer (hoje ele simplesmente trava sem avisar
