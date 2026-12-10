@@ -39,7 +39,7 @@ export default function JogosGratisPage() {
       <Nav active="/jogos" />
       <VoltarInicio />
 
-      <header className="section" style={{ paddingBottom: 0 }}>
+      <header className="section" style={{ paddingTop: "clamp(8px, 2vw, 20px)", paddingBottom: 0 }}>
         <div className="wrap">
           <div className="section-head">
             <p className="eyebrow">Jogos</p>
@@ -52,7 +52,7 @@ export default function JogosGratisPage() {
         </div>
       </header>
 
-      <section className="section" style={{ paddingTop: 16 }}>
+      <section className="section" style={{ paddingTop: 16, paddingBottom: "clamp(24px, 4vw, 48px)" }}>
         <div className="wrap">
           <div className="subject-tabs">
             {SUBJECTS.map((s) => (
