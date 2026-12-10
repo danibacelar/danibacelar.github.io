@@ -293,7 +293,8 @@ hr.rule{ border: none; border-top: 1px solid var(--line); margin: 0; }
   position: relative;
   display: flex;
   align-items: center;
-  min-height: clamp(460px, 50vw, 680px);
+  min-height: clamp(560px, 62vw, 760px);
+  max-height: 88vh;
   background: url("/assets/hero/mae-filho-tablet.jpg") 65% 32% / cover no-repeat;
 }
 .hero-bg > .wrap{ width: 100%; }
