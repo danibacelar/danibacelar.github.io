@@ -46,9 +46,10 @@ export const GAMES: Game[] = [
     grade: "4º ano",
     skills: ["Vocabulário", "Escuta"],
     difficulty: "Iniciante",
-    credits: 10,
+    credits: 0,
     thumbnail: "/assets/games/what-time-is-it-screenshot.jpg",
     gameUrl: "/game-content/what-time-is-it",
+    free: true,
     aprenderA: [
       "Ler as horas em um relógio analógico em inglês.",
       "Responder corretamente \"What time is it?\" para diferentes horários.",

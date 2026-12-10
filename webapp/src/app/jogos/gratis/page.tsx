@@ -18,7 +18,6 @@ const SUBJECTS = [
 export default function JogosGratisPage() {
   const [session, setSession] = useState<Session | null | undefined>(undefined);
   const [materia, setMateria] = useState<(typeof SUBJECTS)[number]["value"]>("ingles");
-  const [busca, setBusca] = useState("");
 
   useEffect(() => {
     getSession().then(setSession);
@@ -30,16 +29,10 @@ export default function JogosGratisPage() {
 
   const jogosGratis = useMemo(() => GAMES.filter((g) => g.free), []);
 
-  const filtrados = useMemo(() => {
-    const texto = busca.trim().toLowerCase();
-    return jogosGratis.filter((g) => {
-      if ((g.subject ?? "ingles") !== materia) return false;
-      if (texto && !g.title.toLowerCase().includes(texto)) return false;
-      return true;
-    });
-  }, [jogosGratis, materia, busca]);
-
-  const temJogosNaMateria = jogosGratis.some((g) => (g.subject ?? "ingles") === materia);
+  const filtrados = useMemo(
+    () => jogosGratis.filter((g) => (g.subject ?? "ingles") === materia),
+    [jogosGratis, materia]
+  );
 
   return (
     <>
@@ -74,24 +67,6 @@ export default function JogosGratisPage() {
             ))}
           </div>
 
-          <div className="search-bar" style={{ marginTop: 20 }}>
-            <input
-              type="text"
-              className="search-input"
-              placeholder="Digite um nome..."
-              aria-label="Buscar jogo pelo nome"
-              value={busca}
-              onChange={(event) => setBusca(event.target.value)}
-            />
-            <button className="search-btn" type="button">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                <circle cx="11" cy="11" r="7" />
-                <path d="M21 21l-4.3-4.3" />
-              </svg>
-              <span>Buscar</span>
-            </button>
-          </div>
-
           <div className="game-grid" style={{ marginTop: 28 }}>
             {session === undefined
               ? null
@@ -102,9 +77,7 @@ export default function JogosGratisPage() {
 
           {session !== undefined && filtrados.length === 0 && (
             <p style={{ marginTop: 24 }}>
-              {temJogosNaMateria
-                ? "Nenhum jogo encontrado com esse nome."
-                : "Jogos grátis de matemática em breve!"}
+              Jogos grátis de {materia === "ingles" ? "inglês" : "matemática"} em breve!
             </p>
           )}
         </div>
