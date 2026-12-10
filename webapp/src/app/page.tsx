@@ -35,7 +35,7 @@ export default function HomePage() {
               jogando.
             </h1>
             <div className="hero-actions hero-anim d3">
-              <a href="/jogos" className="btn btn-primary hero-cta-primary">
+              <a href="/jogos/gratis" className="btn btn-primary hero-cta-primary">
                 Jogos grátis
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                   <path d="M5 12h14M13 6l6 6-6 6" />

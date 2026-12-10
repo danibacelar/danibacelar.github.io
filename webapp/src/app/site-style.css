@@ -429,3 +429,19 @@ hr.rule{ border: none; border-top: 1px solid var(--line); margin: 0; }
 /* ---- CTA final antes do rodapé ---- */
 .final-cta{ text-align:center; }
 .final-cta h2{ margin-bottom: 20px; }
+
+/* ---- abas de matéria (home: /jogos/gratis) ---- */
+.subject-tabs{ display:flex; gap:10px; flex-wrap:wrap; }
+.subject-tab{
+  padding: 10px 22px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--bg-raised);
+  color: var(--ink-soft);
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+.subject-tab:hover{ border-color: var(--teal); color: var(--ink); }
+.subject-tab.active{ background: var(--teal); color: #fff; border-color: var(--teal); }

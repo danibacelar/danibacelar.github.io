@@ -9,6 +9,10 @@ export type Game = {
   thumbnail?: string;
   gameUrl: string;
   free?: boolean;
+  // Matéria do jogo — todos os jogos atuais são de inglês, por isso o
+  // campo é opcional e trata ausência como "ingles". Jogos de matemática
+  // (ainda não cadastrados) vão marcar "matematica" explicitamente.
+  subject?: "ingles" | "matematica";
   // Conteúdo mais completo (opcional) para a futura página de detalhe
   // redesenhada — preenchido game a game conforme a Dani manda o
   // conteúdo do site antigo.
