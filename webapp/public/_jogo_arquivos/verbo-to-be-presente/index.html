@@ -76,6 +76,7 @@
   .abtn.sm{min-height:36px; padding:4px 12px; font-size:14px}
 
   /* Intro */
+  .herovid{display:block; width:100%; aspect-ratio:4/3; object-fit:cover; border-radius:14px; background:#EFE9E2; margin:0 0 10px}
   .hero{display:block; margin:0 auto 6px; width:236px; max-width:80%; height:auto}
   .playbig{display:flex; width:100%; justify-content:center; min-height:52px; font-size:17px}
   details.txt{margin-top:10px; font-size:15px; color:var(--soft)}
@@ -394,21 +395,30 @@
 
   S.intro = async function (s) {
     var card = h("div", "bub card");
-    card.appendChild(pose("explaining", "hero"));
+    // vídeo da Nina "falando": mudo (o áudio é o da intro) e só se mexe enquanto o áudio toca
+    var vid = h("video", "herovid");
+    vid.muted = true; vid.loop = true; vid.playsInline = true; vid.preload = "auto";
+    vid.setAttribute("playsinline", ""); vid.setAttribute("muted", ""); vid.setAttribute("aria-hidden", "true");
+    vid.tabIndex = -1; vid.poster = BASE + "intro/nina-intro-poster.jpg";
+    vid.innerHTML = '<source src="' + BASE + 'intro/nina-intro.mp4" type="video/mp4"><source src="' + BASE + 'intro/nina-intro.webm" type="video/webm">';
+    var fail = function () { if (vid.parentNode) vid.replaceWith(pose("explaining", "hero")); };
+    vid.addEventListener("error", fail, true);
+    var talk = function (on) { if (RM) return; try { if (on) { var p = vid.play(); if (p && p.catch) p.catch(function () {}); } else vid.pause(); } catch (e) {} };
+    card.appendChild(vid);
     var play = h("button", "abtn playbig", "▶ Ouvir a Nina");
     play.type = "button";
     var playing = false;
     play.onclick = function () {
-      if (playing) { A.stop(); playing = false; play.textContent = "▶ Ouvir a Nina"; return; }
-      playing = true; play.textContent = "⏸ Pausar";
-      A.play(s.audio, false, play).then(function () { playing = false; play.textContent = "↻ Ouvir de novo"; });
+      if (playing) { A.stop(); playing = false; talk(false); play.textContent = "▶ Ouvir a Nina"; return; }
+      playing = true; play.textContent = "⏸ Pausar"; talk(true);
+      A.play(s.audio, false, play).then(function () { playing = false; talk(false); play.textContent = "↻ Ouvir de novo"; });
     };
     card.appendChild(play);
     var det = h("details", "txt", "<summary>Ler o texto</summary><p>" + s.texto + "</p>");
     card.appendChild(det);
     await ninaCard(card);
     await buttons([{ label: s.button || "Continuar ➜", cls: "primary" }]);
-    A.stop();
+    A.stop(); talk(false);
   };
 
   S.say = async function (s) {
