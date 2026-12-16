@@ -57,6 +57,23 @@ export const GAMES: Game[] = [
     porQue: "A repetição direta da leitura do relógio traz confiança para dizer as horas rapidamente.",
   },
   {
+    slug: "verbo-to-be-presente",
+    title: "Verbo To Be — Presente",
+    description: "Converse com a Nina e aprenda o verbo to be (I am, you are, he is...) em 4 exercícios curtos: repare, complete, monte frases e escute. Com áudio normal e devagar, e seu progresso fica salvo.",
+    skills: ["Gramática", "Escuta"],
+    difficulty: "Iniciante",
+    credits: 0,
+    thumbnail: "/assets/games/verbo-to-be-presente-thumb.jpg",
+    gameUrl: "/game-content/verbo-to-be-presente",
+    free: true,
+    aprenderA: [
+      "Usar I am, you are, he is, she is, it is, we are e they are no presente.",
+      "Entender que o to be vale tanto para \"ser\" quanto para \"estar\".",
+      "Montar frases simples em inglês a partir do português e só de ouvir.",
+    ],
+    porQue: "Em vez de decorar uma tabela, a pessoa vê, ouve e usa cada forma do to be logo na hora, com dicas gentis da Nina quando erra.",
+  },
+  {
     slug: "connectors-past-tenses",
     title: "Revisão: Connectors & Past Tenses",
     description: "Revisão completa para a prova com regras, exercícios, frases para desembaralhar e interpretação de texto sobre conectores e tempos verbais no passado. O progresso fica salvo automaticamente.",

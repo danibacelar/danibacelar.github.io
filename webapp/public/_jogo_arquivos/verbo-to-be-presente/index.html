@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+<meta name="theme-color" content="#ffffff"/>
+<title>Verbo To Be — Presente</title>
+<style>
+  :root{
+    --ink:#22383A; --soft:#51625F; --teal:#305D60; --teal-d:#1F4345;
+    --amber:#E67B32; --brown:#9C5F3C;
+    --bg:#EEF2F0; --line:#DCE5E2; --edge:#CFDAD6;
+    --ok:#2E7D5B; --okbg:#E3F4EC; --bad:#B8372B; --badbg:#FCE9E7;
+  }
+  *{box-sizing:border-box}
+  html,body{height:100%;margin:0}
+  body{
+    font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    color:var(--ink); background:#DDE6E3; display:flex; justify-content:center;
+    -webkit-text-size-adjust:100%;
+  }
+  button{font:inherit;color:inherit}
+  .app{
+    width:100%; max-width:480px; height:100vh; height:100dvh;
+    display:flex; flex-direction:column; background:var(--bg); position:relative; overflow:hidden;
+  }
+  @media (min-width:700px){
+    body{align-items:center}
+    .app{height:min(calc(100dvh - 32px),860px); border-radius:22px; box-shadow:0 18px 60px rgba(34,56,58,.22)}
+  }
+
+  /* ---------- Cabeçalho ---------- */
+  .top{background:#fff; border-bottom:1px solid var(--line); padding:12px 16px 10px; display:flex; flex-direction:column; gap:7px; flex:none}
+  .top .ttl{display:flex; justify-content:space-between; align-items:baseline; gap:8px; font-size:13px; color:var(--soft); white-space:nowrap}
+  .top .ttl b{color:var(--ink); font-size:14px}
+  .ttl .sm{display:none}
+  @media (max-width:420px){ .ttl .lg{display:none} .ttl .sm{display:inline} }
+  .bar{height:8px; background:#E4EBE8; border-radius:99px; overflow:hidden}
+  .bar i{display:block; height:100%; width:0; background:var(--amber); border-radius:99px; transition:width .45s ease}
+  /* deixa espaço para o botão "Voltar ao site" que o site coloca fixo no canto */
+  @media (max-width:560px){ .top{padding-left:196px; min-height:64px; justify-content:center} }
+
+  /* ---------- Chat ---------- */
+  #chat{flex:1; overflow-y:auto; overscroll-behavior:contain; padding:16px 12px 10px; display:flex; flex-direction:column; gap:6px}
+  .row{display:flex; gap:8px; align-items:flex-end; animation:pop .25s ease both}
+  .row.me{justify-content:flex-end}
+  .av{width:40px; height:40px; border-radius:50%; background:#fff; overflow:hidden; flex:none; border:1px solid var(--line); position:relative}
+  .av img{position:absolute; width:82px; max-width:none; left:-24px; top:-1px}
+  .av.ghost{visibility:hidden}
+  .bub{background:#fff; border-radius:18px 18px 18px 6px; padding:10px 14px; max-width:min(84%,360px); box-shadow:0 1px 2px rgba(34,56,58,.10); overflow-wrap:anywhere}
+  .me .bub{background:var(--teal); color:#fff; border-radius:18px 18px 6px 18px; font-weight:600}
+  .bub b{font-weight:700}
+  .bub.card{width:min(100%,360px); max-width:none; padding:14px}
+  .bub.card .lbl{font-size:12px; font-weight:700; letter-spacing:.04em; text-transform:uppercase; color:var(--soft); margin-bottom:6px}
+  .ill{display:block; margin:2px auto 8px; max-height:124px; max-width:70%; width:auto; height:auto; object-fit:contain}
+  .en{font-size:24px; font-weight:800; line-height:1.2; text-align:center; margin:2px 0 10px}
+  .pt{text-align:center; color:var(--soft); font-size:17px; margin-top:10px}
+  .pt.big{color:var(--ink); font-size:20px; font-weight:700; margin:0}
+  .tip{margin-top:10px; background:#FFF6EA; border:1px solid #F3D9B6; border-radius:12px; padding:8px 12px; font-size:15px}
+  .sent{font-size:24px; font-weight:800; text-align:center; line-height:1.3; margin:2px 0}
+  .blank{display:inline-block; min-width:60px; border-bottom:3px solid var(--amber); text-align:center; vertical-align:baseline; height:1.1em; margin:0 2px}
+  .blank.filled{color:var(--ok); border-bottom-color:var(--ok)}
+  .counter{font-size:12px; font-weight:700; color:var(--soft); text-align:center; margin-bottom:4px}
+
+  /* Nina reagindo */
+  .bub.react{display:flex; align-items:center; gap:10px; padding:8px 16px 8px 8px; max-width:min(92%,380px)}
+  .bub.react img{width:104px; height:auto; flex:none}
+  .bub.react.ok{border-left:4px solid var(--ok)}
+  .bub.react.bad{border-left:4px solid var(--amber)}
+
+  /* Áudio */
+  .aud{display:flex; gap:8px; justify-content:center; flex-wrap:wrap; margin:4px 0}
+  .abtn{border:1.5px solid var(--teal); background:#fff; color:var(--teal); border-radius:99px; padding:8px 16px; min-height:44px; font-weight:700; display:inline-flex; align-items:center; gap:6px; cursor:pointer}
+  .abtn:hover{background:#F0F6F5}
+  .abtn.playing{background:var(--teal); color:#fff}
+  .abtn.sm{min-height:36px; padding:4px 12px; font-size:14px}
+
+  /* Intro */
+  .hero{display:block; margin:0 auto 6px; width:236px; max-width:80%; height:auto}
+  .playbig{display:flex; width:100%; justify-content:center; min-height:52px; font-size:17px}
+  details.txt{margin-top:10px; font-size:15px; color:var(--soft)}
+  details.txt summary{cursor:pointer; font-weight:700; color:var(--teal)}
+  details.txt p{margin:8px 0 0}
+
+  /* Padrão */
+  .grp{display:flex; align-items:center; gap:12px; margin-top:8px}
+  .grp .v{min-width:64px; text-align:center; color:#fff; font-weight:800; border-radius:10px; padding:8px 10px; letter-spacing:.04em}
+  .grp .p{font-size:19px; font-weight:700}
+
+  /* Conquista */
+  .ach{background:linear-gradient(135deg,var(--teal),var(--teal-d)); color:#fff; border-radius:20px; padding:16px; width:min(100%,380px); text-align:center; box-shadow:0 6px 18px rgba(31,67,69,.28)}
+  .ach img.pose{width:150px; height:auto; display:block; margin:-4px auto 0}
+  .ach h3{margin:4px 0 2px; font-size:20px; line-height:1.25}
+  .ach p{margin:6px 0 0; opacity:.92}
+  .ach .it{display:flex; align-items:center; justify-content:space-between; gap:10px; background:rgba(255,255,255,.13); border-radius:12px; padding:8px 12px; margin-top:8px; text-align:left}
+  .ach .it .t b{font-size:18px; display:block; line-height:1.2}
+  .ach .it .t span{font-size:14px; opacity:.85}
+  .ach .abtn{background:#fff}
+  .lock{display:flex; align-items:center; gap:10px; background:#F3F6F5; border:1px dashed var(--edge); color:var(--soft); border-radius:12px; padding:10px 14px; margin-top:8px; font-weight:700; text-align:left}
+
+  /* Digitando */
+  .typing{display:flex; gap:4px; padding:14px 16px}
+  .typing i{width:7px; height:7px; border-radius:50%; background:#9BB0AB; animation:blink 1s infinite}
+  .typing i:nth-child(2){animation-delay:.15s} .typing i:nth-child(3){animation-delay:.3s}
+
+  /* ---------- Dock (área de resposta) ---------- */
+  #dock{flex:none; background:#fff; border-top:1px solid var(--line); padding:12px 12px calc(12px + env(safe-area-inset-bottom)); min-height:74px; display:flex; flex-direction:column; gap:10px}
+  #dock[inert]{opacity:.55}
+  .btns{display:flex; flex-direction:column; gap:8px}
+  .btn{min-height:50px; border-radius:14px; border:0; font-weight:700; font-size:16px; padding:12px 16px; cursor:pointer; text-align:center; text-decoration:none; display:flex; align-items:center; justify-content:center}
+  .btn.primary{background:var(--teal); color:#fff}
+  .btn.primary:hover{background:var(--teal-d)}
+  .btn.ghost{background:#fff; color:var(--teal); border:1.5px solid var(--teal)}
+  .btn.ghost:hover{background:#F0F6F5}
+  .btn.cta{background:var(--amber); color:#fff}
+  .btn.cta:hover{background:#C4661F}
+  .linkbtn{background:none; border:0; color:var(--teal); font-weight:700; text-decoration:underline; padding:4px; cursor:pointer; align-self:center; min-height:32px}
+  .opts{display:flex; gap:10px}
+  .opt{flex:1; min-height:58px; font-size:21px; font-weight:800; background:#fff; color:var(--ink); border:2px solid var(--edge); border-radius:14px; box-shadow:0 2px 0 var(--edge); cursor:pointer}
+  .opt:hover:not(:disabled){border-color:var(--teal)}
+  .opt.bad{background:var(--badbg); border-color:var(--bad); color:var(--bad); box-shadow:none; animation:shake .4s}
+  .opt.good{background:var(--okbg); border-color:var(--ok); color:var(--ok); box-shadow:none}
+  .opt:disabled{cursor:default}
+
+  /* Peças */
+  .slots{display:flex; flex-wrap:wrap; gap:8px; padding:10px; min-height:64px; border-radius:14px; background:#F6F9F8; border:2px dashed #B9C9C4; align-items:center}
+  .slot{min-width:58px; min-height:46px; border-radius:12px; background:#E8EFEC; display:flex}
+  .bank{display:flex; flex-wrap:wrap; gap:8px; justify-content:center; min-height:50px}
+  .tile{min-height:46px; padding:8px 14px; border-radius:12px; border:2px solid var(--edge); background:#fff; font-size:19px; font-weight:800; color:var(--ink); box-shadow:0 2px 0 var(--edge); cursor:pointer}
+  .tile:hover:not(.locked){border-color:var(--teal)}
+  .slot .tile{box-shadow:none}
+  .slot.filled{background:none}
+  .tile.locked{background:var(--okbg); border-color:var(--ok); color:var(--ok); cursor:default}
+  .tile.bad{background:var(--badbg); border-color:var(--bad); color:var(--bad); animation:shake .4s}
+
+  :focus-visible{outline:3px solid #F2A65E; outline-offset:2px}
+
+  @keyframes pop{from{opacity:0; transform:translateY(8px)} to{opacity:1; transform:none}}
+  @keyframes blink{0%,60%,100%{opacity:.3; transform:none} 30%{opacity:1; transform:translateY(-3px)}}
+  @keyframes shake{0%,100%{transform:none} 25%{transform:translateX(-6px)} 75%{transform:translateX(6px)}}
+  @media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{animation:none !important; transition:none !important; scroll-behavior:auto !important}
+  }
+  .sr{position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0)}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="ttl"><b>Verbo To Be</b><span id="exlbl">Introdução</span></div>
+    <div class="bar" role="progressbar" aria-label="Progresso" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="barfill"></i></div>
+  </header>
+  <main id="chat" role="log" aria-live="polite" aria-label="Conversa com a Nina"></main>
+  <div id="dock"></div>
+</div>
+<noscript><p style="padding:24px">Este jogo precisa de JavaScript.</p></noscript>
+
+<script src="/assets/games/verbo-to-be-presente/content.js"></script>
+<script>
+(function () {
+  "use strict";
+  var C = window.GAME_CONTENT;
+  var chat = document.getElementById("chat");
+  var dock = document.getElementById("dock");
+  if (!C) { chat.innerHTML = '<div class="row"><div class="bub">Não foi possível carregar o jogo. Recarregue a página.</div></div>'; return; }
+
+  var BASE = C.base;
+  var RM = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var bar = document.getElementById("barfill");
+  var exlbl = document.getElementById("exlbl");
+  var barBox = document.querySelector(".bar");
+
+  /* ---------- utilitários ---------- */
+  var sleep = function (ms) { return new Promise(function (r) { setTimeout(r, ms); }); };
+  var h = function (tag, cls, html) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (html != null) e.innerHTML = html;
+    return e;
+  };
+  var plain = function (s) { return String(s).replace(/<[^>]*>/g, ""); };
+  var shuffle = function (a) {
+    a = a.slice();
+    for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; }
+    return a;
+  };
+
+  /* ---------- progresso salvo no navegador ---------- */
+  var store = {
+    get: function () { try { return JSON.parse(localStorage.getItem(C.storageKey)) || {}; } catch (e) { return {}; } },
+    set: function (o) { try { localStorage.setItem(C.storageKey, JSON.stringify(o)); } catch (e) {} },
+    clear: function () { try { localStorage.removeItem(C.storageKey); } catch (e) {} }
+  };
+
+  /* ---------- lista única de passos ---------- */
+  var flat = [];
+  flat.push(Object.assign({ t: "intro", ex: -1 }, C.intro));
+  C.exercises.forEach(function (ex, ei) {
+    ex.steps.forEach(function (s) { flat.push(Object.assign({}, s, { ex: ei })); });
+  });
+  flat.push(Object.assign({ t: "final", ex: C.exercises.length }, C.final));
+  var idx = {};
+  flat.forEach(function (s, i) { if (s.id) idx[s.id] = i; });
+
+  function setProgress(i) {
+    var pct = Math.round((i / (flat.length - 1)) * 100);
+    bar.style.width = pct + "%";
+    barBox.setAttribute("aria-valuenow", pct);
+    var ex = flat[i].ex;
+    exlbl.innerHTML = ex < 0 ? "Introdução" : ex >= C.exercises.length ? "Fim da fase"
+      : '<span class="lg">Exercício ' + (ex + 1) + " de " + C.exercises.length + '</span><span class="sm">Ex. ' + (ex + 1) + "/" + C.exercises.length + "</span>";
+  }
+
+  /* ---------- imagens da Nina ---------- */
+  function pose(name, cls) {
+    var i = new Image();
+    i.alt = ""; i.className = cls || ""; i.dataset.pose = name;
+    i.src = BASE + "nina/nina-" + name + (RM ? ".png" : ".webp");
+    i.onerror = function () { i.onerror = null; i.src = BASE + "nina/nina-" + name + ".png"; };
+    return i;
+  }
+  function freezeOld() {
+    if (RM) return;
+    chat.querySelectorAll("img[data-pose]").forEach(function (i) {
+      if (/\.webp$/.test(i.src)) i.src = i.src.replace(/\.webp$/, ".png");
+    });
+  }
+  function ill(name) {
+    var i = new Image(); i.alt = ""; i.className = "ill"; i.src = BASE + "img/" + name + ".webp"; return i;
+  }
+  function preload() {
+    var first = ["explaining", "greeting", "happy", "oops", "hint", "encouraging", "celebrating"];
+    var rest = ["thinking", "listening", "proud", "impressed", "goodbye"];
+    var go = function (list) { list.forEach(function (n) { var i = new Image(); i.src = BASE + "nina/nina-" + n + (RM ? ".png" : ".webp"); }); };
+    var idle = window.requestIdleCallback || function (f) { return setTimeout(f, 800); };
+    idle(function () { go(first); setTimeout(function () { go(rest); }, 3000); });
+  }
+
+  /* ---------- áudio ---------- */
+  var A = {
+    cache: {}, cur: null, btn: null,
+    stop: function () {
+      if (this.cur) { try { this.cur.pause(); this.cur.currentTime = 0; } catch (e) {} }
+      if (this.btn) this.btn.classList.remove("playing");
+      this.cur = null; this.btn = null;
+    },
+    play: function (id, slow, btn) {
+      var self = this;
+      this.stop();
+      var a = this.cache[id] || (this.cache[id] = new Audio(BASE + "audio/" + id + ".mp3"));
+      try { a.currentTime = 0; } catch (e) {}
+      var rate = slow ? 0.75 : 1;
+      a.defaultPlaybackRate = rate; a.playbackRate = rate;
+      a.preservesPitch = true; a.webkitPreservesPitch = true; a.mozPreservesPitch = true;
+      this.cur = a; this.btn = btn || null;
+      if (btn) btn.classList.add("playing");
+      return new Promise(function (res) {
+        var done = function () {
+          a.removeEventListener("ended", done); a.removeEventListener("error", done);
+          if (self.cur === a) { if (self.btn) self.btn.classList.remove("playing"); self.cur = null; self.btn = null; }
+          res();
+        };
+        a.addEventListener("ended", done); a.addEventListener("error", done);
+        var p = a.play();
+        if (p && p.catch) p.catch(done);
+      });
+    }
+  };
+  function audioBtns(id, small) {
+    var d = h("div", "aud");
+    var n = h("button", "abtn" + (small ? " sm" : ""), "🔊 <span>Ouvir</span>");
+    var s = h("button", "abtn" + (small ? " sm" : ""), "🐢 <span>Devagar</span>");
+    n.type = s.type = "button";
+    n.setAttribute("aria-label", "Ouvir a frase"); s.setAttribute("aria-label", "Ouvir a frase devagar");
+    n.onclick = function () { A.play(id, false, n); };
+    s.onclick = function () { A.play(id, true, s); };
+    d.appendChild(n); d.appendChild(s);
+    return d;
+  }
+
+  /* ---------- conversa ---------- */
+  var lastWho = null;
+  function scrollDown() { chat.scrollTop = chat.scrollHeight; }
+  function scrollSoon() { scrollDown(); setTimeout(scrollDown, 150); setTimeout(scrollDown, 500); }
+  chat.addEventListener("load", scrollDown, true);
+
+  function row(who, ghost) {
+    var r = h("div", "row " + who);
+    if (who === "nina") {
+      var av = h("div", "av" + (ghost ? " ghost" : ""));
+      var im = new Image(); im.alt = ""; im.src = BASE + "nina/nina-greeting.png";
+      av.appendChild(im); r.appendChild(av);
+    }
+    return r;
+  }
+  function push(r) { chat.appendChild(r); scrollSoon(); return r; }
+
+  async function speakStart(o, len) {
+    if (!o.keep) dock.innerHTML = "";
+    dock.inert = true;
+    var t = row("nina", lastWho === "nina");
+    t.appendChild(h("div", "bub typing", "<i></i><i></i><i></i>"));
+    push(t);
+    await sleep(RM ? 120 : Math.min(750, 240 + len * 6));
+    t.remove();
+  }
+  function speakEnd(r) { push(r); lastWho = "nina"; dock.inert = false; }
+
+  async function nina(html, o) {
+    o = o || {};
+    await speakStart(o, plain(html).length);
+    var r = row("nina", lastWho === "nina");
+    r.appendChild(h("div", "bub", html));
+    speakEnd(r);
+  }
+  async function ninaCard(node, o) {
+    o = o || {};
+    await speakStart(o, 40);
+    var r = row("nina", lastWho === "nina");
+    r.appendChild(node);
+    speakEnd(r);
+  }
+  async function react(p, html, kind, o) {
+    o = o || {};
+    await speakStart(o, plain(html).length);
+    freezeOld();
+    var r = row("nina", lastWho === "nina");
+    var b = h("div", "bub react " + (kind || ""));
+    b.appendChild(pose(p));
+    b.appendChild(h("span", "", html));
+    r.appendChild(b);
+    speakEnd(r);
+  }
+  function me(text) {
+    var r = row("me");
+    r.appendChild(h("div", "bub", text));
+    push(r); lastWho = "me";
+  }
+
+  /* ---------- controles na área de resposta ---------- */
+  function dockSet() {
+    dock.innerHTML = "";
+    for (var i = 0; i < arguments.length; i++) if (arguments[i]) dock.appendChild(arguments[i]);
+  }
+  function buttons(list) {
+    return new Promise(function (res) {
+      var w = h("div", "btns");
+      list.forEach(function (b, i) {
+        var e = h("button", "btn " + (b.cls || (i ? "ghost" : "primary")), b.label);
+        e.type = "button";
+        e.onclick = function () { res(i); };
+        w.appendChild(e);
+      });
+      dockSet(w);
+      try { w.firstChild.focus({ preventScroll: true }); } catch (e) {}
+    });
+  }
+  function optionsUI(list, extra) {
+    var w = h("div", "opts"), resolver = null;
+    var btns = list.map(function (v) {
+      var b = h("button", "opt", v); b.type = "button"; w.appendChild(b);
+      b.onclick = function () {
+        if (b.disabled || !resolver) return;
+        var r = resolver; resolver = null; r({ value: v, btn: b });
+      };
+      return b;
+    });
+    dockSet(extra, w);
+    return { btns: btns, next: function () { return new Promise(function (r) { resolver = r; }); } };
+  }
+
+  /* ---------- cartões ---------- */
+  function sentCard(it, label) {
+    var card = h("div", "bub card");
+    if (label) card.appendChild(h("div", "counter", label));
+    if (it.img) card.appendChild(ill(it.img));
+    var s = h("div", "sent", it.frase.replace("___", '<span class="blank"></span>'));
+    card.appendChild(s);
+    return { el: card, fill: function (t) { var b = s.querySelector(".blank"); b.textContent = t; b.classList.add("filled"); } };
+  }
+  function patternCard(s) {
+    var card = h("div", "bub card");
+    card.appendChild(h("div", "lbl", "O padrão"));
+    s.grupos.forEach(function (g) {
+      var d = h("div", "grp");
+      d.innerHTML = '<span class="v" style="background:' + g.cor + '">' + g.verbo + '</span><span class="p">' + g.pronomes + "</span>";
+      card.appendChild(d);
+    });
+    return card;
+  }
+
+  /* ---------- tipos de passo ---------- */
+  var S = {};
+
+  S.intro = async function (s) {
+    var card = h("div", "bub card");
+    card.appendChild(pose("explaining", "hero"));
+    var play = h("button", "abtn playbig", "▶ Ouvir a Nina");
+    play.type = "button";
+    var playing = false;
+    play.onclick = function () {
+      if (playing) { A.stop(); playing = false; play.textContent = "▶ Ouvir a Nina"; return; }
+      playing = true; play.textContent = "⏸ Pausar";
+      A.play(s.audio, false, play).then(function () { playing = false; play.textContent = "↻ Ouvir de novo"; });
+    };
+    card.appendChild(play);
+    var det = h("details", "txt", "<summary>Ler o texto</summary><p>" + s.texto + "</p>");
+    card.appendChild(det);
+    await ninaCard(card);
+    await buttons([{ label: s.button || "Continuar ➜", cls: "primary" }]);
+    A.stop();
+  };
+
+  S.say = async function (s) {
+    await nina(s.text);
+    await sleep(RM ? 0 : 350);
+  };
+
+  S.menu = async function (s) {
+    await nina(s.text);
+    var i = await buttons(s.buttons.map(function (b, k) { return { label: b.label, cls: k ? "ghost" : "primary" }; }));
+    me(s.buttons[i].label);
+    if (s.buttons[i].goto) return { goto: s.buttons[i].goto };
+  };
+
+  S.repare = async function (s) {
+    var card = h("div", "bub card");
+    card.appendChild(h("div", "lbl", "Repare 👀"));
+    if (s.img) card.appendChild(ill(s.img));
+    card.appendChild(h("div", "en", s.en));
+    card.appendChild(audioBtns(s.audio));
+    card.appendChild(h("div", "pt", s.pt));
+    card.appendChild(h("div", "tip", "💡 " + s.tip));
+    await ninaCard(card);
+    await buttons([{ label: s.button || "Entendi 👍", cls: "primary" }]);
+  };
+
+  S.escolha = async function (s) {
+    var sc = sentCard(s);
+    sc.el.insertBefore(h("div", "lbl", "Sua vez 👇"), sc.el.firstChild);
+    await ninaCard(sc.el);
+    var ui = optionsUI(shuffle(s.options));
+    var errs = 0;
+    for (;;) {
+      var pick = await ui.next();
+      if (pick.value === s.resp) {
+        pick.btn.classList.add("good");
+        ui.btns.forEach(function (b) { b.disabled = true; });
+        sc.fill(s.resp);
+        await react("happy", s.ok, "ok", { keep: true });
+        await sleep(RM ? 300 : 1100);
+        return;
+      }
+      errs++;
+      pick.btn.classList.add("bad"); pick.btn.disabled = true;
+      await react(errs > 1 ? "hint" : "oops", s.dica, "bad", { keep: true });
+    }
+  };
+
+  S.desafio = async function (s) {
+    await nina(s.intro);
+    var queue = s.aleatorio ? shuffle(s.itens) : s.itens.slice();
+    var total = s.itens.length, done = 0, requeued = [];
+    var groupsBtn = null;
+    if (s.grupos) {
+      groupsBtn = h("button", "linkbtn", "Ver os grupos");
+      groupsBtn.type = "button";
+      groupsBtn.onclick = function () {
+        var r = row("nina", lastWho === "nina");
+        r.appendChild(patternCard({ grupos: C.exercises[1].steps.filter(function (x) { return x.t === "padrao"; })[0].grupos }));
+        push(r); lastWho = "nina";
+      };
+    }
+    while (queue.length) {
+      var it = queue.shift();
+      var sc = sentCard(it, done + " de " + total + " certas");
+      await ninaCard(sc.el);
+      var ui = optionsUI(shuffle(s.options), groupsBtn);
+      var pick = await ui.next();
+      if (pick.value === it.resp) {
+        pick.btn.classList.add("good");
+        ui.btns.forEach(function (b) { b.disabled = true; });
+        sc.fill(it.resp);
+        done++;
+        await react("happy", "Isso! <b>" + plain(it.frase.replace("___", it.resp)) + "</b>", "ok", { keep: true });
+        await sleep(RM ? 300 : 900);
+      } else {
+        pick.btn.classList.add("bad");
+        ui.btns.forEach(function (b) { b.disabled = true; });
+        queue.push(it);
+        await react("oops", "Quase! " + it.dica + " Essa volta no final 😉", "bad", { keep: true });
+        await buttons([{ label: "Continuar ➜", cls: "primary" }]);
+      }
+    }
+  };
+
+  S.padrao = async function (s) {
+    if (s.text) await nina(s.text);
+    await ninaCard(patternCard(s));
+    await buttons([{ label: "Entendi 👍", cls: "primary" }]);
+  };
+
+  /* montar (a partir do português) e escutar (a partir do áudio) */
+  async function build(s, listen) {
+    var N = s.pecas.length;
+    var sentence = s.pecas.join(" ") + ".";
+    var card = h("div", "bub card");
+    var reveal = null, hintBox = null;
+    if (listen) {
+      card.appendChild(h("div", "lbl", "🎧 Escute e monte a frase"));
+      card.appendChild(audioBtns(s.audio));
+      reveal = h("div", "");
+      card.appendChild(reveal);
+    } else {
+      card.appendChild(h("div", "lbl", "Como fica em inglês?"));
+      if (s.img) card.appendChild(ill(s.img));
+      card.appendChild(h("div", "pt big", s.pt));
+    }
+    await ninaCard(card);
+
+    var tiles = shuffle(s.pecas.concat(s.extras || [])).map(function (t, i) { return { id: i, text: t, locked: false, bad: false }; });
+    // evita que o embaralhado já saia na ordem certa
+    if (tiles.length > 1 && tiles.slice(0, N).every(function (t, k) { return t.text === s.pecas[k]; })) tiles.push(tiles.shift());
+    var slots = new Array(N).fill(null);
+    var errors = 0, finished = false, busy = false;
+
+    var slotsEl = h("div", "slots"), bankEl = h("div", "bank");
+    slotsEl.setAttribute("aria-label", "Sua frase");
+    function tileEl(t, inSlot) {
+      var b = h("button", "tile" + (t.locked ? " locked" : "") + (t.bad ? " bad" : ""), t.text);
+      b.type = "button";
+      if (t.locked) b.disabled = true;
+      b.onclick = function () { clicked(t, inSlot); };
+      return b;
+    }
+    function render() {
+      slotsEl.innerHTML = ""; bankEl.innerHTML = "";
+      slots.forEach(function (t) {
+        var sl = h("div", "slot");
+        if (t) { sl.appendChild(tileEl(t, true)); sl.classList.add("filled"); }
+        slotsEl.appendChild(sl);
+      });
+      tiles.forEach(function (t) { if (slots.indexOf(t) < 0) bankEl.appendChild(tileEl(t, false)); });
+    }
+    var resolveDone;
+    var donePromise = new Promise(function (r) { resolveDone = r; });
+
+    async function check() {
+      busy = true;
+      var allOk = slots.every(function (t, k) { return t.text === s.pecas[k]; });
+      if (allOk) {
+        slots.forEach(function (t) { t.locked = true; });
+        render();
+        finished = true;
+        if (listen) { reveal.innerHTML = '<div class="en">' + sentence + '</div><div class="pt">' + s.pt + "</div>"; }
+        await react("happy", s.ok || "Isso! <b>" + sentence + "</b>", "ok", { keep: true });
+        await Promise.race([A.play(s.audio, false, null), sleep(4000)]);
+        await sleep(RM ? 200 : 500);
+        resolveDone();
+        return;
+      }
+      errors++;
+      slots.forEach(function (t, k) { if (t.text !== s.pecas[k]) t.bad = true; });
+      render();
+      await sleep(RM ? 150 : 550);
+      slots.forEach(function (t, k) {
+        if (t.text === s.pecas[k]) t.locked = true;
+        else { t.bad = false; slots[k] = null; }
+      });
+      render();
+      var k0 = slots.findIndex(function (t) { return !t || !t.locked; });
+      if (errors === 1) {
+        await react("oops", "Quase! As peças certas ficaram no lugar. Tenta de novo 😊", "bad", { keep: true });
+      } else if (listen) {
+        if (!hintBox) {
+          hintBox = h("div", "tip", "💡 Dica: a frase significa “" + s.pt + "”");
+          card.appendChild(hintBox);
+        }
+        await react("hint", "Uma ajudinha: olhe a tradução no cartão 😉", "bad", { keep: true });
+      } else {
+        var first = s.pecas[k0 < 0 ? 0 : k0];
+        await react("hint", (k0 <= 0 ? "Começa com <b>" : "Depois vem <b>") + first + "</b> 😉", "bad", { keep: true });
+      }
+      busy = false;
+    }
+    function clicked(t, inSlot) {
+      if (busy || finished || t.locked) return;
+      if (inSlot) { slots[slots.indexOf(t)] = null; render(); return; }
+      var k = slots.indexOf(null);
+      if (k < 0) return;
+      slots[k] = t; render();
+      if (slots.indexOf(null) < 0) check();
+    }
+    render();
+    dockSet(slotsEl, bankEl);
+    await donePromise;
+  }
+  S.montar = function (s) { return build(s, false); };
+  S.escutar = function (s) { return build(s, true); };
+
+  S.conquista = async function (s) {
+    freezeOld();
+    var card = h("div", "ach");
+    card.appendChild(pose("celebrating", "pose"));
+    card.appendChild(h("h3", "", s.titulo));
+    if (s.texto) card.appendChild(h("p", "", s.texto));
+    (s.itens || []).forEach(function (it) {
+      var d = h("div", "it");
+      d.appendChild(h("div", "t", "<b>" + it.en + "</b>" + (it.pt ? "<span>" + it.pt + "</span>" : "")));
+      var b = h("button", "abtn sm", "🔊"); b.type = "button";
+      b.setAttribute("aria-label", "Ouvir " + it.en);
+      b.onclick = function () { A.play(it.audio, false, b); };
+      d.appendChild(b);
+      card.appendChild(d);
+    });
+    await ninaCard(card);
+    await buttons([{ label: s.button || "Continuar ➜", cls: "primary" }]);
+    A.stop();
+  };
+
+  S.final = async function (s) {
+    freezeOld();
+    store.set({ i: flat.length - 1, done: true });
+    var card = h("div", "ach");
+    card.appendChild(pose("goodbye", "pose"));
+    card.appendChild(h("h3", "", s.titulo));
+    card.appendChild(h("p", "", s.texto));
+    var wrap = h("div", "");
+    (s.bloqueados || []).forEach(function (n) {
+      var l = h("div", "lock", "🔒 " + n);
+      l.style.background = "rgba(255,255,255,.95)";
+      wrap.appendChild(l);
+    });
+    card.appendChild(wrap);
+    await ninaCard(card);
+    var cta = h("a", "btn cta", C.cta.label);
+    cta.href = C.cta.url; cta.target = "_top";
+    var again = h("button", "btn ghost", s.jogarDeNovo || "Jogar de novo");
+    again.type = "button";
+    again.onclick = function () { store.clear(); location.reload(); };
+    var w = h("div", "btns"); w.appendChild(cta); w.appendChild(again);
+    dockSet(w);
+    await new Promise(function () {}); // fim: fica aqui
+  };
+
+  /* ---------- laço principal ---------- */
+  async function run(start) {
+    for (var i = start; i < flat.length; i++) {
+      var s = flat[i];
+      setProgress(i);
+      if (s.t !== "final") store.set({ i: i });
+      var r = await S[s.t](s);
+      if (r && r.goto) i = idx[r.goto] - 1;
+    }
+  }
+
+  async function boot() {
+    preload();
+    var st = store.get(), start = 0;
+    if (st.i > 0 && st.i < flat.length) {
+      setProgress(st.i);
+      if (st.done) {
+        start = flat.length - 1;
+      } else {
+        await nina("Que bom te ver de novo! 😊 Quer continuar de onde parou?");
+        var c = await buttons([{ label: "Continuar de onde parei", cls: "primary" }, { label: "Começar do zero", cls: "ghost" }]);
+        if (c === 0) { me("Continuar de onde parei"); start = st.i; }
+        else { me("Começar do zero"); store.clear(); start = 0; }
+      }
+    }
+    run(start);
+  }
+  boot();
+})();
+</script>
+</body>
+</html>
