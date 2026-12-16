@@ -22,17 +22,17 @@ Hi, eu sou a Nina, vem praticar o to be comigo! ... Você já sabe quatro, falta
 ## Bloco 2 — Cartões "Repare"  (8 falas)
 
 ```text
-Repare, eu estou feliz, I significa eu, e am significa sou ou estou. ... Repare, você está feliz, you significa você, e are significa é ou está. ... Repare, ele está feliz, he significa ele, e is significa é ou está. ... Repare, ela está feliz, she significa ela, e com he e she usamos is. ... Repare, ele está feliz, falando do cachorro, it significa ele ou ela, para animais e coisas, e usamos is, igual a he e she. ... Repare, nós estamos felizes, we significa nós, e are significa somos ou estamos. ... Repare, eles estão felizes, they significa eles ou elas, em português muda, mas em inglês é they para os dois. ... Repare, eu sou médica, em inglês colocamos a antes da profissão.
+Repare nessa frase, I am happy, quer dizer, eu estou feliz, olha só, I significa eu, e am significa sou ou estou, em inglês um verbinho só faz o trabalho dos dois, que prático, né? ... Agora, you are happy, quer dizer, você está feliz, you significa você, e are significa é ou está, de novo, um verbo só para ser e estar, anota aí, com you a gente usa are! ... Olha esse aqui, he is happy, ele está feliz, he significa ele, e is significa é ou está, então, quando você falar de um homem, é sempre he is! ... Repara, she is happy, ela está feliz, she significa ela, e a dica de ouro é essa, com he e she a gente usa is, igualzinho, fácil, né? ... Presta atenção, it is happy, olhando pro cachorro, ele está feliz, it significa ele ou ela, mas só para animais e coisas, nunca para pessoas, e adivinha qual verbo vai junto, is, igual a he e she! ... Agora é a nossa vez, we are happy, nós estamos felizes, we significa nós, e are significa somos ou estamos, quando você se inclui no grupo, a gente usa we are! ... E para finalizar os pronomes, they are happy, eles estão felizes, they significa eles ou elas, em português a gente separa, em inglês não, é they para os dois, e o verbo é are, simples assim! ... Olha esse detalhe, I am a doctor, eu sou médica, repare no a antes da profissão, em inglês a gente coloca a antes de dizer o que alguém faz, a doctor, a teacher, não esquece dele!
 ```
 
-1. `repare-i` — Repare, eu estou feliz, I significa eu, e am significa sou ou estou.
-2. `repare-you` — Repare, você está feliz, you significa você, e are significa é ou está.
-3. `repare-he` — Repare, ele está feliz, he significa ele, e is significa é ou está.
-4. `repare-she` — Repare, ela está feliz, she significa ela, e com he e she usamos is.
-5. `repare-it` — Repare, ele está feliz, falando do cachorro, it significa ele ou ela, para animais e coisas, e usamos is, igual a he e she.
-6. `repare-we` — Repare, nós estamos felizes, we significa nós, e are significa somos ou estamos.
-7. `repare-they` — Repare, eles estão felizes, they significa eles ou elas, em português muda, mas em inglês é they para os dois.
-8. `repare-doctor` — Repare, eu sou médica, em inglês colocamos a antes da profissão.
+1. `repare-i` — Repare nessa frase, I am happy, quer dizer, eu estou feliz, olha só, I significa eu, e am significa sou ou estou, em inglês um verbinho só faz o trabalho dos dois, que prático, né?
+2. `repare-you` — Agora, you are happy, quer dizer, você está feliz, you significa você, e are significa é ou está, de novo, um verbo só para ser e estar, anota aí, com you a gente usa are!
+3. `repare-he` — Olha esse aqui, he is happy, ele está feliz, he significa ele, e is significa é ou está, então, quando você falar de um homem, é sempre he is!
+4. `repare-she` — Repara, she is happy, ela está feliz, she significa ela, e a dica de ouro é essa, com he e she a gente usa is, igualzinho, fácil, né?
+5. `repare-it` — Presta atenção, it is happy, olhando pro cachorro, ele está feliz, it significa ele ou ela, mas só para animais e coisas, nunca para pessoas, e adivinha qual verbo vai junto, is, igual a he e she!
+6. `repare-we` — Agora é a nossa vez, we are happy, nós estamos felizes, we significa nós, e are significa somos ou estamos, quando você se inclui no grupo, a gente usa we are!
+7. `repare-they` — E para finalizar os pronomes, they are happy, eles estão felizes, they significa eles ou elas, em português a gente separa, em inglês não, é they para os dois, e o verbo é are, simples assim!
+8. `repare-doctor` — Olha esse detalhe, I am a doctor, eu sou médica, repare no a antes da profissão, em inglês a gente coloca a antes de dizer o que alguém faz, a doctor, a teacher, não esquece dele!
 
 ## Bloco 3 — Acertos, erros e dicas  (18 falas)
 

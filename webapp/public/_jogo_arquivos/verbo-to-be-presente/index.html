@@ -35,6 +35,10 @@
   .top .ttl b{color:var(--ink); font-size:14px}
   .ttl .sm{display:none}
   @media (max-width:420px){ .ttl .lg{display:none} .ttl .sm{display:inline} }
+  .barrow{display:flex; align-items:center; gap:8px}
+  .barrow .bar{flex:1}
+  #mute{flex:none; width:34px; height:34px; border-radius:50%; border:1.5px solid var(--edge); background:#fff; font-size:16px; line-height:1; cursor:pointer; padding:0}
+  #mute[aria-pressed=true]{background:#F3F6F5; opacity:.75}
   .bar{height:8px; background:#E4EBE8; border-radius:99px; overflow:hidden}
   .bar i{display:block; height:100%; width:0; background:var(--amber); border-radius:99px; transition:width .45s ease}
   /* deixa espaço para o botão "Voltar ao site" que o site coloca fixo no canto */
@@ -134,6 +138,9 @@
   .tile.locked{background:var(--okbg); border-color:var(--ok); color:var(--ok); cursor:default}
   .tile.bad{background:var(--badbg); border-color:var(--bad); color:var(--bad); animation:shake .4s}
 
+  .replay{margin-left:8px; border:0; background:#EEF2F0; border-radius:99px; width:32px; height:32px; cursor:pointer; flex:none; vertical-align:middle}
+  .tile.hint{border-color:var(--amber); box-shadow:0 0 0 4px rgba(230,123,50,.35); animation:pulse 1s ease-in-out infinite}
+  @keyframes pulse{0%,100%{transform:scale(1)} 50%{transform:scale(1.08)}}
   :focus-visible{outline:3px solid #F2A65E; outline-offset:2px}
 
   @keyframes pop{from{opacity:0; transform:translateY(8px)} to{opacity:1; transform:none}}
@@ -149,7 +156,10 @@
 <div class="app">
   <header class="top">
     <div class="ttl"><b>Verbo To Be</b><span id="exlbl">Introdução</span></div>
-    <div class="bar" role="progressbar" aria-label="Progresso" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="barfill"></i></div>
+    <div class="barrow">
+      <div class="bar" role="progressbar" aria-label="Progresso" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="barfill"></i></div>
+      <button id="mute" type="button" aria-pressed="false" aria-label="Desligar o som da Nina">🔊</button>
+    </div>
   </header>
   <main id="chat" role="log" aria-live="polite" aria-label="Conversa com a Nina"></main>
   <div id="dock"></div>
@@ -238,46 +248,115 @@
   }
 
   /* ---------- áudio ---------- */
+  var SILENT = "data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=";
+  var MUTE_KEY = C.storageKey + ":mudo";
+  var vozOn = function () { return !!(C.voz && C.voz.ativa); };
+  var U = {
+    f: function (id) { return id ? BASE + "audio/" + id + ".mp3" : null; },          // frase em inglês (gravada pela Dani)
+    v: function (id) { return vozOn() && id ? BASE + "audio/nina/" + id + ".mp3" : null; } // fala da Nina
+  };
+  // Um único <audio> para tudo: depois do primeiro toque ele fica "liberado" (exigência do iPhone/Safari)
   var A = {
-    cache: {}, cur: null, btn: null,
-    stop: function () {
-      if (this.cur) { try { this.cur.pause(); this.cur.currentTime = 0; } catch (e) {} }
-      if (this.btn) this.btn.classList.remove("playing");
-      this.cur = null; this.btn = null;
+    el: new Audio(), token: 0, chainId: 0, btn: null, res: null, playing: false, unlocked: false, blocked: false,
+    muted: (function () { try { return localStorage.getItem(MUTE_KEY) === "1"; } catch (e) { return false; } })(),
+    _finish: function (ok) {
+      if (this.btn) { this.btn.classList.remove("playing"); this.btn = null; }
+      this.playing = false;
+      var r = this.res; this.res = null; if (r) r(!!ok);
     },
-    play: function (id, slow, btn) {
-      var self = this;
-      this.stop();
-      var a = this.cache[id] || (this.cache[id] = new Audio(BASE + "audio/" + id + ".mp3"));
-      try { a.currentTime = 0; } catch (e) {}
-      var rate = slow ? 0.75 : 1;
-      a.defaultPlaybackRate = rate; a.playbackRate = rate;
-      a.preservesPitch = true; a.webkitPreservesPitch = true; a.mozPreservesPitch = true;
-      this.cur = a; this.btn = btn || null;
-      if (btn) btn.classList.add("playing");
+    stop: function () { this.token++; this.chainId++; try { this.el.pause(); } catch (e) {} this._finish(false); },
+    // devolve uma promessa: true = terminou (ou arquivo ausente), false = interrompido/bloqueado
+    play: function (url, o) {
+      o = o || {};
+      var self = this, my = ++this.token;
+      if (!o.inChain) this.chainId++;
+      this._finish(false);
       return new Promise(function (res) {
-        var done = function () {
-          a.removeEventListener("ended", done); a.removeEventListener("error", done);
-          if (self.cur === a) { if (self.btn) self.btn.classList.remove("playing"); self.cur = null; self.btn = null; }
-          res();
-        };
-        a.addEventListener("ended", done); a.addEventListener("error", done);
+        var a = self.el, rate = o.slow ? 0.75 : 1;
+        self.res = res; self.btn = o.btn || null; self.playing = true;
+        if (o.btn) o.btn.classList.add("playing");
+        a.onended = function () { if (self.token === my) self._finish(true); };
+        a.onerror = function () { if (self.token === my) self._finish(true); };
+        try {
+          a.defaultPlaybackRate = rate; a.src = url; a.playbackRate = rate;
+          a.preservesPitch = a.webkitPreservesPitch = a.mozPreservesPitch = true; // tom preservado na velocidade lenta
+        } catch (e) {}
         var p = a.play();
-        if (p && p.catch) p.catch(done);
+        if (p && p.catch) p.catch(function (err) {
+          if (self.token !== my) return;
+          if (err && err.name === "NotAllowedError") self.blocked = true;
+          self._finish(false);
+        });
       });
+    },
+    // toca vários em sequência; cancela se algo novo começar
+    chain: function (urls) {
+      var self = this, cid = ++this.chainId;
+      return (async function () {
+        for (var i = 0; i < urls.length; i++) {
+          if (cid !== self.chainId) return false;
+          var ok = await self.play(urls[i], { inChain: true });
+          if (!ok || cid !== self.chainId) return false;
+        }
+        return true;
+      })();
     }
   };
+  function auto(list) { // toca sozinho, em sequência (respeita o botão de som)
+    list = [].concat(list || []).filter(Boolean);
+    if (!list.length || A.muted) return Promise.resolve(false);
+    return A.chain(list);
+  }
+  function unlock() { // primeiro toque da pessoa: libera o áudio para o resto do jogo
+    A.blocked = false;
+    if (A.unlocked || A.playing) return;
+    try {
+      var a = A.el; a.onended = a.onerror = null; a.src = SILENT;
+      var p = a.play();
+      if (p && p.then) p.then(function () { A.unlocked = true; if (!A.playing && a.src.indexOf("data:") === 0) a.pause(); }, function () {});
+    } catch (e) {}
+  }
+  document.addEventListener("click", unlock, true);
+  document.addEventListener("keydown", unlock, true);
+  function canAutoplay() { // o navegador deixa tocar sem nenhum toque?
+    return new Promise(function (res) {
+      try {
+        var a = A.el; a.onended = a.onerror = null; a.src = SILENT;
+        var p = a.play();
+        if (!p || !p.then) return res(true);
+        p.then(function () { a.pause(); A.unlocked = true; res(true); }, function () { res(false); });
+      } catch (e) { res(false); }
+    });
+  }
   function audioBtns(id, small) {
     var d = h("div", "aud");
     var n = h("button", "abtn" + (small ? " sm" : ""), "🔊 <span>Ouvir</span>");
     var s = h("button", "abtn" + (small ? " sm" : ""), "🐢 <span>Devagar</span>");
     n.type = s.type = "button";
     n.setAttribute("aria-label", "Ouvir a frase"); s.setAttribute("aria-label", "Ouvir a frase devagar");
-    n.onclick = function () { A.play(id, false, n); };
-    s.onclick = function () { A.play(id, true, s); };
+    n.onclick = function () { A.play(U.f(id), { btn: n }); };
+    s.onclick = function () { A.play(U.f(id), { slow: true, btn: s }); };
     d.appendChild(n); d.appendChild(s);
     return d;
   }
+
+  /* ---------- botão de som (mudo) ---------- */
+  var muteBtn = document.getElementById("mute"), introTalk = null;
+  function paintMute() {
+    muteBtn.textContent = A.muted ? "🔇" : "🔊";
+    muteBtn.setAttribute("aria-pressed", A.muted ? "true" : "false");
+    muteBtn.setAttribute("aria-label", A.muted ? "Ligar o som da Nina" : "Desligar o som da Nina");
+  }
+  muteBtn.onclick = function () {
+    A.muted = !A.muted;
+    try { localStorage.setItem(MUTE_KEY, A.muted ? "1" : "0"); } catch (e) {}
+    if (A.muted) { A.stop(); if (introTalk) introTalk(false); }
+    paintMute();
+  };
+  paintMute();
+
+  var lastAc = 0;
+  function acerto() { var n; do { n = 1 + Math.floor(Math.random() * 5); } while (n === lastAc); lastAc = n; return "acerto-" + n; }
 
   /* ---------- conversa ---------- */
   var lastWho = null;
@@ -295,6 +374,13 @@
     return r;
   }
   function push(r) { chat.appendChild(r); scrollSoon(); return r; }
+  function addReplay(bubble, list) { // 🔊 para ouvir a fala da Nina de novo (só quando as falas existem)
+    list = [].concat(list || []).filter(Boolean);
+    if (!list.length || !vozOn()) return;
+    var b = h("button", "replay", "🔊"); b.type = "button"; b.setAttribute("aria-label", "Ouvir de novo");
+    b.onclick = function () { A.chain(list); };
+    bubble.appendChild(b);
+  }
 
   async function speakStart(o, len) {
     if (!o.keep) dock.innerHTML = "";
@@ -307,12 +393,17 @@
   }
   function speakEnd(r) { push(r); lastWho = "nina"; dock.inert = false; }
 
+  // o.say = lista de áudios que tocam sozinhos quando o balão aparece; o.wait = esperar terminar
   async function nina(html, o) {
     o = o || {};
     await speakStart(o, plain(html).length);
     var r = row("nina", lastWho === "nina");
-    r.appendChild(h("div", "bub", html));
+    var b = h("div", "bub", html);
+    addReplay(b, o.say);
+    r.appendChild(b);
     speakEnd(r);
+    var p = auto(o.say);
+    if (o.wait) await p;
   }
   async function ninaCard(node, o) {
     o = o || {};
@@ -320,6 +411,8 @@
     var r = row("nina", lastWho === "nina");
     r.appendChild(node);
     speakEnd(r);
+    var p = auto(o.say);
+    if (o.wait) await p;
   }
   async function react(p, html, kind, o) {
     o = o || {};
@@ -329,8 +422,11 @@
     var b = h("div", "bub react " + (kind || ""));
     b.appendChild(pose(p));
     b.appendChild(h("span", "", html));
+    addReplay(b, o.say);
     r.appendChild(b);
     speakEnd(r);
+    var pr = auto(o.say);
+    if (o.wait) await pr;
   }
   function me(text) {
     var r = row("me");
@@ -349,7 +445,7 @@
       list.forEach(function (b, i) {
         var e = h("button", "btn " + (b.cls || (i ? "ghost" : "primary")), b.label);
         e.type = "button";
-        e.onclick = function () { res(i); };
+        e.onclick = function () { A.stop(); res(i); };
         w.appendChild(e);
       });
       dockSet(w);
@@ -362,6 +458,7 @@
       var b = h("button", "opt", v); b.type = "button"; w.appendChild(b);
       b.onclick = function () {
         if (b.disabled || !resolver) return;
+        A.stop();
         var r = resolver; resolver = null; r({ value: v, btn: b });
       };
       return b;
@@ -401,33 +498,48 @@
     vid.setAttribute("playsinline", ""); vid.setAttribute("muted", ""); vid.setAttribute("aria-hidden", "true");
     vid.tabIndex = -1; vid.poster = BASE + "intro/nina-intro-poster.jpg";
     vid.innerHTML = '<source src="' + BASE + 'intro/nina-intro.mp4" type="video/mp4"><source src="' + BASE + 'intro/nina-intro.webm" type="video/webm">';
-    var fail = function () { if (vid.parentNode) vid.replaceWith(pose("explaining", "hero")); };
-    vid.addEventListener("error", fail, true);
+    vid.addEventListener("error", function () { if (vid.parentNode) vid.replaceWith(pose("explaining", "hero")); }, true);
     var talk = function (on) { if (RM) return; try { if (on) { var p = vid.play(); if (p && p.catch) p.catch(function () {}); } else vid.pause(); } catch (e) {} };
+    introTalk = talk;
     card.appendChild(vid);
-    var play = h("button", "abtn playbig", "▶ Ouvir a Nina");
-    play.type = "button";
-    var playing = false;
-    play.onclick = function () {
-      if (playing) { A.stop(); playing = false; talk(false); play.textContent = "▶ Ouvir a Nina"; return; }
-      playing = true; play.textContent = "⏸ Pausar"; talk(true);
-      A.play(s.audio, false, play).then(function () { playing = false; talk(false); play.textContent = "↻ Ouvir de novo"; });
-    };
-    card.appendChild(play);
     var det = h("details", "txt", "<summary>Ler o texto</summary><p>" + s.texto + "</p>");
+    if (A.muted) det.open = true;
     card.appendChild(det);
+
+    var finished = false, started = false, gate = null;
+    var begin = function () {
+      started = true; talk(true);
+      return A.play(U.f(s.audio)).then(function (ok) { talk(false); return ok; });
+    };
+    // só aparece se o navegador bloquear o som automático (ex.: iPhone): um único toque libera tudo
+    var showGate = function () {
+      return new Promise(function (res) {
+        gate = h("button", "abtn playbig", "▶ Começar a conversa"); gate.type = "button";
+        card.insertBefore(gate, det);
+        gate.onclick = function () { gate.remove(); gate = null; A.blocked = false; begin().then(res); };
+      });
+    };
+    var main = async function () {
+      if (A.muted) return new Promise(function () {});
+      var ok = (await canAutoplay()) ? await begin() : false;
+      if (!ok && !finished && (A.blocked || !started)) await showGate();
+    };
+
     await ninaCard(card);
-    await buttons([{ label: s.button || "Continuar ➜", cls: "primary" }]);
-    A.stop(); talk(false);
+    var skipP = buttons([{ label: A.muted ? "Continuar ➜" : "Pular a introdução ➜", cls: "ghost" }]);
+    await Promise.race([main(), skipP]);
+    finished = true; A.stop(); talk(false); introTalk = null;
+    if (gate) gate.remove();
+    await sleep(RM ? 0 : 300);
   };
 
   S.say = async function (s) {
-    await nina(s.text);
+    await nina(s.text, { say: [U.v(s.fala)], wait: true });
     await sleep(RM ? 0 : 350);
   };
 
   S.menu = async function (s) {
-    await nina(s.text);
+    await nina(s.text, { say: [U.v(s.fala)] });
     var i = await buttons(s.buttons.map(function (b, k) { return { label: b.label, cls: k ? "ghost" : "primary" }; }));
     me(s.buttons[i].label);
     if (s.buttons[i].goto) return { goto: s.buttons[i].goto };
@@ -441,14 +553,14 @@
     card.appendChild(audioBtns(s.audio));
     card.appendChild(h("div", "pt", s.pt));
     card.appendChild(h("div", "tip", "💡 " + s.tip));
-    await ninaCard(card);
+    await ninaCard(card, { say: [U.f(s.audio), U.v(s.fala)] }); // a frase toca sozinha, depois a explicação da Nina
     await buttons([{ label: s.button || "Entendi 👍", cls: "primary" }]);
   };
 
   S.escolha = async function (s) {
     var sc = sentCard(s);
     sc.el.insertBefore(h("div", "lbl", "Sua vez 👇"), sc.el.firstChild);
-    await ninaCard(sc.el);
+    await ninaCard(sc.el, { say: [U.v("sua-vez")] });
     var ui = optionsUI(shuffle(s.options));
     var errs = 0;
     for (;;) {
@@ -457,20 +569,20 @@
         pick.btn.classList.add("good");
         ui.btns.forEach(function (b) { b.disabled = true; });
         sc.fill(s.resp);
-        await react("happy", s.ok, "ok", { keep: true });
-        await sleep(RM ? 300 : 1100);
+        await react("happy", s.ok, "ok", { keep: true, say: [U.v(acerto())], wait: true });
+        await sleep(RM ? 200 : 500);
         return;
       }
       errs++;
       pick.btn.classList.add("bad"); pick.btn.disabled = true;
-      await react(errs > 1 ? "hint" : "oops", s.dica, "bad", { keep: true });
+      await react(errs > 1 ? "hint" : "oops", s.dica, "bad", { keep: true, say: [U.v(s.dicaFala), U.v("tenta-de-novo")] });
     }
   };
 
   S.desafio = async function (s) {
-    await nina(s.intro);
+    await nina(s.intro, { say: [U.v(s.fala)], wait: true });
     var queue = s.aleatorio ? shuffle(s.itens) : s.itens.slice();
-    var total = s.itens.length, done = 0, requeued = [];
+    var total = s.itens.length, done = 0;
     var groupsBtn = null;
     if (s.grupos) {
       groupsBtn = h("button", "linkbtn", "Ver os grupos");
@@ -492,20 +604,20 @@
         ui.btns.forEach(function (b) { b.disabled = true; });
         sc.fill(it.resp);
         done++;
-        await react("happy", "Isso! <b>" + plain(it.frase.replace("___", it.resp)) + "</b>", "ok", { keep: true });
-        await sleep(RM ? 300 : 900);
+        await react("happy", "Isso! <b>" + plain(it.frase.replace("___", it.resp)) + "</b>", "ok", { keep: true, say: [U.v(acerto())], wait: true });
+        await sleep(RM ? 200 : 400);
       } else {
         pick.btn.classList.add("bad");
         ui.btns.forEach(function (b) { b.disabled = true; });
         queue.push(it);
-        await react("oops", "Quase! " + it.dica + " Essa volta no final 😉", "bad", { keep: true });
+        await react("oops", "Quase! " + it.dica + " Essa volta no final 😉", "bad", { keep: true, say: [U.v(it.dicaFala), U.v("volta-no-final")] });
         await buttons([{ label: "Continuar ➜", cls: "primary" }]);
       }
     }
   };
 
   S.padrao = async function (s) {
-    if (s.text) await nina(s.text);
+    if (s.text) await nina(s.text, { say: [U.v(s.fala)], wait: true });
     await ninaCard(patternCard(s));
     await buttons([{ label: "Entendi 👍", cls: "primary" }]);
   };
@@ -521,23 +633,24 @@
       card.appendChild(audioBtns(s.audio));
       reveal = h("div", "");
       card.appendChild(reveal);
+      await ninaCard(card, { say: [U.f(s.audio)] }); // o áudio toca sozinho
     } else {
       card.appendChild(h("div", "lbl", "Como fica em inglês?"));
       if (s.img) card.appendChild(ill(s.img));
       card.appendChild(h("div", "pt big", s.pt));
+      await ninaCard(card, { say: [U.v(s.ptFala)] });
     }
-    await ninaCard(card);
 
     var tiles = shuffle(s.pecas.concat(s.extras || [])).map(function (t, i) { return { id: i, text: t, locked: false, bad: false }; });
     // evita que o embaralhado já saia na ordem certa
     if (tiles.length > 1 && tiles.slice(0, N).every(function (t, k) { return t.text === s.pecas[k]; })) tiles.push(tiles.shift());
     var slots = new Array(N).fill(null);
-    var errors = 0, finished = false, busy = false;
+    var errors = 0, finished = false, busy = false, hintText = null;
 
     var slotsEl = h("div", "slots"), bankEl = h("div", "bank");
     slotsEl.setAttribute("aria-label", "Sua frase");
     function tileEl(t, inSlot) {
-      var b = h("button", "tile" + (t.locked ? " locked" : "") + (t.bad ? " bad" : ""), t.text);
+      var b = h("button", "tile" + (t.locked ? " locked" : "") + (t.bad ? " bad" : "") + (!inSlot && t.text === hintText ? " hint" : ""), t.text);
       b.type = "button";
       if (t.locked) b.disabled = true;
       b.onclick = function () { clicked(t, inSlot); };
@@ -554,6 +667,7 @@
     }
     var resolveDone;
     var donePromise = new Promise(function (r) { resolveDone = r; });
+    var slug = function (x) { return x.toLowerCase().replace(/\s+/g, "-"); };
 
     async function check() {
       busy = true;
@@ -563,8 +677,8 @@
         render();
         finished = true;
         if (listen) { reveal.innerHTML = '<div class="en">' + sentence + '</div><div class="pt">' + s.pt + "</div>"; }
-        await react("happy", s.ok || "Isso! <b>" + sentence + "</b>", "ok", { keep: true });
-        await Promise.race([A.play(s.audio, false, null), sleep(4000)]);
+        await react("happy", s.ok || "Isso! <b>" + sentence + "</b>", "ok", { keep: true, say: [U.v(acerto())], wait: true });
+        await Promise.race([auto([U.f(s.audio)]), sleep(4500)]); // a frase inteira toca sozinha
         await sleep(RM ? 200 : 500);
         resolveDone();
         return;
@@ -579,25 +693,31 @@
       });
       render();
       var k0 = slots.findIndex(function (t) { return !t || !t.locked; });
+      var target = s.pecas[k0 < 0 ? 0 : k0];
       if (errors === 1) {
-        await react("oops", "Quase! As peças certas ficaram no lugar. Tenta de novo 😊", "bad", { keep: true });
+        await react("oops", "Quase! As peças certas ficaram no lugar. Tenta de novo 😊", "bad", { keep: true, say: [U.v("pecas-quase")] });
       } else if (listen) {
         if (!hintBox) {
           hintBox = h("div", "tip", "💡 Dica: a frase significa “" + s.pt + "”");
           card.appendChild(hintBox);
         }
-        await react("hint", "Uma ajudinha: olhe a tradução no cartão 😉", "bad", { keep: true });
+        await react("hint", "Uma ajudinha: a frase significa “" + s.pt + "” 😉", "bad", { keep: true, say: [U.v("ajudinha"), U.v(s.ptFala)] });
+      } else if (k0 <= 0) {
+        hintText = target; render();
+        await react("hint", "Começa com <b>" + target + "</b> 😉", "bad", { keep: true, say: [U.v("comeca-com"), U.v("w-" + slug(target))] });
       } else {
-        var first = s.pecas[k0 < 0 ? 0 : k0];
-        await react("hint", (k0 <= 0 ? "Começa com <b>" : "Depois vem <b>") + first + "</b> 😉", "bad", { keep: true });
+        hintText = target; render();
+        await react("hint", "Olha a próxima peça, ela está piscando 😉", "bad", { keep: true, say: [U.v("proxima-peca")] });
       }
       busy = false;
     }
     function clicked(t, inSlot) {
       if (busy || finished || t.locked) return;
+      A.stop();
       if (inSlot) { slots[slots.indexOf(t)] = null; render(); return; }
       var k = slots.indexOf(null);
       if (k < 0) return;
+      hintText = null;
       slots[k] = t; render();
       if (slots.indexOf(null) < 0) check();
     }
@@ -619,13 +739,12 @@
       d.appendChild(h("div", "t", "<b>" + it.en + "</b>" + (it.pt ? "<span>" + it.pt + "</span>" : "")));
       var b = h("button", "abtn sm", "🔊"); b.type = "button";
       b.setAttribute("aria-label", "Ouvir " + it.en);
-      b.onclick = function () { A.play(it.audio, false, b); };
+      b.onclick = function () { A.play(U.f(it.audio), { btn: b }); };
       d.appendChild(b);
       card.appendChild(d);
     });
-    await ninaCard(card);
+    await ninaCard(card, { say: [U.v(s.fala)] });
     await buttons([{ label: s.button || "Continuar ➜", cls: "primary" }]);
-    A.stop();
   };
 
   S.final = async function (s) {
@@ -642,7 +761,7 @@
       wrap.appendChild(l);
     });
     card.appendChild(wrap);
-    await ninaCard(card);
+    await ninaCard(card, { say: [U.v(s.fala)] });
     var cta = h("a", "btn cta", C.cta.label);
     cta.href = C.cta.url; cta.target = "_top";
     var again = h("button", "btn ghost", s.jogarDeNovo || "Jogar de novo");
@@ -664,15 +783,25 @@
     }
   }
 
+  function prefetch() { // deixa as frases no cache para tocarem sem atraso
+    var ids = {};
+    C.exercises.forEach(function (ex) { ex.steps.forEach(function (s) {
+      if (s.audio) ids[s.audio] = 1;
+      (s.itens || []).forEach(function (it) { if (it.audio) ids[it.audio] = 1; });
+    }); });
+    var idle = window.requestIdleCallback || function (f) { return setTimeout(f, 1500); };
+    idle(function () { Object.keys(ids).forEach(function (id) { try { fetch(U.f(id)).catch(function () {}); } catch (e) {} }); });
+  }
+
   async function boot() {
-    preload();
+    preload(); prefetch();
     var st = store.get(), start = 0;
     if (st.i > 0 && st.i < flat.length) {
       setProgress(st.i);
       if (st.done) {
         start = flat.length - 1;
       } else {
-        await nina("Que bom te ver de novo! 😊 Quer continuar de onde parou?");
+        await nina("Que bom te ver de novo! 😊 Quer continuar de onde parou?", { say: [U.v("retomada")] });
         var c = await buttons([{ label: "Continuar de onde parei", cls: "primary" }, { label: "Começar do zero", cls: "ghost" }]);
         if (c === 0) { me("Continuar de onde parei"); start = st.i; }
         else { me("Começar do zero"); store.clear(); start = 0; }
