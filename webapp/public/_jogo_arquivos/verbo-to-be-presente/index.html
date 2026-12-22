@@ -89,6 +89,14 @@
   /* Intro */
   .herovid{display:block; width:100%; aspect-ratio:960/494; object-fit:cover; border-radius:14px; background:#EFE9E2; margin:0 0 10px}
   .hero{display:block; margin:0 auto 6px; width:236px; max-width:80%; height:auto}
+  .soundask{position:absolute; inset:0; z-index:20; background:var(--bg); display:flex; align-items:center; justify-content:center; padding:20px}
+  .soundask .box{background:#fff; border-radius:20px; padding:26px 20px 20px; width:min(100%,380px); text-align:center; box-shadow:0 6px 22px rgba(34,56,58,.14)}
+  .soundask .ico{font-size:46px; line-height:1}
+  .soundask h2{margin:10px 0 6px; font-size:22px; line-height:1.25}
+  .soundask p{margin:0 0 16px; color:var(--soft); font-size:15.5px}
+  .soundask .btn{width:100%; margin-top:10px}
+  .replayvid{margin:0 0 6px; width:100%; justify-content:center}
+  .replayvid[hidden]{display:none}
   .playbig{display:flex; width:100%; justify-content:center; min-height:52px; font-size:17px}
   details.txt{margin-top:10px; font-size:15px; color:var(--soft)}
   details.txt summary{cursor:pointer; font-weight:700; color:var(--teal)}
@@ -271,11 +279,12 @@
       this.playing = false;
       var r = this.res; this.res = null; if (r) r(!!ok);
     },
-    stop: function () { this.token++; this.chainId++; try { this.el.pause(); } catch (e) {} this._finish(false); },
+    stop: function () { this.token++; this.chainId++; try { this.el.pause(); } catch (e) {} if (window.__introVid) try { window.__introVid.pause(); } catch (e) {} this._finish(false); },
     // devolve uma promessa: true = terminou (ou arquivo ausente), false = interrompido/bloqueado
     play: function (url, o) {
       o = o || {};
       var self = this, my = ++this.token;
+      if (window.__introVid) try { window.__introVid.pause(); } catch (e) {}
       if (!o.inChain) this.chainId++;
       this._finish(false);
       return new Promise(function (res) {
@@ -357,7 +366,7 @@
   muteBtn.onclick = function () {
     A.muted = !A.muted;
     try { localStorage.setItem(MUTE_KEY, A.muted ? "1" : "0"); } catch (e) {}
-    if (A.muted) { A.stop(); if (introTalk) introTalk(false); }
+    if (A.muted) { A.stop(); if (introTalk) introTalk(false); if (window.__introVid) try { window.__introVid.pause(); } catch (e) {} }
     paintMute();
   };
   paintMute();
@@ -509,7 +518,19 @@
     vid.innerHTML = '<source src="' + BASE + 'intro/nina-intro.mp4" type="video/mp4"><source src="' + BASE + 'intro/nina-intro.webm" type="video/webm">';
     vid.addEventListener("error", function () { if (vid.parentNode) vid.replaceWith(pose("explaining", "hero")); }, true);
     introTalk = function (on) { try { if (!on) vid.pause(); } catch (e) {} };
+    window.__introVid = vid;
     card.appendChild(vid);
+    // botão para rever o vídeo (aparece quando ele não está tocando)
+    var rb = h("button", "abtn replayvid", A.muted ? "▶ Assistir ao vídeo" : "↻ Assistir de novo"); rb.type = "button"; rb.hidden = !A.muted;
+    rb.onclick = function () {
+      A.stop();
+      if (A.muted) { A.muted = false; try { localStorage.setItem(MUTE_KEY, "0"); } catch (e) {} paintMute(); }
+      try { vid.currentTime = 0; var pp = vid.play(); if (pp && pp.catch) pp.catch(function () {}); } catch (e) {}
+    };
+    vid.addEventListener("play", function () { rb.hidden = true; });
+    vid.addEventListener("pause", function () { rb.hidden = false; });
+    vid.addEventListener("ended", function () { rb.hidden = false; });
+    card.appendChild(rb);
     var det = h("details", "txt", "<summary>Ler o texto</summary><p>" + s.texto + "</p>");
     if (A.muted) det.open = true;
     card.appendChild(det);
@@ -541,7 +562,7 @@
     await ninaCard(card);
     var skipP = buttons([{ label: A.muted ? "Continuar ➜" : "Pular a introdução ➜", cls: "ghost" }]);
     await Promise.race([main(), skipP]);
-    finished = true; A.stop(); try { vid.pause(); } catch (e) {} introTalk = null;
+    finished = true; A.stop(); try { vid.pause(); } catch (e) {} rb.hidden = false;
     if (gate) gate.remove();
     await sleep(RM ? 0 : 400);
   };
@@ -810,8 +831,29 @@
     idle(function () { Object.keys(ids).forEach(function (id) { try { fetch(U.f(id)).catch(function () {}); } catch (e) {} }); });
   }
 
+  function soundAsk() { // antes de tudo: avisa que tem som (e o toque libera o áudio no celular)
+    return new Promise(function (res) {
+      var ov = h("div", "soundask");
+      ov.innerHTML = '<div class="box" role="dialog" aria-labelledby="sa-t"><div class="ico">🔊</div>' +
+        '<h2 id="sa-t">Este jogo tem som!</h2>' +
+        '<p>A Nina conversa com você em áudio. Ligue o som do seu aparelho para ouvir. Se preferir, dá para jogar sem som. Você pode ligar ou desligar quando quiser, no botão 🔊 do topo.</p></div>';
+      var box = ov.firstChild;
+      var on = h("button", "btn primary", "🔊 Continuar com som"), off = h("button", "btn ghost", "🔇 Continuar sem som");
+      on.type = off.type = "button";
+      var go = function (mute) {
+        A.muted = mute; try { localStorage.setItem(MUTE_KEY, mute ? "1" : "0"); } catch (e) {}
+        paintMute(); ov.remove(); res();
+      };
+      on.onclick = function () { go(false); }; off.onclick = function () { go(true); };
+      box.appendChild(on); box.appendChild(off);
+      document.querySelector(".app").appendChild(ov);
+      on.focus();
+    });
+  }
+
   async function boot() {
     preload(); prefetch();
+    await soundAsk();
     var st = store.get(), start = 0;
     if (st.i > 0 && st.i < flat.length) {
       setProgress(st.i);
