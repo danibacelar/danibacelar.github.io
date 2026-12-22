@@ -168,7 +168,6 @@ export default function JogoDetalhePage() {
               display: "flex",
               gap: 24,
               alignItems: "center",
-              justifyContent: "center",
               flexWrap: "wrap",
               marginBottom: 32,
             }}
