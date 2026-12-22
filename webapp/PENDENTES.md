@@ -42,6 +42,32 @@ gramática em inglês, narrado pela Nina). Esqueleto já combinado:
 Esse jogo ainda não foi construído (arquivo jogável) — só o planejamento
 está pronto. A conversa nova pode seguir direto pra construção.
 
+## 🔢 MATEMÁTICA — leia isto primeiro se a conversa for sobre criar/revisar jogos de matemática
+A Dani abriu uma conversa separada só pra jogos de matemática (além da de
+jogos de inglês e desta aqui, que cuida só do site). O que já ficou
+combinado:
+
+**Personagem:** Leo ("Math & Logic") narra/reage dentro dos jogos de
+matemática — igual a Nina faz nos jogos de inglês. Sprites/poses de Leo
+vêm do mesmo elenco novo salvo em `public/assets/characters/`
+(`elenco-corpo-inteiro.jpg` e `elenco-expressoes-sheet.jpg`, com 8
+poses/expressões por personagem) — ainda precisam ser recortadas em
+imagens individuais (igual já foi feito com a raposinha em
+`public/assets/mascot/poses/`) antes de usar no jogo.
+
+**Jogo da tabuada:** a Dani já tem pronto um jogo completo da tabuada do
+1 ao 10. Decisão tomada: dividir esse conteúdo em dois —
+- **Grátis (hook):** só as tabuadas do **3, 5 e 7** — escolhidas de
+  propósito por cobrir uma faixa de dificuldade (5 é fácil, 3 é média, 7
+  é uma das mais difíceis de decorar), pra já mostrar que o jogo lida
+  com desafio de verdade e não só o básico.
+- **Pago:** tabuada completa (1 ao 10), ou as tabuadas restantes como
+  complemento — a estrutura exata (um jogo só com "desbloqueio parcial"
+  vs. dois jogos separados no catálogo) fica a critério de quem for
+  construir, mas o free precisa ficar marcado `free: true` e
+  `subject: "matematica"` em `data/games.ts` pra aparecer na aba
+  "Matemática" de `/jogos/gratis` (que já existe, só está vazia hoje).
+
 ## Próximo item já combinado
 - Aviso de expiração de créditos por e-mail: mandar aviso ~3 dias antes
   de um jogo comprado vencer (hoje ele simplesmente trava sem avisar
