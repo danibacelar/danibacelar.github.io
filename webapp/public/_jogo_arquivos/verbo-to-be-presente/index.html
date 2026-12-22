@@ -28,6 +28,13 @@
     body{align-items:center}
     .app{height:min(calc(100dvh - 32px),860px); border-radius:22px; box-shadow:0 18px 60px rgba(34,56,58,.22)}
   }
+  /* computador: o jogo cresce (zoom) para não ficar pequeno numa tela grande */
+  @media (min-width:900px) and (min-height:720px){
+    .app{zoom:1.25; height:calc((100dvh - 32px)/1.25)}
+  }
+  @media (min-width:1100px) and (min-height:900px){
+    .app{zoom:1.5; height:calc((100dvh - 48px)/1.5)}
+  }
 
   /* ---------- Cabeçalho ---------- */
   .top{background:#fff; border-bottom:1px solid var(--line); padding:12px 16px 10px; display:flex; flex-direction:column; gap:7px; flex:none}
@@ -80,7 +87,7 @@
   .abtn.sm{min-height:36px; padding:4px 12px; font-size:14px}
 
   /* Intro */
-  .herovid{display:block; width:100%; aspect-ratio:4/3; object-fit:cover; border-radius:14px; background:#EFE9E2; margin:0 0 10px}
+  .herovid{display:block; width:100%; aspect-ratio:960/494; object-fit:cover; border-radius:14px; background:#EFE9E2; margin:0 0 10px}
   .hero{display:block; margin:0 auto 6px; width:236px; max-width:80%; height:auto}
   .playbig{display:flex; width:100%; justify-content:center; min-height:52px; font-size:17px}
   details.txt{margin-top:10px; font-size:15px; color:var(--soft)}
@@ -385,6 +392,7 @@
   async function speakStart(o, len) {
     if (!o.keep) dock.innerHTML = "";
     dock.inert = true;
+    if (o.instant) { await sleep(RM ? 0 : 120); return; }
     var t = row("nina", lastWho === "nina");
     t.appendChild(h("div", "bub typing", "<i></i><i></i><i></i>"));
     push(t);
@@ -491,16 +499,16 @@
   var S = {};
 
   S.intro = async function (s) {
+    // 1) a primeira mensagem da Nina; 2) o vídeo de introdução (com a voz e a boca já sincronizadas)
+    if (s.abertura) await nina(s.abertura, { say: [U.v(s.aberturaFala)], wait: true });
     var card = h("div", "bub card");
-    // vídeo da Nina "falando": mudo (o áudio é o da intro) e só se mexe enquanto o áudio toca
     var vid = h("video", "herovid");
-    vid.muted = true; vid.loop = true; vid.playsInline = true; vid.preload = "auto";
-    vid.setAttribute("playsinline", ""); vid.setAttribute("muted", ""); vid.setAttribute("aria-hidden", "true");
+    vid.loop = false; vid.playsInline = true; vid.preload = "auto"; vid.muted = false;
+    vid.setAttribute("playsinline", "");
     vid.tabIndex = -1; vid.poster = BASE + "intro/nina-intro-poster.jpg";
     vid.innerHTML = '<source src="' + BASE + 'intro/nina-intro.mp4" type="video/mp4"><source src="' + BASE + 'intro/nina-intro.webm" type="video/webm">';
     vid.addEventListener("error", function () { if (vid.parentNode) vid.replaceWith(pose("explaining", "hero")); }, true);
-    var talk = function (on) { if (RM) return; try { if (on) { var p = vid.play(); if (p && p.catch) p.catch(function () {}); } else vid.pause(); } catch (e) {} };
-    introTalk = talk;
+    introTalk = function (on) { try { if (!on) vid.pause(); } catch (e) {} };
     card.appendChild(vid);
     var det = h("details", "txt", "<summary>Ler o texto</summary><p>" + s.texto + "</p>");
     if (A.muted) det.open = true;
@@ -508,8 +516,13 @@
 
     var finished = false, started = false, gate = null;
     var begin = function () {
-      started = true; talk(true);
-      return A.play(U.f(s.audio)).then(function (ok) { talk(false); return ok; });
+      return new Promise(function (res) {
+        var p;
+        vid.onended = function () { res(true); };
+        try { vid.muted = false; p = vid.play(); } catch (e) { return res(false); }
+        if (p && p.then) p.then(function () { started = true; }, function () { res(false); });
+        else started = true;
+      });
     };
     // só aparece se o navegador bloquear o som automático (ex.: iPhone): um único toque libera tudo
     var showGate = function () {
@@ -522,15 +535,15 @@
     var main = async function () {
       if (A.muted) return new Promise(function () {});
       var ok = (await canAutoplay()) ? await begin() : false;
-      if (!ok && !finished && (A.blocked || !started)) await showGate();
+      if (!ok && !finished && !started) await showGate();
     };
 
     await ninaCard(card);
     var skipP = buttons([{ label: A.muted ? "Continuar ➜" : "Pular a introdução ➜", cls: "ghost" }]);
     await Promise.race([main(), skipP]);
-    finished = true; A.stop(); talk(false); introTalk = null;
+    finished = true; A.stop(); try { vid.pause(); } catch (e) {} introTalk = null;
     if (gate) gate.remove();
-    await sleep(RM ? 0 : 300);
+    await sleep(RM ? 0 : 400);
   };
 
   S.say = async function (s) {
@@ -539,7 +552,7 @@
   };
 
   S.menu = async function (s) {
-    await nina(s.text, { say: [U.v(s.fala)] });
+    if (s.text) await nina(s.text, { say: [U.v(s.fala)] });
     var i = await buttons(s.buttons.map(function (b, k) { return { label: b.label, cls: k ? "ghost" : "primary" }; }));
     me(s.buttons[i].label);
     if (s.buttons[i].goto) return { goto: s.buttons[i].goto };
@@ -557,6 +570,8 @@
     await buttons([{ label: s.button || "Entendi 👍", cls: "primary" }]);
   };
 
+  function sentId(frase, resp) { return plain(frase.replace('___', resp)).toLowerCase().replace(/[^a-z ]/g, '').trim().replace(/\s+/g, '-'); }
+
   S.escolha = async function (s) {
     var sc = sentCard(s);
     sc.el.insertBefore(h("div", "lbl", "Sua vez 👇"), sc.el.firstChild);
@@ -570,6 +585,7 @@
         ui.btns.forEach(function (b) { b.disabled = true; });
         sc.fill(s.resp);
         await react("happy", s.ok, "ok", { keep: true, say: [U.v(acerto())], wait: true });
+        await Promise.race([auto([U.f(sentId(s.frase, s.resp))]), sleep(4500)]); // repete a frase inteira em inglês
         await sleep(RM ? 200 : 500);
         return;
       }
@@ -605,6 +621,7 @@
         sc.fill(it.resp);
         done++;
         await react("happy", "Isso! <b>" + plain(it.frase.replace("___", it.resp)) + "</b>", "ok", { keep: true, say: [U.v(acerto())], wait: true });
+        await Promise.race([auto([U.f(sentId(it.frase, it.resp))]), sleep(4500)]); // repete a frase inteira em inglês
         await sleep(RM ? 200 : 400);
       } else {
         pick.btn.classList.add("bad");
@@ -617,8 +634,8 @@
   };
 
   S.padrao = async function (s) {
-    if (s.text) await nina(s.text, { say: [U.v(s.fala)], wait: true });
-    await ninaCard(patternCard(s));
+    if (s.text) await nina(s.text, { say: [U.v(s.fala)] }); // sem esperar: o cartão chega junto, como 2 mensagens seguidas
+    await ninaCard(patternCard(s), { instant: !!s.text, keep: !!s.text });
     await buttons([{ label: "Entendi 👍", cls: "primary" }]);
   };
 
@@ -641,7 +658,7 @@
       await ninaCard(card, { say: [U.v(s.ptFala)] });
     }
 
-    var tiles = shuffle(s.pecas.concat(s.extras || [])).map(function (t, i) { return { id: i, text: t, locked: false, bad: false }; });
+    var tiles = shuffle(s.pecas.concat(listen ? [] : (s.extras || []))).map(function (t, i) { return { id: i, text: t, locked: false, bad: false }; });
     // evita que o embaralhado já saia na ordem certa
     if (tiles.length > 1 && tiles.slice(0, N).every(function (t, k) { return t.text === s.pecas[k]; })) tiles.push(tiles.shift());
     var slots = new Array(N).fill(null);
