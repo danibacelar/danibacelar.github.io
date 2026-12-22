@@ -30,7 +30,7 @@ window.GAME_CONTENT = {
 
   // 🎙️ FALAS DA NINA (ElevenLabs): troque para true quando os arquivos de /audio/nina existirem.
   // Com "false" o jogo toca só as frases em inglês (e a intro).
-  voz: { ativa: false },
+  voz: { ativa: true },
 
   // ▶ BOTÃO "QUERO CONTINUAR" DA TELA FINAL — troque o link aqui:
   cta: {
