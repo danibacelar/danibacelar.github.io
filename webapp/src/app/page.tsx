@@ -46,7 +46,7 @@ export default function HomePage() {
         </div>
       </header>
 
-      <section className="section" style={{ paddingTop: "clamp(48px, 7vw, 88px)" }}>
+      <section className="section" style={{ paddingTop: "clamp(24px, 3vw, 40px)" }}>
         <div className="wrap">
           <Reveal>
             <div
