@@ -220,7 +220,7 @@ window.GAME_CONTENT = {
         { t: "montar", img: "pron-we", pt: "Nós somos amigos.", ptFala: "pt-amigos",
           pecas: ["We", "are", "friends"], audio: "we-are-friends" },
         { t: "montar", img: "scene-work", pt: "Eles estão no trabalho.", ptFala: "pt-trabalho",
-          pecas: ["They", "are", "at", "work"], extras: ["is"], audio: "they-are-at-work" },
+          pecas: ["They", "are", "at", "work"], audio: "they-are-at-work" },
 
         {
           t: "conquista",

@@ -491,7 +491,10 @@
     if (it.img) card.appendChild(ill(it.img));
     var s = h("div", "sent", it.frase.replace("___", '<span class="blank"></span>'));
     card.appendChild(s);
-    return { el: card, fill: function (t) { var b = s.querySelector(".blank"); b.textContent = t; b.classList.add("filled"); } };
+    return { el: card, fill: function (t) {
+      var b = s.querySelector(".blank"); b.textContent = t; b.classList.add("filled");
+      if (!card.querySelector(".aud")) card.appendChild(audioBtns(sentId(it.frase, t), true)); // 🔊 / 🐢 para ouvir a frase de novo
+    } };
   }
   function patternCard(s) {
     var card = h("div", "bub card");
@@ -586,7 +589,9 @@
     card.appendChild(h("div", "en", s.en));
     card.appendChild(audioBtns(s.audio));
     card.appendChild(h("div", "pt", s.pt));
-    card.appendChild(h("div", "tip", "💡 " + s.tip));
+    var tipEl = h("div", "tip", "💡 " + s.tip);
+    addReplay(tipEl, [U.v(s.fala)]); // 🔊 para ouvir a Nina explicando de novo
+    card.appendChild(tipEl);
     await ninaCard(card, { say: [U.f(s.audio), U.v(s.fala)] }); // a frase toca sozinha, depois a explicação da Nina
     await buttons([{ label: s.button || "Entendi 👍", cls: "primary" }]);
   };
