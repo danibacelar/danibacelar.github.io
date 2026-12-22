@@ -55,18 +55,50 @@ poses/expressões por personagem) — ainda precisam ser recortadas em
 imagens individuais (igual já foi feito com a raposinha em
 `public/assets/mascot/poses/`) antes de usar no jogo.
 
-**Jogo da tabuada:** a Dani já tem pronto um jogo completo da tabuada do
-1 ao 10. Decisão tomada: dividir esse conteúdo em dois —
-- **Grátis (hook):** só as tabuadas do **3, 5 e 7** — escolhidas de
-  propósito por cobrir uma faixa de dificuldade (5 é fácil, 3 é média, 7
-  é uma das mais difíceis de decorar), pra já mostrar que o jogo lida
-  com desafio de verdade e não só o básico.
-- **Pago:** tabuada completa (1 ao 10), ou as tabuadas restantes como
-  complemento — a estrutura exata (um jogo só com "desbloqueio parcial"
-  vs. dois jogos separados no catálogo) fica a critério de quem for
-  construir, mas o free precisa ficar marcado `free: true` e
-  `subject: "matematica"` em `data/games.ts` pra aparecer na aba
-  "Matemática" de `/jogos/gratis` (que já existe, só está vazia hoje).
+**Sprites do Leo — FEITO:** recortados da folha de expressões em
+`public/assets/characters/leo/` (`leo-<pose>.png` e `.webp`, fundo
+transparente, SEM os balões em inglês que vinham desenhados): `normal`,
+`greeting`, `happy`, `thinking`, `oops`, `hint`, `excited`, `curious`.
+Pip e Dona Cora ainda não foram recortados.
+
+**Jogo da tabuada — FEITO (2 jogos no catálogo, 1 motor):** a tabuada
+original da Dani (repo `danibacelar/3ano-tabuada_math`) virou
+`public/assets/games/tabuada/` (style.css, data.js, game.js, img/). Os dois
+jogos só mudam o `index.html` (`window.TABUADA_MODE`):
+- `tabuada-3-5-7` — GRÁTIS (`free: true`, `subject: "matematica"`): mapa
+  completo, mas só as fases 3, 5 e 7 jogáveis; as outras aparecem
+  trancadas e o Leo oferece a versão completa. Sem Challenge.
+- `tabuada-completa` — PAGO (10 créditos, preço provisório — Dani decide):
+  fases 1 a 10 + Challenge.
+- O progresso usa a mesma chave de `localStorage` nos dois: quem joga o
+  grátis e compra depois continua de onde parou.
+- O Leo aparece na abertura, na tela de cada fase (truque da tabuada),
+  reage a acerto/erro, dá dica de soma repetida no 2º erro e comenta o
+  resultado da rodada.
+- Em ambos os modos, para mudar o texto do Leo mexa em `data.js` (`LEO_*`).
+
+**Padrão de som (vale para TODOS os jogos):** antes de tudo aparece a tela
+"Este jogo tem som!" com "🔊 Continuar com som" / "🔇 Continuar sem som".
+Com som, tudo toca sozinho (o toque também libera o áudio no celular);
+sem som, nada toca e a introdução já abre o "Ler o texto". O botão 🔊 do
+topo fica nos dois casos. Implementado na Nina (verbo-to-be-presente) e
+na tabuada (`soundAsk()` / `setMuted()` em `assets/games/tabuada/game.js`).
+Todo jogo novo, de inglês ou matemática, segue isso.
+
+**Áudios do Leo na tabuada:** o jogo já está pronto pra tocar, mas os mp3
+ainda não existem. Lista completa (48 falas, com texto e prompt de voz)
+em `webapp/AUDIOS-TABUADA.md` (gerada a partir de `data.js`). Depois de
+salvar os mp3 em `public/assets/games/tabuada/audio/leo/<id>.mp3`, trocar
+`LEO_AUDIO.ativa` para `true` em `data.js`.
+
+**Pendências da tabuada:**
+- Gerar os 48 áudios do Leo (ver acima).
+- Confirmar o preço da versão completa (hoje 10 créditos). A Dani decidiu
+  que a versão paga é o jogo COMPLETO de 1 a 10 (não só o complemento).
+- Imagens do jogo estão pesadas (~7 MB no total, balões/flores em PNG de
+  ~180 KB cada): vale otimizar/converter pra webp depois.
+- Se a Dani criar mais jogos de matemática, reaproveitar os sprites do Leo
+  e o padrão grátis/pago deste.
 
 ## Próximo item já combinado
 - Aviso de expiração de créditos por e-mail: mandar aviso ~3 dias antes

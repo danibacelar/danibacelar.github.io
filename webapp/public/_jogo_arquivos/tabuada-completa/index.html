@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Aventura da Tabuada</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/games/tabuada/style.css?v=3">
+</head>
+<body>
+<button id="mute" type="button" aria-pressed="false" aria-label="Desligar o som do Leo">🔊</button>
+<div id="app">
+
+  <!-- TELA INICIAL -->
+  <section id="screen-home" class="screen active">
+    <h1 class="home-title">Aventura da Tabuada</h1>
+    <p class="home-subtitle">Explore o mapa com o Leo e vire mestre da multiplicação — do 1 ao 10!</p>
+    <div class="leo-home">
+      <img class="leo-img" src="/assets/characters/leo/leo-greeting.webp" alt="Leo" draggable="false">
+      <div class="leo-bubble" id="leo-home-text"></div>
+    </div>
+    <div class="home-actions">
+      <button id="btn-start" class="btn-primary">Começar Aventura</button>
+    </div>
+    <a id="home-reset-link" class="home-reset-link" style="display:none;">Reiniciar progresso</a>
+  </section>
+
+  <!-- MAPA -->
+  <section id="screen-map" class="screen">
+    <div class="map-wrap">
+      <img class="map-bg" src="/assets/games/tabuada/img/map.jpg" alt="Mapa da aventura">
+      <svg class="map-path-svg" id="map-path-svg" viewBox="0 0 100 100" preserveAspectRatio="none"></svg>
+      <div class="map-topbar">
+        <div class="map-title">Escolha uma área</div>
+        <div class="map-total-stars" id="total-stars-label">⭐ 0 / 9</div>
+      </div>
+      <div class="map-nodes" id="map-nodes"></div>
+      <div class="round-toast" id="round-toast"></div>
+      <div class="locked-toast" id="locked-toast"></div>
+      <div class="leo-map" id="leo-map">
+        <img class="leo-img" id="leo-map-img" src="/assets/characters/leo/leo-normal.webp" alt="Leo" draggable="false">
+        <div class="leo-bubble">
+          <span id="leo-map-text"></span>
+          <a class="leo-map-cta" id="leo-map-cta" href="/jogos/tabuada-completa" target="_top" hidden>Conhecer a Aventura Completa</a>
+        </div>
+      </div>
+      <div class="map-footer">
+        <a class="map-upsell" id="map-upsell" href="/jogos/tabuada-completa" target="_top" hidden>🔓 Liberar as outras tabuadas</a>
+        <button class="map-reset-link" id="map-reset-link">Reiniciar progresso</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTRO DA FASE -->
+  <section id="screen-intro" class="screen">
+    <div class="intro-card">
+      <div class="intro-icon" id="intro-icon">🎈</div>
+      <h2 class="intro-name" id="intro-name">Fase</h2>
+      <div class="intro-subtitle" id="intro-subtitle">Tabuada do 1</div>
+      <div class="intro-demo" id="intro-demo"></div>
+      <div class="leo-intro">
+        <img class="leo-img" src="/assets/characters/leo/leo-hint.webp" alt="Leo" draggable="false">
+        <div class="leo-bubble">
+          <details id="leo-intro-details"><summary>Ler o texto</summary><p id="leo-intro-text"></p></details>
+          <button type="button" class="leo-replay" id="leo-intro-replay">🔊 Ouvir de novo</button>
+        </div>
+      </div>
+      <div class="intro-mechanic" id="intro-mechanic">Estoure o balão certo!</div>
+      <div class="intro-stars" id="intro-stars">☆☆☆</div>
+      <div class="intro-actions">
+        <button id="btn-play" class="btn-primary">Jogar!</button>
+        <button id="btn-intro-back" class="btn-map-back">Voltar ao mapa</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TELA DE JOGO -->
+  <section id="screen-play" class="screen">
+    <div class="play-bg" id="play-bg"></div>
+    <div class="hud">
+      <div class="hud-top">
+        <button class="hud-btn" id="btn-quit">🗺️ Mapa</button>
+        <div class="hud-right">
+          <div class="hud-score" id="hud-score">⭐ 0</div>
+          <div class="hud-combo" id="hud-combo"></div>
+        </div>
+      </div>
+      <div class="hud-question" id="hud-question">? × ? = ?</div>
+    </div>
+    <div class="progress-dots" id="progress-dots"></div>
+    <div class="play-hint" id="play-hint" hidden></div>
+    <div class="play-field" id="play-field">
+      <div class="retry-toast" id="retry-toast"></div>
+      <div class="praise-toast" id="praise-toast"></div>
+      <div class="combo-toast" id="combo-toast"></div>
+      <div class="harvest-basket" id="harvest-basket" hidden>
+        <div class="basket-apples" id="basket-apples"></div>
+        <div class="basket-icon">🧺</div>
+      </div>
+      <div class="snowman-build" id="snowman-build" hidden>
+        <div class="sm-part sm-base"></div>
+        <div class="sm-part sm-mid"></div>
+        <div class="sm-part sm-head"></div>
+        <div class="sm-part sm-arms"><span class="sm-arm-l"></span><span class="sm-arm-r"></span></div>
+        <div class="sm-part sm-scarf"></div>
+        <div class="sm-part sm-buttons"><span></span><span></span><span></span></div>
+        <div class="sm-part sm-eyes"><span></span><span></span></div>
+        <div class="sm-part sm-nose"></div>
+        <div class="sm-part sm-mouth"><span></span><span></span><span></span></div>
+        <div class="sm-part sm-hat">🎩</div>
+      </div>
+    </div>
+    <div class="leo-coach" id="leo-coach">
+      <img id="leo-coach-img" src="/assets/characters/leo/leo-normal.webp" alt="Leo" draggable="false">
+      <div class="leo-bubble" id="leo-coach-bubble"></div>
+    </div>
+  </section>
+
+</div>
+
+<div id="modal-root"></div>
+
+<script>window.TABUADA_MODE = "full";</script>
+<script src="/assets/games/tabuada/data.js?v=2"></script>
+<script src="/assets/games/tabuada/game.js?v=2"></script>
+</body>
+</html>
