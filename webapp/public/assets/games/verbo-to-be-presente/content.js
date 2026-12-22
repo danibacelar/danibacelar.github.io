@@ -38,14 +38,13 @@ window.GAME_CONTENT = {
     url: "/jogos",
   },
 
-  // ---------------- INTRODUÇÃO (áudio da Nina) ----------------
+  // ---------------- INTRODUÇÃO (mensagem + vídeo da Nina) ----------------
   intro: {
-    audio: "intro",
+    abertura: "Hi! 👋 Eu sou a Nina. Vem praticar o <b>to be</b> comigo!",
+    aberturaFala: "abertura-ex1",
     button: "Continuar ➜",
     texto:
-      "Você sabia que o verbo <b>to be</b> equivale a dois verbos em português? Ele é o <b>ser</b> e o <b>estar</b>! " +
-      "Por exemplo, dizemos “eu sou feliz” e “eu estou feliz”. Em inglês, as duas frases ficam iguais: <b>I am happy!</b> " +
-      "Viu como é simples? Agora, vamos praticar com alguns exercícios!",
+      "Sabia que o <b>to be</b> é o <b>ser</b> e o <b>estar</b> em português? Eu sou feliz ou eu estou feliz, em inglês é igual: <b>I am happy!</b> Simples, né?",
   },
 
   // ---------------- EXERCÍCIOS ----------------
@@ -59,9 +58,7 @@ window.GAME_CONTENT = {
         {
           t: "menu",
           id: "ex1-abertura",
-          fala: "abertura-ex1",
           pose: "greeting",
-          text: "Hi! 👋 Eu sou a Nina. Vem praticar o <b>to be</b> comigo!",
           buttons: [
             { label: "Vamos!" },
             { label: "Já conheço, ir pro desafio", goto: "ex1-desafio" },
@@ -258,9 +255,9 @@ window.GAME_CONTENT = {
         { t: "escutar", audio: "we-are-at-home",   pt: "Nós estamos em casa.", ptFala: "pt-casa-nos",
           pecas: ["We", "are", "at", "home"] },
         { t: "escutar", audio: "they-are-at-work", pt: "Eles estão no trabalho.", ptFala: "pt-trabalho",
-          pecas: ["They", "are", "at", "work"], extras: ["is"] },
+          pecas: ["They", "are", "at", "work"] },
         { t: "escutar", audio: "it-is-a-dog",      pt: "É um cachorro.", ptFala: "pt-cachorro",
-          pecas: ["It", "is", "a", "dog"], extras: ["are"] },
+          pecas: ["It", "is", "a", "dog"] },
 
         {
           t: "conquista",
