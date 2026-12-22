@@ -28,7 +28,7 @@ troque `ativa: false` para `ativa: true` em `LEO_AUDIO`, no arquivo
 
 ```
 Voz do Leo: um menino brasileiro de uns 11 anos, simpático, animado e gentil, falando em
-português do Brasil. É o parceiro de jogo de crianças do 3º ano (8 a 9 anos). Fala
+português do Brasil. É o parceiro de jogo de crianças pequenas (8 a 10 anos). Fala
 em ritmo médio, claro e bem articulado, com sorriso na voz e entusiasmo natural — sem
 exagerar e sem soar como locutor de TV. Nas explicações ("Como jogar" e "Truque") fala um
 pouco mais devagar e calmo. Nos acertos fica empolgado; nos erros é acolhedor e
