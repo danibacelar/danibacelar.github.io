@@ -68,7 +68,7 @@ jogos só mudam o `index.html` (`window.TABUADA_MODE`):
 - `tabuada-3-5-7` — GRÁTIS (`free: true`, `subject: "matematica"`): mapa
   completo, mas só as fases 3, 5 e 7 jogáveis; as outras aparecem
   trancadas e o Leo oferece a versão completa. Sem Challenge.
-- `tabuada-completa` — PAGO (10 créditos, preço provisório — Dani decide):
+- `tabuada-completa` — PAGO (10 créditos, confirmado pela Dani):
   fases 1 a 10 + Challenge.
 - O progresso usa a mesma chave de `localStorage` nos dois: quem joga o
   grátis e compra depois continua de onde parou.
@@ -93,8 +93,8 @@ salvar os mp3 em `public/assets/games/tabuada/audio/leo/<id>.mp3`, trocar
 
 **Pendências da tabuada:**
 - Gerar os 48 áudios do Leo (ver acima).
-- Confirmar o preço da versão completa (hoje 10 créditos). A Dani decidiu
-  que a versão paga é o jogo COMPLETO de 1 a 10 (não só o complemento).
+- Preço da versão completa CONFIRMADO pela Dani: 10 créditos. A versão
+  paga é o jogo COMPLETO de 1 a 10 (não só o complemento).
 - Imagens do jogo estão pesadas (~7 MB no total, balões/flores em PNG de
   ~180 KB cada): vale otimizar/converter pra webp depois.
 - Se a Dani criar mais jogos de matemática, reaproveitar os sprites do Leo
