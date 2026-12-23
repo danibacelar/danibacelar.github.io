@@ -102,7 +102,7 @@ const PHASES = [
     orchardDecor: true, harvestBasket: true, optionVisual: "fruit",
     palette: ["#FF6F59", "#FFB627", "#8AC926", "#FF4D6D"],
     bg: ["#FFF3B0", "#D8E9A8"],
-    mechanicLabel: "Toque na maçã certa e veja ela cair na cesta!"
+    mechanicLabel: "Clique na maçã certa e veja ela cair na cesta!"
   },
   {
     id: 6, table: 6,
@@ -141,7 +141,7 @@ const PHASES = [
     motion: "fall", shape: "flag", icon: "🚩", optionVisual: "emoji",
     palette: ["#7209B7", "#3A0CA3", "#4361EE", "#F72585"],
     bg: ["#B8C0FF", "#E7ECFF"],
-    mechanicLabel: "Toque na bandeira certa!"
+    mechanicLabel: "Clique na bandeira certa!"
   },
   {
     id: 9, table: 9,
@@ -151,7 +151,7 @@ const PHASES = [
     motion: "fall", shape: "chest", icon: "🌵", optionVisual: "emoji",
     palette: ["#C9A227", "#E6B655", "#B08968", "#DDB892"],
     bg: ["#F4A261", "#F9DC8F"],
-    mechanicLabel: "Toque no cacto certo!"
+    mechanicLabel: "Clique no cacto certo!"
   },
   {
     id: 10, table: 10,
@@ -172,7 +172,7 @@ const PHASES = [
     motion: "fallFast", shape: "crystal", icon: "🔮",
     palette: ["#7B2CBF", "#9D4EDD", "#C77DFF", "#E0AAFF"],
     bg: ["#10002B", "#3C096C"],
-    mechanicLabel: "Toque no cristal certo!"
+    mechanicLabel: "Clique no cristal certo!"
   }
 ];
 

@@ -58,13 +58,13 @@ Dicas: gere cada linha como um arquivo separado, exporte em **mp3**, deixe pouco
 | `como-2.mp3` (tabuada do 2) | Arraste o passarinho até a minhoca certa! | — | ✅ |
 | `como-3.mp3` (tabuada do 3) | Arraste a borboleta até a flor certa! | ✅ | ✅ |
 | `como-4.mp3` (tabuada do 4) | Arraste o monstro até o cogumelo certo! | — | ✅ |
-| `como-5.mp3` (tabuada do 5) | Toque na maçã certa e veja ela cair na cesta! | ✅ | ✅ |
+| `como-5.mp3` (tabuada do 5) | Clique na maçã certa e veja ela cair na cesta! | ✅ | ✅ |
 | `como-6.mp3` (tabuada do 6) | Clique no floco certo e ajude a construir o boneco de neve! | — | ✅ |
 | `como-7.mp3` (tabuada do 7) | Arraste o esquiador até o número certo! Se demorar, os números trocam de lugar. | ✅ | ✅ |
-| `como-8.mp3` (tabuada do 8) | Toque na bandeira certa! | — | ✅ |
-| `como-9.mp3` (tabuada do 9) | Toque no cacto certo! | — | ✅ |
+| `como-8.mp3` (tabuada do 8) | Clique na bandeira certa! | — | ✅ |
+| `como-9.mp3` (tabuada do 9) | Clique no cacto certo! | — | ✅ |
 | `como-10.mp3` (tabuada do 10) | Arraste o resultado certo para dentro do vulcão! | — | ✅ |
-| `como-11.mp3` (Challenge) | Toque no cristal certo! | — | ✅ |
+| `como-11.mp3` (Challenge) | Clique no cristal certo! | — | ✅ |
 
 ## 3. Truque do Leo para cada tabuada (também na introdução da fase)
 
@@ -159,19 +159,19 @@ como-3 | Arraste a borboleta até a flor certa!
 tip-3 | Na tabuada do 3, é só ir somando 3: 3, 6, 9, 12, 15... Conta nos dedos se precisar!
 como-4 | Arraste o monstro até o cogumelo certo!
 tip-4 | A do 4 é o dobro do dobro. Primeiro dobra, depois dobra de novo!
-como-5 | Toque na maçã certa e veja ela cair na cesta!
+como-5 | Clique na maçã certa e veja ela cair na cesta!
 tip-5 | Olha o segredo do 5: o resultado sempre termina em 0 ou em 5!
 como-6 | Clique no floco certo e ajude a construir o boneco de neve!
 tip-6 | Dica: 6 × 5 é metade de 6 × 10. Começa por esse e vai ajustando!
 como-7 | Arraste o esquiador até o número certo! Se demorar, os números trocam de lugar.
 tip-7 | A do 7 é das mais difíceis, então vai devagar!
-como-8 | Toque na bandeira certa!
+como-8 | Clique na bandeira certa!
 tip-8 | A do 8 é o dobro da do 4. Se você sabe a do 4, já está no meio do caminho!
-como-9 | Toque no cacto certo!
+como-9 | Clique no cacto certo!
 tip-9 | Você já sabe boa parte da do 9! Se lembrar das outras tabuadas, é só trocar a ordem: 3 × 9 é 27, e 9 × 3 também é 27!
 como-10 | Arraste o resultado certo para dentro do vulcão!
 tip-10 | Mais fácil do mundo: é só colocar um zero no final!
-como-11 | Toque no cristal certo!
+como-11 | Clique no cristal certo!
 tip-11 | Desafio final! Aqui vale a tabuada toda, de todas as áreas. Eu confio em você!
 ```
 
