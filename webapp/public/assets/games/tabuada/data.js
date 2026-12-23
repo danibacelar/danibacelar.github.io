@@ -126,7 +126,7 @@ const PHASES = [
     motion: "bob", shape: "skier", icon: "🦭",
     interaction: "drag", moverBare: true, moverImage: "fase7_foca.png",
     // a foca desce a encosta (de cima para baixo) até o pinguim da resposta
-    moverHome: { left: 50, top: 30 },
+    moverHome: { left: 56, top: 60 },
     introDemoDown: true,
     bgImage: "fase7_cenario_pc.jpg", bgImagePortrait: "fase7_cenario_celular.jpg",
     optionVisual: "penguin",
@@ -134,8 +134,8 @@ const PHASES = [
     // pinguins espalhados pelo cenário (parados), sem fileira
     targetScatter: true,
     targetGrid: [
-      { left: 24, top: 56 }, { left: 76, top: 50 },
-      { left: 50, top: 72 }, { left: 80, top: 86 }
+      { left: 20, top: 40 }, { left: 82, top: 38 },
+      { left: 24, top: 78 }, { left: 80, top: 82 }
     ],
     palette: ["#90E0EF", "#ADE8F4", "#CAF0F8", "#48CAE4"],
     bg: ["#90E0EF", "#CAF0F8"],
