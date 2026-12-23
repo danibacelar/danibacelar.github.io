@@ -91,7 +91,7 @@ Dicas: gere cada linha como um arquivo separado, exporte em **mp3**, deixe pouco
 | `acerto-3.mp3` | É isso mesmo! | ✅ | ✅ |
 | `acerto-4.mp3` | Boa! Você é craque! | ✅ | ✅ |
 | `acerto-5.mp3` | Perfeito! | ✅ | ✅ |
-| `acerto-6.mp3` | Arrasou! | ✅ | ✅ |
+| `acerto-6.mp3` | Muito bem! | ✅ | ✅ |
 
 ## 5. Quando a criança erra, e dicas
 
@@ -146,7 +146,7 @@ acerto-2 | Mandou bem!
 acerto-3 | É isso mesmo!
 acerto-4 | Boa! Você é craque!
 acerto-5 | Perfeito!
-acerto-6 | Arrasou!
+acerto-6 | Muito bem!
 erro-1 | Ops, vamos tentar de novo!
 erro-2 | Quase! Pensa mais um pouquinho.
 erro-3 | Sem pressa, você consegue!

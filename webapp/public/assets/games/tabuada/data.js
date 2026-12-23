@@ -213,7 +213,7 @@ const LEO_TABLE_TIPS = {
   10: "Essa é a mais fácil do mundo!!! é só colocar um zero no final!",
   challenge: "Desafio final! Aqui vale a tabuada toda, de todas as áreas. Eu confio em você!"
 };
-const LEO_PRAISE = ["Isso aí!", "Mandou bem!", "É isso mesmo!", "Boa! Você é craque!", "Perfeito!", "Arrasou!"];
+const LEO_PRAISE = ["Isso aí!", "Mandou bem!", "É isso mesmo!", "Boa! Você é craque!", "Perfeito!", "Muito bem!"];
 const LEO_RETRY = ["Ops, vamos tentar de novo!", "Quase! Pensa mais um pouquinho.", "Sem pressa, você consegue!", "Foi por pouco! Tenta outra vez."];
 const LEO_ROUND_END = {
   3: "Uau, três estrelas! Você mandou muito bem!",
