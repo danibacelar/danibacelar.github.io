@@ -746,22 +746,22 @@ button {
   left: 50%;
   bottom: 3%;
   transform: translateX(-50%);
-  width: 124px; height: 92px;
+  width: 150px; aspect-ratio: 420 / 323;
   z-index: 3;
   pointer-events: none;
 }
-.harvest-basket svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 5px 5px rgba(0,0,0,0.25)); }
-.basket-back { z-index: 1; }
+.harvest-basket > img { position: absolute; inset: 0; width: 100%; height: 100%; user-select: none; }
+.basket-back { z-index: 1; filter: drop-shadow(0 6px 6px rgba(0,0,0,0.28)); }
 .basket-front { z-index: 3; }
-/* as maçãs ficam ENTRE o fundo e a frente da cesta: aparecem dentro dela */
+/* as maçãs ficam ENTRE o fundo e a frente da cesta: aparecem dentro dela,
+   com a borda da frente cobrindo a parte de baixo */
 .basket-apples {
   position: absolute; z-index: 2;
-  left: 22px; right: 22px; bottom: 48px;
-  display: flex; flex-wrap: wrap-reverse; justify-content: center;
-  gap: 0;
+  left: 15%; right: 15%; bottom: 51%;
+  display: flex; flex-wrap: wrap-reverse; justify-content: center; align-items: flex-end;
 }
-.basket-apples span {
-  font-size: 19px; line-height: 1;
+.basket-apples img {
+  width: 25px; height: auto; margin: 0 -1px -3px;
   animation: appleDrop 0.35s ease;
 }
 @keyframes appleDrop {

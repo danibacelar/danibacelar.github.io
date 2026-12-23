@@ -358,9 +358,14 @@ function openIntro(phase) {
 
 // Fundo da fase: imagem própria (phase.bgImage) quando definida, senão o
 // degradê de sempre com as duas cores de phase.bg.
-function phaseBackgroundCss(phase) {
+// Fundo da fase. Fases com duas imagens (bgImagePortrait) usam a vertical no
+// celular em pé e a horizontal no resto; "forceLandscape" é para a caixinha
+// da introdução, que é sempre larga.
+function phaseBackgroundCss(phase, forceLandscape) {
   if (phase.bgImage) {
-    return `url("${encodeURI(ASSET_BASE + phase.bgImage)}") center / cover no-repeat`;
+    const portrait = !forceLandscape && phase.bgImagePortrait && window.innerHeight > window.innerWidth;
+    const file = portrait ? phase.bgImagePortrait : phase.bgImage;
+    return `url("${encodeURI(ASSET_BASE + file)}") center / cover no-repeat`;
   }
   return `linear-gradient(160deg, ${phase.bg[0]}, ${phase.bg[1]})`;
 }
@@ -368,7 +373,7 @@ function phaseBackgroundCss(phase) {
 function renderIntroDemo(phase) {
   const demo = $("#intro-demo");
   demo.innerHTML = "";
-  demo.style.background = phaseBackgroundCss(phase);
+  demo.style.background = phaseBackgroundCss(phase, true);
   const item = document.createElement("div");
   item.className = `intro-demo-item shape-${phase.shape}`;
   if (phase.introDemoHorizontal) {
@@ -596,7 +601,7 @@ function spawnItems(question, phase) {
       // quando o valor cai dentro do intervalo com imagem disponível;
       // fora dele cai no visual clássico (bolinha colorida) mais abaixo.
       const bigW = Math.round(currentItemSize() * 1.35);
-      const bigH = Math.round(bigW * 1.44);
+      const bigH = Math.round(bigW * (phase.optionImageRatio || 1.44));
       item.className = `item item-photo-visual motion-${phase.motion}`;
       item.style.width = bigW + "px";
       item.style.height = bigH + "px";
@@ -1075,7 +1080,20 @@ function positionItem(item, motion, i, n, rect, sizeOverride) {
       item.style.setProperty("--fall-y0", (-(itemPx + 20)) + "px");
       item.style.setProperty("--fall-y1", (h * 0.7) + "px");
     }
-  } else if (motion === "bob" || motion === "sway" || motion === "static") {
+  } else if (motion === "static") {
+    // Respostas paradas (fase 5): duas "fileiras" alternadas (uma alta, outra
+    // baixa) e pouca variação lateral, para vizinhas não se sobreporem e nada
+    // invadir a cesta embaixo. Calculado em pixels pela altura real do campo.
+    const basketReserve = 115 + 0.03 * h + 10;
+    const availTop = 0.04 * h;
+    const span = Math.max(0, h - basketReserve - availTop - itemPx);
+    const top = availTop + (i % 2 === 0 ? Math.random() * span * 0.3 : span * 0.7 + Math.random() * span * 0.3);
+    const leftStatic = colW * i + colW / 2 + (Math.random() - 0.5) * (colW * 0.1);
+    item.style.left = clampedLeftPx(leftStatic, w, itemPx) + "px";
+    item.style.top = Math.round(top) + "px";
+    item.style.animationDuration = (1.6 + Math.random() * 1.2).toFixed(2) + "s";
+    item.style.animationDelay = (Math.random() * -2).toFixed(2) + "s";
+  } else if (motion === "bob" || motion === "sway") {
     const top = 18 + Math.random() * 55;
     item.style.left = leftPx + "px";
     item.style.top = top + "%";
@@ -1134,7 +1152,7 @@ function handleAnswer(itemEl, value, correct) {
     state.bestComboRound = Math.max(state.bestComboRound, state.combo);
 
     if (state.phase.harvestBasket) {
-      flyToBasket(itemEl);
+      flyToBasket(itemEl, value);
     } else if (!state.phase.volcanoDecor) {
       itemEl.classList.add("correct-pop");
     }
@@ -1234,7 +1252,7 @@ function showScorePopup(sourceEl, points) {
 }
 
 // Fase 5: a maçã acertada "cai" da árvore até a cesta, em vez do pop padrão.
-function flyToBasket(itemEl) {
+function flyToBasket(itemEl, value) {
   const basket = $("#harvest-basket");
   if (!basket) { itemEl.classList.add("correct-pop"); return; }
   const field = $("#play-field");
@@ -1244,7 +1262,7 @@ function flyToBasket(itemEl) {
 
   // Alvo: dentro da boca da cesta (cerca de 35% da altura a partir do topo).
   const cx = basketRect.left - fieldRect.left + basketRect.width / 2;
-  const cy = basketRect.top - fieldRect.top + basketRect.height * 0.38;
+  const cy = basketRect.top - fieldRect.top + basketRect.height * 0.26;
   itemEl.style.animation = "none";
   itemEl.style.zIndex = "9"; // voa por cima das outras maçãs
   itemEl.style.transition = "left 0.5s ease-in, top 0.5s ease-in, transform 0.5s ease-in, opacity 0.1s linear 0.46s";
@@ -1252,14 +1270,16 @@ function flyToBasket(itemEl) {
   itemEl.style.top = (cy - itemRect.height / 2) + "px";
   itemEl.style.transform = "scale(0.3)";
   itemEl.style.opacity = "0";
-  setTimeout(addAppleToBasket, 500);
+  setTimeout(() => addAppleToBasket(value), 500);
 }
 
-function addAppleToBasket() {
+function addAppleToBasket(value) {
   const wrap = $("#basket-apples");
   if (!wrap) return;
-  const apple = document.createElement("span");
-  apple.textContent = "🍎";
+  const apple = document.createElement("img");
+  apple.src = `${ASSET_BASE}${state.phase.optionImagePrefix}${value}.png`;
+  apple.alt = "";
+  apple.draggable = false;
   wrap.appendChild(apple);
 }
 
@@ -1466,6 +1486,9 @@ window.addEventListener("DOMContentLoaded", async () => {
   $("#btn-quit").addEventListener("click", () => { clearFlutterTimers(); renderMap(); });
 
   window.addEventListener("resize", () => {
+    if ($("#screen-play").classList.contains("active") && state.phase) {
+      $("#play-bg").style.background = phaseBackgroundCss(state.phase);
+    }
     if ($("#screen-play").classList.contains("active") && state.question) {
       spawnItems(state.question, state.phase);
     }

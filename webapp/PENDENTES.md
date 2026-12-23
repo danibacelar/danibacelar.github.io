@@ -104,6 +104,22 @@ vídeo (grátis: confirmada pela Dani). Originais 1920×1080 (~6 MB)
 reduzidos para 960 px (~0,4 MB); no do grátis foram cortadas as barras
 pretas do primeiro segundo.
 
+**Tabuada do 5 — arte nova (FEITO):** cenário de pomar em DUAS versões
+(`fase5_cenario_celular.jpg` 9:16 e `fase5_cenario_pc.jpg` 16:9; o jogo usa a
+vertical quando a tela está em pé e troca se girar — `bgImagePortrait` em
+`data.js`), 10 maçãs numeradas 5–50 (`fase5_apple_<n>.png`) e cesta em duas
+camadas (`fase5_cesta_fundo.png` + `fase5_cesta_frente.png`, com as maçãs
+coletadas ENTRE as duas, para parecerem dentro). Como as maçãs têm o número
+na imagem, as respostas erradas da fase 5 são múltiplos de 5 (igual às
+flores do 3). Originais em `webapp/arte-original/tabuada-fase5/` (fora do
+`public`, não vão pro ar). Prompts usados: estilo "neutro" (nem
+feminino/masculino, nem infantil/adulto), fundo magenta para recorte.
+
+**Cenários das outras fases (a fazer):** os fundos antigos (`fase1_cenario`,
+`fase2_tabuada`, `fase3_cenario`) são só 16:9 e, no celular em pé, mostram
+só os ~25% do meio da imagem. Refazer cada um em versão vertical + horizontal,
+como a fase 5 (já existe o suporte `bgImagePortrait`).
+
 **Pendências da tabuada:**
 - Preço da versão completa CONFIRMADO pela Dani: 10 créditos. A versão
   paga é o jogo COMPLETO de 1 a 10 (não só o complemento).

@@ -99,7 +99,10 @@ const PHASES = [
     subtitle: "Tabuada do 5",
     mapPos: { left: 30.2, top: 24.1 },
     motion: "static", shape: "fruit", icon: "🍎",
-    orchardDecor: true, harvestBasket: true, optionVisual: "fruit",
+    harvestBasket: true, moverImage: "fase5_apple_25.png",
+    bgImage: "fase5_cenario_pc.jpg", bgImagePortrait: "fase5_cenario_celular.jpg",
+    optionImagePrefix: "fase5_apple_", optionImageMin: 5, optionImageMax: 50, optionImageStep: 5,
+    optionImageRatio: 271 / 230,
     palette: ["#FF6F59", "#FFB627", "#8AC926", "#FF4D6D"],
     bg: ["#FFF3B0", "#D8E9A8"],
     mechanicLabel: "Clique na maçã certa e veja ela cair na cesta!"
