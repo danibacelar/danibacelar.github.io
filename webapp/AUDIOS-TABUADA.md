@@ -97,7 +97,7 @@ Dicas: gere cada linha como um arquivo separado, exporte em **mp3**, deixe pouco
 
 | Arquivo (id) | Fala do Leo | Grátis | Completa |
 |---|---|:-:|:-:|
-| `dica-soma.mp3` | Olha a dica no balão: some o mesmo número várias vezes até chegar no resultado! | ✅ | ✅ |
+| `dica-soma.mp3` | Calma, eu te ajudo! Olha a soma no balão e resolve essa conta. | ✅ | ✅ |
 | `dica-um.mp3` | Lembra? Qualquer número vezes 1 fica do mesmo jeito! | ✅ | ✅ |
 | `erro-1.mp3` | Ops, vamos tentar de novo! | ✅ | ✅ |
 | `erro-2.mp3` | Quase! Pensa mais um pouquinho. | ✅ | ✅ |
@@ -131,7 +131,7 @@ home-volta | Que bom te ver de novo! Bora continuar de onde a gente parou?
 mapa-free | Escolha uma área brilhante do mapa para jogar. As áreas com cadeado fazem parte da Aventura Completa.
 mapa-full | Escolha uma área do mapa para jogar. Você pode começar por onde quiser!
 area-trancada | Essa área faz parte da Aventura da Tabuada completa. Quer conhecer?
-dica-soma | Olha a dica no balão: some o mesmo número várias vezes até chegar no resultado!
+dica-soma | Calma, eu te ajudo! Olha a soma no balão e resolve essa conta.
 dica-um | Lembra? Qualquer número vezes 1 fica do mesmo jeito!
 combo-3 | Combo de três! Você está pegando fogo!
 combo-5 | Combo de cinco! Que sequência incrível!
@@ -177,6 +177,6 @@ tip-11 | Desafio final! Aqui vale a tabuada toda, de todas as áreas. Eu confio 
 
 ## Observações
 
-- A **dica de soma** durante o jogo (ex.: "Pensa assim: 7 + 7 + 7 = ?") muda a cada conta e aparece só em texto no balão; o áudio `dica-soma` manda olhar a dica, então não precisa gravar cada número.
+- A **dica de soma** durante o jogo (ex.: "Pensa assim: 7 + 7 + 7 = ?") muda a cada conta e aparece só em texto no balão; o áudio `dica-soma` manda olhar a soma do balão, então não precisa gravar cada número.
 - Os áudios de acerto/erro/combo são curtos de propósito, porque a criança responde rápido e o próximo toca em seguida.
 - Quando a Dani gravar áudios novos (ex.: outro jogo de matemática), é só repetir este padrão: tela de som + `🔊` no topo + pasta `audio/leo/`.

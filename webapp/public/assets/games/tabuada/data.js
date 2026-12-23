@@ -238,7 +238,7 @@ const LEO_LINES = {
   "mapa-free": "Escolha uma área brilhante do mapa para jogar. As áreas com cadeado fazem parte da Aventura Completa.",
   "mapa-full": "Escolha uma área do mapa para jogar. Você pode começar por onde quiser!",
   "area-trancada": "Essa área faz parte da Aventura da Tabuada completa. Quer conhecer?",
-  "dica-soma": "Olha a dica no balão: some o mesmo número várias vezes até chegar no resultado!",
+  "dica-soma": "Calma, eu te ajudo! Olha a soma no balão e resolve essa conta.",
   "dica-um": "Lembra? Qualquer número vezes 1 fica do mesmo jeito!",
   "combo-3": "Combo de três! Você está pegando fogo!",
   "combo-5": "Combo de cinco! Que sequência incrível!",
