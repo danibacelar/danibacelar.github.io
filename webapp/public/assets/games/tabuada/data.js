@@ -230,7 +230,7 @@ const LEO_ROUND_END = {
    Cada fala tem um id fixo (= nome do arquivo). Os textos de acerto/erro
    são os de LEO_PRAISE / LEO_RETRY, na mesma ordem (acerto-1 = 1ª frase...).
 --------------------------------------------------------------------------- */
-const LEO_AUDIO = { ativa: false, base: "/assets/games/tabuada/audio/leo/" };
+const LEO_AUDIO = { ativa: true, base: "/assets/games/tabuada/audio/leo/" };
 const LEO_LINES = {
   "home-free": LEO_HOME.free,
   "home-full": LEO_HOME.full,

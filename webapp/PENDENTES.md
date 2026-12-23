@@ -85,14 +85,13 @@ topo fica nos dois casos. Implementado na Nina (verbo-to-be-presente) e
 na tabuada (`soundAsk()` / `setMuted()` em `assets/games/tabuada/game.js`).
 Todo jogo novo, de inglês ou matemática, segue isso.
 
-**Áudios do Leo na tabuada:** o jogo já está pronto pra tocar, mas os mp3
-ainda não existem. Lista completa (48 falas, com texto e prompt de voz)
-em `webapp/AUDIOS-TABUADA.md` (gerada a partir de `data.js`). Depois de
-salvar os mp3 em `public/assets/games/tabuada/audio/leo/<id>.mp3`, trocar
-`LEO_AUDIO.ativa` para `true` em `data.js`.
+**Áudios do Leo na tabuada — FEITO:** os 48 mp3 estão em
+`public/assets/games/tabuada/audio/leo/<id>.mp3` e `LEO_AUDIO.ativa` está
+`true` em `data.js`. Lista de falas e prompt de voz em `webapp/AUDIOS-TABUADA.md`.
+Se mudar o texto de uma fala em `data.js`, regravar o mp3 de mesmo id e
+subir a versão (`?v=`) dos scripts nos dois `index.html`.
 
 **Pendências da tabuada:**
-- Gerar os 48 áudios do Leo (ver acima).
 - Preço da versão completa CONFIRMADO pela Dani: 10 créditos. A versão
   paga é o jogo COMPLETO de 1 a 10 (não só o complemento).
 - Imagens do jogo estão pesadas (~7 MB no total, balões/flores em PNG de
