@@ -199,11 +199,20 @@ function playHomeVideo() {
 let homeLineId = null;
 function renderHome() {
   const hasProgress = totalStars() > 0;
-  homeUsesVideo = HOME_VIDEO.modes.includes(GAME_MODE) && !hasProgress;
+  homeUsesVideo = !!HOME_VIDEO && !hasProgress;
   $("#leo-video").hidden = !homeUsesVideo;
   $("#leo-home-static").hidden = homeUsesVideo;
   if (homeUsesVideo) {
-    homeVideoEl().preload = "auto"; // só baixa o vídeo quando ele vai aparecer
+    // só baixa o vídeo quando ele vai aparecer
+    const v = homeVideoEl();
+    if (!v.dataset.ready) {
+      v.dataset.ready = "1";
+      v.poster = HOME_VIDEO.base + "-poster.jpg";
+      v.innerHTML = `<source src="${HOME_VIDEO.base}.mp4" type="video/mp4"><source src="${HOME_VIDEO.base}.webm" type="video/webm">`;
+      v.preload = "auto";
+      v.load();
+    }
+    v.parentElement.style.aspectRatio = HOME_VIDEO.ratio;
     $("#leo-video-text").textContent = HOME_VIDEO.text;
     $("#leo-video-details").open = A.muted;
     paintHomeVideoReplay();

@@ -91,16 +91,17 @@ Todo jogo novo, de inglês ou matemática, segue isso.
 Se mudar o texto de uma fala em `data.js`, regravar o mp3 de mesmo id e
 subir a versão (`?v=`) dos scripts nos dois `index.html`.
 
-**Vídeo de abertura do Leo (tabuada grátis):** a Dani editou um vídeo
-(`public/assets/games/tabuada/intro/leo-intro.mp4/.webm` + poster) que
-substitui a imagem e o balão do Leo na tela inicial, com a fala já dentro
-dele. Aparece só na 1ª vez (sem progresso) e só nos jogos listados em
-`HOME_VIDEO.modes` (`data.js`, hoje só o grátis). Sem som: mostra o poster
-com "▶ Assistir ao vídeo" e "Ler o texto" aberto. A transcrição em
-`HOME_VIDEO.text` (= fala `home-free`) foi CONFIRMADA pela Dani como igual à
-fala do vídeo. O vídeo NÃO serve para a versão completa: se a Dani quiser
-um para ela, precisa de outro vídeo (e outra entrada em `HOME_VIDEO`).
-Original (1920×1080, 6,3 MB) reduzido para 960 px (~0,4 MB) e sem as barras
+**Vídeos de abertura do Leo (tabuada):** a Dani editou um vídeo para cada
+jogo, que substitui a imagem e o balão do Leo na tela inicial, com a fala
+já dentro dele. Ficam em `public/assets/games/tabuada/intro/`:
+`leo-intro.*` (grátis, fala = `home-free`) e `leo-intro-full.*` (completa,
+fala = `home-full`, a confirmar com a Dani), cada um com .mp4, .webm e
+-poster.jpg, configurados em `HOME_VIDEOS` (`data.js`). Aparecem só na 1ª
+vez (sem progresso); depois volta a imagem + balão + áudio `home-volta`.
+Sem som: poster com "▶ Assistir ao vídeo" e "Ler o texto" aberto.
+A transcrição em `HOME_VIDEOS.<modo>.text` precisa ser igual à fala do
+vídeo (grátis: confirmada pela Dani). Originais 1920×1080 (~6 MB)
+reduzidos para 960 px (~0,4 MB); no do grátis foram cortadas as barras
 pretas do primeiro segundo.
 
 **Pendências da tabuada:**

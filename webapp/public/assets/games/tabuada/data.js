@@ -270,15 +270,16 @@ function leoIdsForMode(mode) {
 
 /* ---------- 2d. VÍDEO DE ABERTURA DO LEO -----------------------------------
    Na tela inicial (1ª vez, sem progresso) o vídeo substitui a imagem e o
-   balão do Leo; a fala já está dentro do vídeo. "modes" diz em quais jogos
-   ele aparece. "text" é a transcrição mostrada em "Ler o texto" (deve ser
-   igual ao que o Leo fala no vídeo).
+   balão do Leo; a fala já está dentro do vídeo. Cada jogo tem o seu.
+   "text" é a transcrição mostrada em "Ler o texto" (deve ser igual ao que
+   o Leo fala no vídeo). "ratio" é a proporção do vídeo (largura / altura).
+   Arquivos: <base>.mp4, <base>.webm e <base>-poster.jpg
 --------------------------------------------------------------------------- */
-const HOME_VIDEO = {
-  modes: ["free"],
-  base: "/assets/games/tabuada/intro/leo-intro",
-  text: LEO_LINES["home-free"]
+const HOME_VIDEOS = {
+  free: { base: "/assets/games/tabuada/intro/leo-intro", ratio: "960 / 496", text: LEO_LINES["home-free"] },
+  full: { base: "/assets/games/tabuada/intro/leo-intro-full", ratio: "960 / 540", text: LEO_LINES["home-full"] }
 };
+const HOME_VIDEO = HOME_VIDEOS[GAME_MODE] || null;
 
 /* ---------- 3. GERAÇÃO DE FATOS DA TABUADA -------------------------------- */
 function canonicalKey(a, b) {
