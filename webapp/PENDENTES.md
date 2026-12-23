@@ -124,8 +124,18 @@ ficam parados (sem trocar de lugar, por ser uma das mais difíceis). Originais e
 **Áudio `como-7` regerado e instalado (FEITO)** (texto: "Arraste a foca até o pinguim com
 o número certo!").
 
-**Cenários das fases 1, 2 e 3 (a fazer):** os fundos antigos (`fase1_cenario`,
-`fase2_tabuada`, `fase3_cenario`) são só 16:9 e, no celular em pé, mostram
+**Tabuada do 3 — tema novo (FEITO):** trocamos "Jardim das Flores"
+(borboleta + flores, lido como feminino) por **"Lagoa dos Sapos"**: sapo de
+olhos vermelhos (`fase3_sapo.png`, o que a criança arrasta), 10 vitórias-régias
+numeradas 3–30 (`fase3_leaf_<n>.png`, as respostas) e cenário de lagoa
+vertical + horizontal (`fase3_cenario_celular.jpg` / `fase3_cenario_pc.jpg`).
+Mesmo esquema da fase 7: ponto de partida fixo, respostas espalhadas e
+paradas, posição da certa em rodízio. Áudio `como-3` regerado e instalado.
+Originais em `arte-original/tabuada-fase3/`. **Regra de ouro dos cenários:
+sempre neutros** (nem feminino/masculino, nem infantil/adulto).
+
+**Cenários das fases 1 e 2 (a fazer):** os fundos antigos (`fase1_cenario`,
+`fase2_tabuada`) são só 16:9 e, no celular em pé, mostram
 só os ~25% do meio da imagem. Refazer cada um em versão vertical + horizontal,
 como a fase 5 (já existe o suporte `bgImagePortrait`).
 

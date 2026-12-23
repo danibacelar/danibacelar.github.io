@@ -29,6 +29,15 @@ function isPhaseAvailable(phase) {
    motion = estilo de movimento dos itens ('rise','bob','sway','flutter','swim','fall','static')
    shape  = estilo visual do item (usado pelo CSS)
 --------------------------------------------------------------------------- */
+// Desenhos de posições das respostas (fases 3 e 7): todos deixam livre o
+// ponto de partida do personagem (56, 60). Um é sorteado a cada pergunta.
+const SCATTER_LAYOUTS_CENTER_HOME = [
+      [{ left: 22, top: 24 }, { left: 82, top: 30 }, { left: 18, top: 66 }, { left: 80, top: 84 }],
+      [{ left: 30, top: 34 }, { left: 78, top: 22 }, { left: 14, top: 58 }, { left: 62, top: 88 }],
+      [{ left: 14, top: 36 }, { left: 70, top: 30 }, { left: 86, top: 62 }, { left: 40, top: 88 }],
+      [{ left: 40, top: 24 }, { left: 86, top: 46 }, { left: 20, top: 76 }, { left: 74, top: 88 }]
+];
+
 const PHASES = [
   {
     id: 1, table: 1,
@@ -64,23 +73,27 @@ const PHASES = [
   },
   {
     id: 3, table: 3,
-    name: "Jardim das Flores",
+    name: "Lagoa dos Sapos",
     subtitle: "Tabuada do 3",
     mapPos: { left: 30.2, top: 41.9 },
-    motion: "flutter", shape: "butterfly", icon: "🦋",
-    moverImage: "fase3_butterfly_cutout.png",
-    interaction: "drag", moverBare: true, treeDecor: true, optionVisual: "flower",
-    optionImagePrefix: "fase3_flower_", optionImageMin: 3, optionImageMax: 30, optionImageStep: 3,
-    moverHome: { left: 15, top: 50 },
+    motion: "flutter", shape: "frog", icon: "🐸",
+    moverImage: "fase3_sapo.png",
+    interaction: "drag", moverBare: true, optionVisual: "leaf", targetIcon: "🍃",
+    optionImagePrefix: "fase3_leaf_", optionImageMin: 3, optionImageMax: 30, optionImageStep: 3,
+    // o sapo começa sempre no mesmo ponto; as folhas ficam espalhadas pela
+    // lagoa (paradas) e a posição da certa muda a cada pergunta
+    moverHome: { left: 56, top: 60 },
     introDemoHorizontal: true,
+    targetScatter: true, targetScatterH: 0.25, // folha é larga e achatada: pode ser maior
     targetGrid: [
-      { left: 82, top: 16 }, { left: 82, top: 40 },
-      { left: 82, top: 64 }, { left: 82, top: 88 }
+      { left: 20, top: 24 }, { left: 82, top: 30 },
+      { left: 18, top: 66 }, { left: 80, top: 84 }
     ],
-    palette: ["#B983FF", "#FF9F9F", "#5AC8FA", "#FF7EB6"],
-    bg: ["#FDE2E4", "#DCEEDD"],
-    bgImage: "fase3_cenario.jpeg",
-    mechanicLabel: "Arraste a borboleta até a flor certa!"
+    targetLayouts: SCATTER_LAYOUTS_CENTER_HOME,
+    palette: ["#6FBF73", "#4FA3A5", "#8CCB6B", "#3E8E7E"],
+    bg: ["#BFE3E8", "#DCEEDD"],
+    bgImage: "fase3_cenario_pc.jpg", bgImagePortrait: "fase3_cenario_celular.jpg",
+    mechanicLabel: "Arraste o sapo até a vitória-régia certa!"
   },
   {
     id: 4, table: 4,
@@ -140,12 +153,7 @@ const PHASES = [
     // vários desenhos de posições, sorteados a cada pergunta (a criança não
     // consegue decorar o lugar da resposta); todos deixam livre o ponto de
     // partida da foca (56, 60)
-    targetLayouts: [
-      [{ left: 22, top: 24 }, { left: 82, top: 30 }, { left: 18, top: 66 }, { left: 80, top: 84 }],
-      [{ left: 30, top: 34 }, { left: 78, top: 22 }, { left: 14, top: 58 }, { left: 62, top: 88 }],
-      [{ left: 14, top: 36 }, { left: 70, top: 30 }, { left: 86, top: 62 }, { left: 40, top: 88 }],
-      [{ left: 40, top: 24 }, { left: 86, top: 46 }, { left: 20, top: 76 }, { left: 74, top: 88 }]
-    ],
+    targetLayouts: SCATTER_LAYOUTS_CENTER_HOME,
     palette: ["#90E0EF", "#ADE8F4", "#CAF0F8", "#48CAE4"],
     bg: ["#90E0EF", "#CAF0F8"],
     mechanicLabel: "Arraste a foca até o pinguim com o número certo!"

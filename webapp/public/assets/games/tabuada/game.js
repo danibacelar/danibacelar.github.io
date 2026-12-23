@@ -745,7 +745,7 @@ function spawnDragRound(question, phase, field, rect) {
   let rowTopPxMap = null;
   if (phase.targetScatter) {
     // Alvos espalhados pelo cenário (fase 7): tamanho limitado pela largura e altura.
-    targetPx = Math.max(64, Math.min(targetPx, Math.floor(w * 0.27), Math.floor(h * 0.2)));
+    targetPx = Math.max(64, Math.min(targetPx, Math.floor(w * 0.27), Math.floor(h * (phase.targetScatterH || 0.2))));
   } else if (rowTops.length === 1) {
     // Fileira única (ex.: pinguins da fase 7): encolhe o alvo para os
     // vizinhos não se encostarem na largura do campo (celular em pé).

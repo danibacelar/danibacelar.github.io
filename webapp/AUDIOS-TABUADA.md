@@ -56,7 +56,7 @@ Dicas: gere cada linha como um arquivo separado, exporte em **mp3**, deixe pouco
 |---|---|:-:|:-:|
 | `como-1.mp3` (tabuada do 1) | Clique no balão com a resposta certa! | — | ✅ |
 | `como-2.mp3` (tabuada do 2) | Arraste o passarinho até a minhoca certa! | — | ✅ |
-| `como-3.mp3` (tabuada do 3) | Arraste a borboleta até a flor certa! | ✅ | ✅ |
+| `como-3.mp3` (tabuada do 3) | Arraste o sapo até a vitória-régia certa! | ✅ | ✅ |
 | `como-4.mp3` (tabuada do 4) | Arraste o monstro até o cogumelo certo! | — | ✅ |
 | `como-5.mp3` (tabuada do 5) | Clique na maçã certa e veja ela cair na cesta! | ✅ | ✅ |
 | `como-6.mp3` (tabuada do 6) | Clique no floco certo e ajude a construir o boneco de neve! | — | ✅ |
@@ -155,7 +155,7 @@ como-1 | Clique no balão com a resposta certa!
 tip-1 | Moleza: qualquer número vezes 1 fica do jeitinho que está!
 como-2 | Arraste o passarinho até a minhoca certa!
 tip-2 | A tabuada do 2 é o dobro! 2 × 6 é o mesmo que 6 + 6.
-como-3 | Arraste a borboleta até a flor certa!
+como-3 | Arraste o sapo até a vitória-régia certa!
 tip-3 | Na tabuada do 3, é só ir somando 3: 3, 6, 9, 12, 15... Conta nos dedos se precisar!
 como-4 | Arraste o monstro até o cogumelo certo!
 tip-4 | A do 4 é o dobro do dobro. Primeiro dobra, depois dobra de novo!

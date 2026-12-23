@@ -40,7 +40,7 @@ export const GAMES: Game[] = [
   {
     slug: "tabuada-3-5-7",
     title: "Tabuada do 3, 5 e 7",
-    description: "Explore o mapa com o Leo e treine as tabuadas do 3, do 5 e do 7 em 3 aventuras diferentes: borboleta e flores, pomar de maçãs e geleira. Com dicas do Leo, estrelas e seu progresso salvo.",
+    description: "Explore o mapa com o Leo e treine as tabuadas do 3, do 5 e do 7 em 3 aventuras diferentes: lagoa dos sapos, pomar de maçãs e geleira. Com dicas do Leo, estrelas e seu progresso salvo.",
     skills: ["Multiplicação", "Tabuada"],
     difficulty: "Iniciante",
     credits: 0,
