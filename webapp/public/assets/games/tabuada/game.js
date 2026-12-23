@@ -713,7 +713,10 @@ function spawnDragRound(question, phase, field, rect) {
   const MIN_GAP = 2 * DROP_HIT_MARGIN + SAFETY_BUFFER;
   const rowTops = Array.from(new Set(grid.map(g => g.top))).sort((a, b) => a - b);
   let rowTopPxMap = null;
-  if (rowTops.length === 1) {
+  if (phase.targetScatter) {
+    // Alvos espalhados pelo cenário (fase 7): tamanho limitado pela largura e altura.
+    targetPx = Math.max(64, Math.min(targetPx, Math.floor(w * 0.3), Math.floor(h * 0.22)));
+  } else if (rowTops.length === 1) {
     // Fileira única (ex.: pinguins da fase 7): encolhe o alvo para os
     // vizinhos não se encostarem na largura do campo (celular em pé).
     // (o desenho é mais estreito que a caixa quadrada, então as caixas podem
@@ -721,7 +724,7 @@ function spawnDragRound(question, phase, field, rect) {
     const fit = Math.floor(((w - 2 * MARGIN) / grid.length) * 1.12);
     targetPx = Math.max(48, Math.min(targetPx, fit));
   }
-  if (rowTops.length >= 2) {
+  if (!phase.targetScatter && rowTops.length >= 2) {
     const nRows = rowTops.length;
     const maxSafeTargetPx = (h - 2 * MARGIN - (nRows - 1) * MIN_GAP) / nRows;
     targetPx = Math.max(52, Math.min(targetPx, Math.floor(maxSafeTargetPx)));

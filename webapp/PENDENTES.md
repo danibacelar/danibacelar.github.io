@@ -119,9 +119,9 @@ feminino/masculino, nem infantil/adulto), fundo magenta para recorte.
 vertical + horizontal (`fase7_cenario_celular.jpg` / `fase7_cenario_pc.jpg`),
 10 pinguins com plaquinha numerada 7–70 (`fase7_penguin_<n>.png`, são as
 respostas) e uma foca que desce a encosta (`fase7_foca.png`, é o que a
-criança arrasta). Layout: foca no alto, pinguins em fileira embaixo,
+criança arrasta). Layout: foca no alto, pinguins espalhados pelo cenário (`targetScatter`),
 ficam parados (sem trocar de lugar, por ser uma das mais difíceis). Originais em `arte-original/tabuada-fase7/`.
-**Regerar o áudio `como-7`** (texto mudou: "Arraste a foca até o pinguim com
+**Áudio `como-7` regerado e instalado (FEITO)** (texto: "Arraste a foca até o pinguim com
 o número certo!").
 
 **Cenários das fases 1, 2 e 3 (a fazer):** os fundos antigos (`fase1_cenario`,

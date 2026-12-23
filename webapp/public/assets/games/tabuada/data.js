@@ -131,9 +131,11 @@ const PHASES = [
     bgImage: "fase7_cenario_pc.jpg", bgImagePortrait: "fase7_cenario_celular.jpg",
     optionVisual: "penguin",
     optionImagePrefix: "fase7_penguin_", optionImageMin: 7, optionImageMax: 70, optionImageStep: 7,
+    // pinguins espalhados pelo cenário (parados), sem fileira
+    targetScatter: true,
     targetGrid: [
-      { left: 14, top: 74 }, { left: 38, top: 74 },
-      { left: 62, top: 74 }, { left: 86, top: 74 }
+      { left: 24, top: 56 }, { left: 76, top: 50 },
+      { left: 50, top: 72 }, { left: 80, top: 86 }
     ],
     palette: ["#90E0EF", "#ADE8F4", "#CAF0F8", "#48CAE4"],
     bg: ["#90E0EF", "#CAF0F8"],
