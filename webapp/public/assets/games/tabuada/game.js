@@ -551,7 +551,17 @@ function renderProgressDots() {
 }
 
 function nextQuestion() {
-  if (state.index >= state.roundLength) { endRound(); return; }
+  if (state.index >= state.roundLength) {
+    // Última resposta: deixa o Leo terminar de falar o elogio antes de ir ao
+    // mapa (senão o áudio é cortado). Espera no máximo 6 s; sem som, não espera.
+    const t0 = Date.now();
+    const waitAudio = () => {
+      if (A.playing && !A.muted && Date.now() - t0 < 6000) { setTimeout(waitAudio, 150); return; }
+      setTimeout(endRound, A.muted ? 0 : 500);
+    };
+    waitAudio();
+    return;
+  }
   clearFlutterTimers();
   state.hadMistakeThisQuestion = false;
   state.wrongInQuestion = 0;
