@@ -207,7 +207,7 @@ const LEO_TABLE_TIPS = {
   4: "A do 4 é o dobro do dobro. Primeiro dobra, depois dobra de novo!",
   5: "Olha o segredo do 5: o resultado sempre termina em 0 ou em 5!",
   6: "Dica: 6 × 5 é metade de 6 × 10. Começa por esse e vai ajustando!",
-  7: "A do 7 é das mais difíceis, então vai devagar! Lembra: 5, 6, 7, 8 → 56 = 7 × 8.",
+  7: "A do 7 é das mais difíceis, então vai devagar!",
   8: "A do 8 é o dobro da do 4. Se você sabe a do 4, já está no meio do caminho!",
   9: "Truque do 9: faz a conta do 10 e tira um número! 9 × 4 é 40 menos 4, que dá 36.",
   10: "Mais fácil do mundo: é só colocar um zero no final!",

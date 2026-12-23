@@ -76,7 +76,7 @@ Dicas: gere cada linha como um arquivo separado, exporte em **mp3**, deixe pouco
 | `tip-4.mp3` (tabuada do 4) | A do 4 é o dobro do dobro. Primeiro dobra, depois dobra de novo! | — | ✅ |
 | `tip-5.mp3` (tabuada do 5) | Olha o segredo do 5: o resultado sempre termina em 0 ou em 5! | ✅ | ✅ |
 | `tip-6.mp3` (tabuada do 6) | Dica: 6 × 5 é metade de 6 × 10. Começa por esse e vai ajustando! | — | ✅ |
-| `tip-7.mp3` (tabuada do 7) | A do 7 é das mais difíceis, então vai devagar! Lembra: 5, 6, 7, 8 → 56 = 7 × 8. | ✅ | ✅ |
+| `tip-7.mp3` (tabuada do 7) | A do 7 é das mais difíceis, então vai devagar! | ✅ | ✅ |
 | `tip-8.mp3` (tabuada do 8) | A do 8 é o dobro da do 4. Se você sabe a do 4, já está no meio do caminho! | — | ✅ |
 | `tip-9.mp3` (tabuada do 9) | Truque do 9: faz a conta do 10 e tira um número! 9 × 4 é 40 menos 4, que dá 36. | — | ✅ |
 | `tip-10.mp3` (tabuada do 10) | Mais fácil do mundo: é só colocar um zero no final! | — | ✅ |
@@ -164,7 +164,7 @@ tip-5 | Olha o segredo do 5: o resultado sempre termina em 0 ou em 5!
 como-6 | Clique no floco certo e ajude a construir o boneco de neve!
 tip-6 | Dica: 6 × 5 é metade de 6 × 10. Começa por esse e vai ajustando!
 como-7 | Arraste o esquiador até o número certo! Se demorar, os números trocam de lugar.
-tip-7 | A do 7 é das mais difíceis, então vai devagar! Lembra: 5, 6, 7, 8 → 56 = 7 × 8.
+tip-7 | A do 7 é das mais difíceis, então vai devagar!
 como-8 | Toque na bandeira certa!
 tip-8 | A do 8 é o dobro da do 4. Se você sabe a do 4, já está no meio do caminho!
 como-9 | Toque no cacto certo!
