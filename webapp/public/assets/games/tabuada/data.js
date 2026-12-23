@@ -135,10 +135,9 @@ const PHASES = [
       { left: 14, top: 74 }, { left: 38, top: 74 },
       { left: 62, top: 74 }, { left: 86, top: 74 }
     ],
-    retargetDelay: 5000, retargetWithinGrid: true,
     palette: ["#90E0EF", "#ADE8F4", "#CAF0F8", "#48CAE4"],
     bg: ["#90E0EF", "#CAF0F8"],
-    mechanicLabel: "Arraste a foca até o pinguim com o número certo! Se demorar, os pinguins trocam de lugar."
+    mechanicLabel: "Arraste a foca até o pinguim com o número certo!"
   },
   {
     id: 8, table: 8,
