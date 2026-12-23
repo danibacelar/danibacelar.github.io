@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/games/tabuada/style.css?v=5">
+<link rel="stylesheet" href="/assets/games/tabuada/style.css?v=7">
 </head>
 <body>
 <button id="mute" type="button" aria-pressed="false" aria-label="Desligar o som do Leo">🔊</button>
@@ -107,8 +107,20 @@
       <div class="praise-toast" id="praise-toast"></div>
       <div class="combo-toast" id="combo-toast"></div>
       <div class="harvest-basket" id="harvest-basket" hidden>
+        <svg class="basket-back" viewBox="0 0 124 92" aria-hidden="true">
+          <path d="M20 26 C20 -4 104 -4 104 26" fill="none" stroke="#7A4B22" stroke-width="5" stroke-linecap="round"/>
+          <ellipse cx="62" cy="28" rx="50" ry="13" fill="#5A3818"/>
+        </svg>
         <div class="basket-apples" id="basket-apples"></div>
-        <div class="basket-icon">🧺</div>
+        <svg class="basket-front" viewBox="0 0 124 92" aria-hidden="true">
+          <defs>
+            <linearGradient id="bk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#D9A05A"/><stop offset="1" stop-color="#A86A2C"/></linearGradient>
+            <pattern id="wv" width="12" height="9" patternUnits="userSpaceOnUse"><path d="M0 4.5 H12 M6 0 V9" stroke="#8A5320" stroke-width="1.4" opacity=".55"/></pattern>
+          </defs>
+          <path d="M12 30 C12 30 18 82 34 88 C46 92 78 92 90 88 C106 82 112 30 112 30 C98 40 26 40 12 30 Z" fill="url(#bk)"/>
+          <path d="M12 30 C12 30 18 82 34 88 C46 92 78 92 90 88 C106 82 112 30 112 30 C98 40 26 40 12 30 Z" fill="url(#wv)"/>
+          <path d="M12 30 C26 40 98 40 112 30" fill="none" stroke="#7A4B22" stroke-width="5" stroke-linecap="round"/>
+        </svg>
       </div>
       <div class="snowman-build" id="snowman-build" hidden>
         <div class="sm-part sm-base"></div>
@@ -134,7 +146,7 @@
 <div id="modal-root"></div>
 
 <script>window.TABUADA_MODE = "full";</script>
-<script src="/assets/games/tabuada/data.js?v=17"></script>
-<script src="/assets/games/tabuada/game.js?v=17"></script>
+<script src="/assets/games/tabuada/data.js?v=18"></script>
+<script src="/assets/games/tabuada/game.js?v=18"></script>
 </body>
 </html>

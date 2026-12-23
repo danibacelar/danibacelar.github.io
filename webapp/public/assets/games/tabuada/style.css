@@ -746,26 +746,22 @@ button {
   left: 50%;
   bottom: 3%;
   transform: translateX(-50%);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+  width: 124px; height: 92px;
   z-index: 3;
   pointer-events: none;
 }
-.basket-icon { font-size: 52px; filter: drop-shadow(0 6px 6px rgba(0,0,0,0.3)); }
+.harvest-basket svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 5px 5px rgba(0,0,0,0.25)); }
+.basket-back { z-index: 1; }
+.basket-front { z-index: 3; }
+/* as maçãs ficam ENTRE o fundo e a frente da cesta: aparecem dentro dela */
 .basket-apples {
-  display: flex;
-  flex-wrap: wrap-reverse;
-  justify-content: center;
-  gap: 1px;
-  width: 92px;
-  margin-bottom: -12px;
-  position: relative;
-  z-index: 1;
+  position: absolute; z-index: 2;
+  left: 22px; right: 22px; bottom: 48px;
+  display: flex; flex-wrap: wrap-reverse; justify-content: center;
+  gap: 0;
 }
 .basket-apples span {
-  font-size: 15px;
-  filter: drop-shadow(0 2px 2px rgba(0,0,0,0.25));
+  font-size: 19px; line-height: 1;
   animation: appleDrop 0.35s ease;
 }
 @keyframes appleDrop {
@@ -1303,3 +1299,12 @@ button {
   box-shadow: 0 6px 16px rgba(0,0,0,0.25);
 }
 @keyframes hintPop { from { opacity: 0; transform: translateX(-50%) scale(.85); } to { opacity: 1; transform: translateX(-50%) scale(1); } }
+
+/* Balão do Leo durante a rodada fica ACIMA do boneco (antes se espalhava pelo
+   rodapé e cobria a cesta e as respostas). */
+.leo-coach { flex-direction: column-reverse; align-items: flex-start; gap: 2px; }
+.leo-coach .leo-bubble { margin-bottom: 0; max-width: 170px; font-size: 12.5px; }
+.leo-coach .leo-bubble::before {
+  left: 24px; bottom: -9px; border: 0;
+  border-right: 3px solid #2B2B2B; border-bottom: 3px solid #2B2B2B;
+}

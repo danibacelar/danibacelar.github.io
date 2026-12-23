@@ -1242,13 +1242,17 @@ function flyToBasket(itemEl) {
   const basketRect = basket.getBoundingClientRect();
   const itemRect = itemEl.getBoundingClientRect();
 
+  // Alvo: dentro da boca da cesta (cerca de 35% da altura a partir do topo).
+  const cx = basketRect.left - fieldRect.left + basketRect.width / 2;
+  const cy = basketRect.top - fieldRect.top + basketRect.height * 0.38;
   itemEl.style.animation = "none";
-  itemEl.style.transition = "left 0.5s ease-in, top 0.5s ease-in, transform 0.5s ease-in, opacity 0.4s ease-in 0.3s";
-  itemEl.style.left = (basketRect.left - fieldRect.left + basketRect.width / 2 - itemRect.width / 2) + "px";
-  itemEl.style.top = (basketRect.top - fieldRect.top) + "px";
-  itemEl.style.transform = "scale(0.35)";
+  itemEl.style.zIndex = "9"; // voa por cima das outras maçãs
+  itemEl.style.transition = "left 0.5s ease-in, top 0.5s ease-in, transform 0.5s ease-in, opacity 0.1s linear 0.46s";
+  itemEl.style.left = (cx - itemRect.width / 2) + "px";
+  itemEl.style.top = (cy - itemRect.height / 2) + "px";
+  itemEl.style.transform = "scale(0.3)";
   itemEl.style.opacity = "0";
-  setTimeout(addAppleToBasket, 480);
+  setTimeout(addAppleToBasket, 500);
 }
 
 function addAppleToBasket() {
