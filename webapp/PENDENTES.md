@@ -91,6 +91,16 @@ Todo jogo novo, de inglês ou matemática, segue isso.
 Se mudar o texto de uma fala em `data.js`, regravar o mp3 de mesmo id e
 subir a versão (`?v=`) dos scripts nos dois `index.html`.
 
+**Vídeo de abertura do Leo (tabuada grátis):** a Dani editou um vídeo
+(`public/assets/games/tabuada/intro/leo-intro.mp4/.webm` + poster) que
+substitui a imagem e o balão do Leo na tela inicial, com a fala já dentro
+dele. Aparece só na 1ª vez (sem progresso) e só nos jogos listados em
+`HOME_VIDEO.modes` (`data.js`, hoje só o grátis). Sem som: mostra o poster
+com "▶ Assistir ao vídeo" e "Ler o texto" aberto. A transcrição em
+`HOME_VIDEO.text` precisa ser igual à fala do vídeo — conferir com a Dani.
+Original (1920×1080, 6,3 MB) reduzido para 960 px (~0,4 MB) e sem as barras
+pretas do primeiro segundo.
+
 **Pendências da tabuada:**
 - Preço da versão completa CONFIRMADO pela Dani: 10 créditos. A versão
   paga é o jogo COMPLETO de 1 a 10 (não só o complemento).

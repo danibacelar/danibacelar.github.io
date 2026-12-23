@@ -268,6 +268,18 @@ function leoIdsForMode(mode) {
   });
 }
 
+/* ---------- 2d. VÍDEO DE ABERTURA DO LEO -----------------------------------
+   Na tela inicial (1ª vez, sem progresso) o vídeo substitui a imagem e o
+   balão do Leo; a fala já está dentro do vídeo. "modes" diz em quais jogos
+   ele aparece. "text" é a transcrição mostrada em "Ler o texto" (deve ser
+   igual ao que o Leo fala no vídeo).
+--------------------------------------------------------------------------- */
+const HOME_VIDEO = {
+  modes: ["free"],
+  base: "/assets/games/tabuada/intro/leo-intro",
+  text: LEO_LINES["home-free"]
+};
+
 /* ---------- 3. GERAÇÃO DE FATOS DA TABUADA -------------------------------- */
 function canonicalKey(a, b) {
   const lo = Math.min(a, b), hi = Math.max(a, b);

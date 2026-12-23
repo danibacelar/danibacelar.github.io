@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/games/tabuada/style.css?v=3">
+<link rel="stylesheet" href="/assets/games/tabuada/style.css?v=4">
 </head>
 <body>
 <button id="mute" type="button" aria-pressed="false" aria-label="Desligar o som do Leo">🔊</button>
@@ -17,7 +17,17 @@
   <section id="screen-home" class="screen active">
     <h1 class="home-title">Tabuada do 3, 5 e 7</h1>
     <p class="home-subtitle">Explore o mapa com o Leo e vire mestre das tabuadas do 3, do 5 e do 7!</p>
-    <div class="leo-home">
+    <div class="leo-video" id="leo-video" hidden>
+      <div class="leo-video-frame">
+        <video id="leo-video-el" playsinline preload="none" poster="/assets/games/tabuada/intro/leo-intro-poster.jpg" aria-label="O Leo se apresenta">
+          <source src="/assets/games/tabuada/intro/leo-intro.mp4" type="video/mp4">
+          <source src="/assets/games/tabuada/intro/leo-intro.webm" type="video/webm">
+        </video>
+        <button type="button" class="leo-video-replay" id="leo-video-replay">▶ Assistir ao vídeo</button>
+      </div>
+      <details id="leo-video-details"><summary>Ler o texto</summary><p id="leo-video-text"></p></details>
+    </div>
+    <div class="leo-home" id="leo-home-static">
       <img class="leo-img" src="/assets/characters/leo/leo-greeting.webp" alt="Leo" draggable="false">
       <div class="leo-bubble" id="leo-home-text"></div>
     </div>
@@ -123,7 +133,7 @@
 <div id="modal-root"></div>
 
 <script>window.TABUADA_MODE = "free";</script>
-<script src="/assets/games/tabuada/data.js?v=13"></script>
-<script src="/assets/games/tabuada/game.js?v=13"></script>
+<script src="/assets/games/tabuada/data.js?v=15"></script>
+<script src="/assets/games/tabuada/game.js?v=15"></script>
 </body>
 </html>

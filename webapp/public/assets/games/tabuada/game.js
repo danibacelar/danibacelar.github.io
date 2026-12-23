@@ -26,6 +26,7 @@ let state = {
 function $(sel) { return document.querySelector(sel); }
 function $all(sel) { return Array.from(document.querySelectorAll(sel)); }
 function showScreen(id) {
+  if (id !== "screen-home") pauseHomeVideo();
   $all(".screen").forEach(s => s.classList.remove("active"));
   $("#" + id).classList.add("active");
 }
@@ -98,6 +99,7 @@ function paintMute() {
 }
 function setMuted(m) {
   A.muted = m;
+  if (m) pauseHomeVideo();
   try { localStorage.setItem(MUTE_KEY, m ? "1" : "0"); } catch (e) {}
   if (m) A.stop();
   paintMute();
@@ -167,9 +169,36 @@ function leoMapSay(pose, text, opts) {
 /* ---------------------------------------------------------------------- */
 /* HOME SCREEN                                                             */
 /* ---------------------------------------------------------------------- */
+/* Vídeo de abertura do Leo (substitui imagem + balão na 1ª vez). */
+let homeUsesVideo = false;
+function homeVideoEl() { return $("#leo-video-el"); }
+function pauseHomeVideo() {
+  const v = homeVideoEl();
+  if (v && !v.paused) { try { v.pause(); } catch (e) {} }
+}
+function paintHomeVideoReplay() {
+  const v = homeVideoEl();
+  $("#leo-video-replay").hidden = !(v.paused || v.ended);
+  $("#leo-video-replay").textContent = (v.currentTime > 0 && !A.muted) ? "↻ Assistir de novo" : "▶ Assistir ao vídeo";
+}
+function playHomeVideo() {
+  const v = homeVideoEl();
+  A.stop();
+  try { v.currentTime = 0; v.muted = false; const p = v.play(); if (p && p.catch) p.catch(paintHomeVideoReplay); } catch (e) {}
+}
+
 let homeLineId = null;
 function renderHome() {
   const hasProgress = totalStars() > 0;
+  homeUsesVideo = HOME_VIDEO.modes.includes(GAME_MODE) && !hasProgress;
+  $("#leo-video").hidden = !homeUsesVideo;
+  $("#leo-home-static").hidden = homeUsesVideo;
+  if (homeUsesVideo) {
+    homeVideoEl().preload = "auto"; // só baixa o vídeo quando ele vai aparecer
+    $("#leo-video-text").textContent = HOME_VIDEO.text;
+    $("#leo-video-details").open = A.muted;
+    paintHomeVideoReplay();
+  }
   $("#btn-start").textContent = hasProgress ? "Continuar Jornada" : "Começar Aventura";
   homeLineId = hasProgress ? "home-volta" : "home-" + GAME_MODE;
   $("#leo-home-text").textContent = LEO_LINES[homeLineId];
@@ -1388,8 +1417,18 @@ window.addEventListener("DOMContentLoaded", async () => {
     if (A.muted) setMuted(false);
     leoSpeak(["como-" + introPhase.id, "tip-" + introPhase.id]);
   });
+  const hv = homeVideoEl();
+  ["play", "pause", "ended"].forEach(ev => hv.addEventListener(ev, paintHomeVideoReplay));
+  $("#leo-video-replay").addEventListener("click", () => {
+    if (A.muted) setMuted(false);
+    playHomeVideo();
+  });
   await soundAsk();
-  if ($("#screen-home").classList.contains("active")) leoSpeak(homeLineId);
+  if ($("#screen-home").classList.contains("active")) {
+    $("#leo-video-details").open = A.muted;
+    if (homeUsesVideo) { if (!A.muted) playHomeVideo(); }
+    else leoSpeak(homeLineId);
+  }
 
   $("#btn-start").addEventListener("click", renderMap);
   $("#home-reset-link").addEventListener("click", openResetModal);

@@ -1267,3 +1267,23 @@ button {
   border: 2px solid #CFC6B2; border-radius: 999px; background: #fff; color: var(--ink); font-family: "Baloo 2", sans-serif; font-weight: 700;
 }
 #screen-intro { padding: 64px 12px 12px; overflow-y: auto; box-sizing: border-box; }
+
+/* Vídeo de abertura do Leo (tela inicial) */
+.leo-video { width: min(92vw, 520px); margin: 4px 0 16px; }
+.leo-video-frame {
+  position: relative; aspect-ratio: 960 / 496; border-radius: 20px; overflow: hidden;
+  border: 4px solid #FFFDF4; box-shadow: var(--shadow-deep); background: #000;
+}
+.leo-video-frame video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.leo-video-replay {
+  position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%);
+  background: rgba(34,56,58,0.92); color: #fff; border: 2px solid #fff; border-radius: 999px;
+  font-family: "Baloo 2", sans-serif; font-weight: 700; font-size: 15px; padding: 8px 18px; cursor: pointer;
+}
+.leo-video details {
+  margin-top: 8px; background: rgba(255,253,244,0.95); color: var(--ink);
+  border-radius: 14px; padding: 8px 14px; text-align: left;
+  font-family: "Quicksand", sans-serif; font-weight: 700; font-size: 14px;
+}
+.leo-video summary { cursor: pointer; font-weight: 800; }
+.leo-video details p { margin: 6px 0 2px; line-height: 1.4; }
