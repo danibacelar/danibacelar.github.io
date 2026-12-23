@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/games/tabuada/style.css?v=4">
+<link rel="stylesheet" href="/assets/games/tabuada/style.css?v=5">
 </head>
 <body>
 <button id="mute" type="button" aria-pressed="false" aria-label="Desligar o som do Leo">🔊</button>
@@ -98,6 +98,10 @@
         </div>
       </div>
       <div class="hud-question" id="hud-question">? × ? = ?</div>
+      <div class="leo-hintbox" id="leo-hintbox" hidden>
+        <img class="leo-img" src="/assets/characters/leo/leo-hint.webp" alt="Leo" draggable="false">
+        <div class="leo-bubble" id="leo-hintbox-text"></div>
+      </div>
     </div>
     <div class="progress-dots" id="progress-dots"></div>
     <div class="play-hint" id="play-hint" hidden></div>
@@ -133,7 +137,7 @@
 <div id="modal-root"></div>
 
 <script>window.TABUADA_MODE = "full";</script>
-<script src="/assets/games/tabuada/data.js?v=15"></script>
-<script src="/assets/games/tabuada/game.js?v=15"></script>
+<script src="/assets/games/tabuada/data.js?v=16"></script>
+<script src="/assets/games/tabuada/game.js?v=16"></script>
 </body>
 </html>

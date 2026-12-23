@@ -137,6 +137,15 @@ function leoImg(pose, cls) {
 }
 
 // Leo flutuante durante a rodada: troca de pose e fala um balãozinho curto.
+function showHintBox(text) {
+  $("#leo-hintbox-text").textContent = text;
+  $("#leo-hintbox").hidden = false;
+}
+function hideHintBox() {
+  const el = $("#leo-hintbox");
+  if (el) el.hidden = true;
+}
+
 let leoCoachTimer = null;
 function leoCoachSay(pose, text, ms) {
   const box = $("#leo-coach");
@@ -387,6 +396,7 @@ function setIconVisual(el, phase) {
 /* ---------------------------------------------------------------------- */
 function startRound(phase) {
   clearFlutterTimers();
+  hideHintBox();
   state.phase = phase;
   state.facts = factsForPhase(phase);
   const length = phase.table === "challenge" ? ROUND_LENGTH.challenge : ROUND_LENGTH.normal;
@@ -531,6 +541,7 @@ function nextQuestion() {
   clearFlutterTimers();
   state.hadMistakeThisQuestion = false;
   state.wrongInQuestion = 0;
+  hideHintBox();
   const fact = state.roundFacts[state.index];
   state.question = buildQuestion(fact, state.phase);
   $("#hud-question").textContent = `${state.question.a} × ${state.question.b} = ?`;
@@ -1166,9 +1177,11 @@ function showRetry() {
     const q = state.question;
     const big = Math.max(q.a, q.b), times = Math.min(q.a, q.b);
     leoSpeak(times === 1 ? "dica-um" : "dica-soma");
-    leoCoachSay("hint", times === 1
+    // Balão de dica bem visível, logo abaixo da conta; fica até a criança acertar.
+    showHintBox(times === 1
       ? "Lembra? Qualquer número vezes 1 fica do mesmo jeito!"
-      : `Pensa assim: ${Array(times).fill(big).join(" + ")} = ?`, 3200);
+      : `${Array(times).fill(big).join(" + ")} = ?`);
+    leoCoachSay("hint", "Olha a dica lá em cima!", 2200);
   } else {
     const r = Math.floor(Math.random() * LEO_RETRY.length);
     leoCoachSay("oops", LEO_RETRY[r], 1600);
