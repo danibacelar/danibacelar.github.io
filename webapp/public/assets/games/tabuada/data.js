@@ -210,7 +210,7 @@ const LEO_TABLE_TIPS = {
   7: "A do 7 é das mais difíceis, então vai devagar!",
   8: "A do 8 é o dobro da do 4. Se você sabe a do 4, já está no meio do caminho!",
   9: "Você já sabe boa parte da do 9! Se lembrar das outras tabuadas, é só trocar a ordem: 3 × 9 é 27, e 9 × 3 também é 27!",
-  10: "Mais fácil do mundo: é só colocar um zero no final!",
+  10: "Essa é a mais fácil do mundo!!! é só colocar um zero no final!",
   challenge: "Desafio final! Aqui vale a tabuada toda, de todas as áreas. Eu confio em você!"
 };
 const LEO_PRAISE = ["Isso aí!", "Mandou bem!", "É isso mesmo!", "Boa! Você é craque!", "Perfeito!", "Arrasou!"];

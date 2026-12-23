@@ -79,7 +79,7 @@ Dicas: gere cada linha como um arquivo separado, exporte em **mp3**, deixe pouco
 | `tip-7.mp3` (tabuada do 7) | A do 7 é das mais difíceis, então vai devagar! | ✅ | ✅ |
 | `tip-8.mp3` (tabuada do 8) | A do 8 é o dobro da do 4. Se você sabe a do 4, já está no meio do caminho! | — | ✅ |
 | `tip-9.mp3` (tabuada do 9) | Você já sabe boa parte da do 9! Se lembrar das outras tabuadas, é só trocar a ordem: 3 × 9 é 27, e 9 × 3 também é 27! | — | ✅ |
-| `tip-10.mp3` (tabuada do 10) | Mais fácil do mundo: é só colocar um zero no final! | — | ✅ |
+| `tip-10.mp3` (tabuada do 10) | Essa é a mais fácil do mundo!!! é só colocar um zero no final! | — | ✅ |
 | `tip-11.mp3` (Challenge) | Desafio final! Aqui vale a tabuada toda, de todas as áreas. Eu confio em você! | — | ✅ |
 
 ## 4. Quando a criança acerta
@@ -170,7 +170,7 @@ tip-8 | A do 8 é o dobro da do 4. Se você sabe a do 4, já está no meio do ca
 como-9 | Clique no cacto certo!
 tip-9 | Você já sabe boa parte da do 9! Se lembrar das outras tabuadas, é só trocar a ordem: 3 × 9 é 27, e 9 × 3 também é 27!
 como-10 | Arraste o resultado certo para dentro do vulcão!
-tip-10 | Mais fácil do mundo: é só colocar um zero no final!
+tip-10 | Essa é a mais fácil do mundo!!! é só colocar um zero no final!
 como-11 | Clique no cristal certo!
 tip-11 | Desafio final! Aqui vale a tabuada toda, de todas as áreas. Eu confio em você!
 ```
