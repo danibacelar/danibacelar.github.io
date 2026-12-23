@@ -78,7 +78,7 @@ Dicas: gere cada linha como um arquivo separado, exporte em **mp3**, deixe pouco
 | `tip-6.mp3` (tabuada do 6) | Dica: 6 × 5 é metade de 6 × 10. Começa por esse e vai ajustando! | — | ✅ |
 | `tip-7.mp3` (tabuada do 7) | A do 7 é das mais difíceis, então vai devagar! | ✅ | ✅ |
 | `tip-8.mp3` (tabuada do 8) | A do 8 é o dobro da do 4. Se você sabe a do 4, já está no meio do caminho! | — | ✅ |
-| `tip-9.mp3` (tabuada do 9) | A do 9 é quase a do 10! Vai com calma e conta nos dedos se precisar. | — | ✅ |
+| `tip-9.mp3` (tabuada do 9) | Você já sabe boa parte da do 9! Se lembrar das outras tabuadas, é só trocar a ordem: 5 × 9 é 45, e 9 × 5 também é 45! | — | ✅ |
 | `tip-10.mp3` (tabuada do 10) | Mais fácil do mundo: é só colocar um zero no final! | — | ✅ |
 | `tip-11.mp3` (Challenge) | Desafio final! Aqui vale a tabuada toda, de todas as áreas. Eu confio em você! | — | ✅ |
 
@@ -168,7 +168,7 @@ tip-7 | A do 7 é das mais difíceis, então vai devagar!
 como-8 | Toque na bandeira certa!
 tip-8 | A do 8 é o dobro da do 4. Se você sabe a do 4, já está no meio do caminho!
 como-9 | Toque no cacto certo!
-tip-9 | A do 9 é quase a do 10! Vai com calma e conta nos dedos se precisar.
+tip-9 | Você já sabe boa parte da do 9! Se lembrar das outras tabuadas, é só trocar a ordem: 5 × 9 é 45, e 9 × 5 também é 45!
 como-10 | Arraste o resultado certo para dentro do vulcão!
 tip-10 | Mais fácil do mundo: é só colocar um zero no final!
 como-11 | Toque no cristal certo!
