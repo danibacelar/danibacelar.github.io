@@ -209,7 +209,7 @@ const LEO_TABLE_TIPS = {
   6: "Dica: 6 × 5 é metade de 6 × 10. Começa por esse e vai ajustando!",
   7: "A do 7 é das mais difíceis, então vai devagar!",
   8: "A do 8 é o dobro da do 4. Se você sabe a do 4, já está no meio do caminho!",
-  9: "Você já sabe boa parte da do 9! Se lembrar das outras tabuadas, é só trocar a ordem: 5 × 9 é 45, e 9 × 5 também é 45!",
+  9: "Você já sabe boa parte da do 9! Se lembrar das outras tabuadas, é só trocar a ordem: 3 × 9 é 27, e 9 × 3 também é 27!",
   10: "Mais fácil do mundo: é só colocar um zero no final!",
   challenge: "Desafio final! Aqui vale a tabuada toda, de todas as áreas. Eu confio em você!"
 };
