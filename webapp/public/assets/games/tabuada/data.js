@@ -137,6 +137,15 @@ const PHASES = [
       { left: 20, top: 40 }, { left: 82, top: 38 },
       { left: 24, top: 78 }, { left: 80, top: 82 }
     ],
+    // vários desenhos de posições, sorteados a cada pergunta (a criança não
+    // consegue decorar o lugar da resposta); todos deixam livre o ponto de
+    // partida da foca (56, 60)
+    targetLayouts: [
+      [{ left: 22, top: 24 }, { left: 82, top: 30 }, { left: 18, top: 66 }, { left: 80, top: 84 }],
+      [{ left: 30, top: 34 }, { left: 78, top: 22 }, { left: 14, top: 58 }, { left: 62, top: 88 }],
+      [{ left: 14, top: 36 }, { left: 70, top: 30 }, { left: 86, top: 62 }, { left: 40, top: 88 }],
+      [{ left: 40, top: 24 }, { left: 86, top: 46 }, { left: 20, top: 76 }, { left: 74, top: 88 }]
+    ],
     palette: ["#90E0EF", "#ADE8F4", "#CAF0F8", "#48CAE4"],
     bg: ["#90E0EF", "#CAF0F8"],
     mechanicLabel: "Arraste a foca até o pinguim com o número certo!"
@@ -390,8 +399,9 @@ function buildOptions(a, b, correct, maxValue, step) {
     addIfValid(correct + st * (Math.floor(Math.random() * 21) - 10));
     guard++;
   }
-  const arr = Array.from(candidates).filter(v => v !== correct);
-  shuffle(arr);
+  // (shuffle devolve uma cópia — antes o resultado era jogado fora e os
+  // erros saíam sempre os mesmos para a mesma conta)
+  const arr = shuffle(Array.from(candidates).filter(v => v !== correct));
   const distractors = arr.slice(0, 3);
   const options = shuffle([correct, ...distractors]);
   return options;

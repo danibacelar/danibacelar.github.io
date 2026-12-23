@@ -690,6 +690,36 @@ const FLOWER_EMOJIS = ["🌸", "🌺", "🌷", "🌼"];
 
 function clamp(v, min, max) { return Math.min(Math.max(v, min), max); }
 
+// Sorteio de posições das respostas nas fases com "targetLayouts": a
+// resposta certa roda por TODOS os lugares (nunca no mesmo duas vezes
+// seguidas) e o desenho das posições muda a cada pergunta.
+let dragSlotBag = [], dragLastSlot = -1, dragLastLayout = -1;
+function nextCorrectSlot(n) {
+  if (!dragSlotBag.length) {
+    dragSlotBag = shuffle(Array.from({ length: n }, (_, k) => k));
+    if (dragSlotBag[0] === dragLastSlot && n > 1) dragSlotBag.push(dragSlotBag.shift());
+  }
+  dragLastSlot = dragSlotBag.shift();
+  return dragLastSlot;
+}
+function pickDragSpots(phase, question) {
+  const layouts = phase.targetLayouts;
+  let li;
+  do { li = Math.floor(Math.random() * layouts.length); } while (layouts.length > 1 && li === dragLastLayout);
+  dragLastLayout = li;
+  const layout = layouts[li];
+  const n = question.options.length;
+  const slots = shuffle(Array.from({ length: n }, (_, k) => k));
+  const cs = nextCorrectSlot(n);
+  const ci = question.options.indexOf(question.correct);
+  const rest = slots.filter(k => k !== cs);
+  const spotFor = [];
+  let r = 0;
+  for (let i = 0; i < n; i++) spotFor[i] = layout[i === ci ? cs : rest[r++]];
+  const j = () => (Math.random() - 0.5) * 4; // pequena variação (±2%)
+  return spotFor.map(sp => ({ left: sp.left + j(), top: sp.top + j() }));
+}
+
 function spawnDragRound(question, phase, field, rect) {
   const w = Math.max(rect.width, 300);
   const h = Math.max(rect.height, 320);
@@ -715,7 +745,7 @@ function spawnDragRound(question, phase, field, rect) {
   let rowTopPxMap = null;
   if (phase.targetScatter) {
     // Alvos espalhados pelo cenário (fase 7): tamanho limitado pela largura e altura.
-    targetPx = Math.max(64, Math.min(targetPx, Math.floor(w * 0.3), Math.floor(h * 0.22)));
+    targetPx = Math.max(64, Math.min(targetPx, Math.floor(w * 0.27), Math.floor(h * 0.2)));
   } else if (rowTops.length === 1) {
     // Fileira única (ex.: pinguins da fase 7): encolhe o alvo para os
     // vizinhos não se encostarem na largura do campo (celular em pé).
@@ -746,9 +776,10 @@ function spawnDragRound(question, phase, field, rect) {
     }
   }
   const targets = [];
+  const spotsForOptions = phase.targetLayouts ? pickDragSpots(phase, question) : null;
 
   question.options.forEach((value, i) => {
-    const spot = grid[i % grid.length];
+    const spot = spotsForOptions ? spotsForOptions[i] : grid[i % grid.length];
     const target = document.createElement("div");
     target.dataset.value = value;
     target.style.width = targetPx + "px";
