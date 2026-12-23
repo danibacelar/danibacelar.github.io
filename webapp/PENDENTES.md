@@ -115,7 +115,16 @@ flores do 3). Originais em `webapp/arte-original/tabuada-fase5/` (fora do
 `public`, não vão pro ar). Prompts usados: estilo "neutro" (nem
 feminino/masculino, nem infantil/adulto), fundo magenta para recorte.
 
-**Cenários das outras fases (a fazer):** os fundos antigos (`fase1_cenario`,
+**Tabuada do 7 — arte nova (FEITO):** "Geleira Brilhante" agora tem cenário
+vertical + horizontal (`fase7_cenario_celular.jpg` / `fase7_cenario_pc.jpg`),
+10 pinguins com plaquinha numerada 7–70 (`fase7_penguin_<n>.png`, são as
+respostas) e uma foca que desce a encosta (`fase7_foca.png`, é o que a
+criança arrasta). Layout: foca no alto, pinguins em fileira embaixo,
+trocam de lugar a cada 5 s. Originais em `arte-original/tabuada-fase7/`.
+**Regerar o áudio `como-7`** (texto mudou: "Arraste a foca até o pinguim com
+o número certo! Se demorar, os pinguins trocam de lugar.").
+
+**Cenários das fases 1, 2 e 3 (a fazer):** os fundos antigos (`fase1_cenario`,
 `fase2_tabuada`, `fase3_cenario`) são só 16:9 e, no celular em pé, mostram
 só os ~25% do meio da imagem. Refazer cada um em versão vertical + horizontal,
 como a fase 5 (já existe o suporte `bgImagePortrait`).

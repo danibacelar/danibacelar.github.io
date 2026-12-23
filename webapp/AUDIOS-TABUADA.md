@@ -60,7 +60,7 @@ Dicas: gere cada linha como um arquivo separado, exporte em **mp3**, deixe pouco
 | `como-4.mp3` (tabuada do 4) | Arraste o monstro até o cogumelo certo! | — | ✅ |
 | `como-5.mp3` (tabuada do 5) | Clique na maçã certa e veja ela cair na cesta! | ✅ | ✅ |
 | `como-6.mp3` (tabuada do 6) | Clique no floco certo e ajude a construir o boneco de neve! | — | ✅ |
-| `como-7.mp3` (tabuada do 7) | Arraste o esquiador até o número certo! Se demorar, os números trocam de lugar. | ✅ | ✅ |
+| `como-7.mp3` (tabuada do 7) | Arraste a foca até o pinguim com o número certo! Se demorar, os pinguins trocam de lugar. | ✅ | ✅ |
 | `como-8.mp3` (tabuada do 8) | Clique na bandeira certa! | — | ✅ |
 | `como-9.mp3` (tabuada do 9) | Clique no cacto certo! | — | ✅ |
 | `como-10.mp3` (tabuada do 10) | Arraste o resultado certo para dentro do vulcão! | — | ✅ |
@@ -163,7 +163,7 @@ como-5 | Clique na maçã certa e veja ela cair na cesta!
 tip-5 | Olha o segredo do 5: o resultado sempre termina em 0 ou em 5!
 como-6 | Clique no floco certo e ajude a construir o boneco de neve!
 tip-6 | Dica: 6 × 5 é metade de 6 × 10. Começa por esse e vai ajustando!
-como-7 | Arraste o esquiador até o número certo! Se demorar, os números trocam de lugar.
+como-7 | Arraste a foca até o pinguim com o número certo! Se demorar, os pinguins trocam de lugar.
 tip-7 | A do 7 é das mais difíceis, então vai devagar!
 como-8 | Clique na bandeira certa!
 tip-8 | A do 8 é o dobro da do 4. Se você sabe a do 4, já está no meio do caminho!

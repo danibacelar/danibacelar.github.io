@@ -394,6 +394,21 @@ button {
   100% { left: 6px;               transform: scale(0);   opacity: 0; }
 }
 
+/* Prévia descendo (de cima para baixo) — fase 7: a foca desce a encosta. */
+.intro-demo-item.intro-demo-down {
+  bottom: auto;
+  top: 4px;
+  left: calc(50% - 32px);
+  animation-name: introSlideDown;
+}
+@keyframes introSlideDown {
+  0%   { transform: translateY(0) scale(1);      opacity: 1; }
+  62%  { transform: translateY(46px) scale(1);   opacity: 1; }
+  76%  { transform: translateY(50px) scale(1.4); opacity: 1; }
+  84%  { transform: translateY(50px) scale(0);   opacity: 0; }
+  100% { transform: translateY(0) scale(0);      opacity: 0; }
+}
+
 .intro-mechanic {
   margin-top: 14px;
   font-size: 17px;

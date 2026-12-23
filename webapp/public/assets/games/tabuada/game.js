@@ -379,6 +379,9 @@ function renderIntroDemo(phase) {
   if (phase.introDemoHorizontal) {
     item.classList.add("intro-demo-horizontal");
   }
+  if (phase.introDemoDown) {
+    item.classList.add("intro-demo-down");
+  }
   if (phase.moverImage) {
     item.classList.add("intro-demo-item-bare");
   } else {
@@ -710,6 +713,14 @@ function spawnDragRound(question, phase, field, rect) {
   const MIN_GAP = 2 * DROP_HIT_MARGIN + SAFETY_BUFFER;
   const rowTops = Array.from(new Set(grid.map(g => g.top))).sort((a, b) => a - b);
   let rowTopPxMap = null;
+  if (rowTops.length === 1) {
+    // Fileira única (ex.: pinguins da fase 7): encolhe o alvo para os
+    // vizinhos não se encostarem na largura do campo (celular em pé).
+    // (o desenho é mais estreito que a caixa quadrada, então as caixas podem
+    // se sobrepor um pouco; o arraste escolhe sempre o alvo de centro mais perto)
+    const fit = Math.floor(((w - 2 * MARGIN) / grid.length) * 1.12);
+    targetPx = Math.max(48, Math.min(targetPx, fit));
+  }
   if (rowTops.length >= 2) {
     const nRows = rowTops.length;
     const maxSafeTargetPx = (h - 2 * MARGIN - (nRows - 1) * MIN_GAP) / nRows;

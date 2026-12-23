@@ -123,18 +123,22 @@ const PHASES = [
     name: "Geleira Brilhante",
     subtitle: "Tabuada do 7",
     mapPos: { left: 58.5, top: 37.8 },
-    motion: "bob", shape: "skier", icon: "⛷️",
-    interaction: "drag", moverBare: true, moverFlip: true, targetIcon: "🧊",
-    moverHome: { left: 14, top: 50 },
-    introDemoHorizontal: true,
+    motion: "bob", shape: "skier", icon: "🦭",
+    interaction: "drag", moverBare: true, moverImage: "fase7_foca.png",
+    // a foca desce a encosta (de cima para baixo) até o pinguim da resposta
+    moverHome: { left: 50, top: 30 },
+    introDemoDown: true,
+    bgImage: "fase7_cenario_pc.jpg", bgImagePortrait: "fase7_cenario_celular.jpg",
+    optionVisual: "penguin",
+    optionImagePrefix: "fase7_penguin_", optionImageMin: 7, optionImageMax: 70, optionImageStep: 7,
     targetGrid: [
-      { left: 80, top: 16 }, { left: 80, top: 40 },
-      { left: 80, top: 64 }, { left: 80, top: 88 }
+      { left: 14, top: 74 }, { left: 38, top: 74 },
+      { left: 62, top: 74 }, { left: 86, top: 74 }
     ],
     retargetDelay: 5000, retargetWithinGrid: true,
     palette: ["#90E0EF", "#ADE8F4", "#CAF0F8", "#48CAE4"],
     bg: ["#90E0EF", "#CAF0F8"],
-    mechanicLabel: "Arraste o esquiador até o número certo! Se demorar, os números trocam de lugar."
+    mechanicLabel: "Arraste a foca até o pinguim com o número certo! Se demorar, os pinguins trocam de lugar."
   },
   {
     id: 8, table: 8,
