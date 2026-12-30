@@ -50,6 +50,9 @@
   display:flex; align-items:center; justify-content:space-between;
   padding-top: 10px; border-top: 1px solid var(--line);
 }
+@media (max-width: 520px){
+  .game-detail-cover{ width:100% !important; }
+}
 .access-pill{ font-size:0.78rem; font-weight:600; }
 .access-pill.included{ color: var(--teal-dark); }
 .access-pill.purchase{ color: var(--amber-dark); }
@@ -300,9 +303,6 @@ tbody tr:hover{ background: rgba(31,111,107,0.04); }
   font-family: var(--font-body); font-weight:700; font-size:0.78rem; color: var(--ink-soft);
 }
 .lang-toggle button.active{ background: var(--teal); color:#fff; }
-@media (max-width: 480px){
-  .lang-toggle{ display:none; }
-}
 
 /* ---- mascot ---- */
 .mascot{

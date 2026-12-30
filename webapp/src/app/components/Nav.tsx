@@ -131,9 +131,22 @@ export default function Nav({
               </a>
             </li>
           ))}
+          <li className="nav-mobile-only nav-mobile-account">
+            <div className="lang-toggle">
+              <button className="active">PT</button>
+              <button>EN</button>
+            </div>
+            {session ? (
+              <button className="link-inline" type="button" onClick={handleLogout}>
+                Sair
+              </button>
+            ) : (
+              <a href="/login">Entrar</a>
+            )}
+          </li>
         </ul>
         <div className="nav-cta">
-          <div className="lang-toggle">
+          <div className="lang-toggle nav-desktop-only">
             <button className="active">PT</button>
             <button>EN</button>
           </div>
@@ -142,13 +155,13 @@ export default function Nav({
               <a href="/pais" className="btn btn-ghost">
                 Meus jogos
               </a>
-              <button className="btn btn-primary" type="button" onClick={handleLogout}>
+              <button className="btn btn-primary nav-desktop-only" type="button" onClick={handleLogout}>
                 Sair
               </button>
             </>
           ) : (
             <>
-              <a href="/login" className="btn btn-ghost">
+              <a href="/login" className="btn btn-ghost nav-desktop-only">
                 Entrar
               </a>
               <a href="/login?modo=criar" className="btn btn-primary">

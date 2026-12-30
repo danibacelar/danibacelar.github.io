@@ -129,11 +129,10 @@ export default function JogoDetalhePage() {
   return (
     <>
       <Nav active="/jogos" />
-      <VoltarInicio />
 
       <section className="section">
         <div className="wrap" style={{ maxWidth: 760 }}>
-          <p style={{ marginBottom: 24 }}>
+          <p style={{ marginBottom: 24, marginTop: 20 }}>
             <a href="/jogos" className="link-inline">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                 <path d="M19 12H5M11 18l-6-6 6-6" />
@@ -164,7 +163,7 @@ export default function JogoDetalhePage() {
             }}
           >
             <div
-              className="game-card-media"
+              className="game-card-media game-detail-cover"
               style={{ borderRadius: "var(--radius)", width: 300, aspectRatio: "4/3", flexShrink: 0 }}
             >
               {game.thumbnail ? (
