@@ -385,7 +385,11 @@ tbody tr:hover{ background: rgba(31,111,107,0.04); }
 /* ---- parents steps ---- */
 .steps{ counter-reset: step; display:grid; grid-template-columns: repeat(3,1fr); gap:24px; }
 @media (max-width: 880px){ .steps{ grid-template-columns: 1fr; } }
-.step{ border:1px solid var(--line); border-radius: var(--radius); padding:24px; background: var(--bg-raised); }
+.steps > .reveal{ display:flex; }
+.step{
+  display:flex; flex-direction:column; flex:1; width:100%; box-sizing:border-box;
+  border:1px solid var(--line); border-radius: var(--radius); padding:24px; background: var(--bg-raised);
+}
 .step-num{
   width:32px; height:32px; border-radius:50%; background: var(--teal); color:#fff;
   display:flex; align-items:center; justify-content:center; font-family: var(--font-display); margin-bottom:14px;
