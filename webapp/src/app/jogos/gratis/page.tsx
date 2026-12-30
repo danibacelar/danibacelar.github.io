@@ -68,11 +68,9 @@ export default function JogosGratisPage() {
           </div>
 
           <div className="game-grid" style={{ marginTop: 28 }}>
-            {session === undefined
-              ? null
-              : filtrados.map((game) => (
-                  <GameCard game={game} session={session} onChange={refresh} key={game.slug} />
-                ))}
+            {filtrados.map((game) => (
+              <GameCard game={game} session={session ?? null} onChange={refresh} key={game.slug} />
+            ))}
           </div>
 
           {session !== undefined && filtrados.length === 0 && (

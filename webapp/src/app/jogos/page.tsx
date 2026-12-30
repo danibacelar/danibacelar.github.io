@@ -56,11 +56,9 @@ export default function TodosOsJogosPage() {
           </div>
 
           <div className="game-grid" style={{ marginTop: 24 }}>
-            {session === undefined
-              ? null
-              : jogosFiltrados.map((game) => (
-                  <GameCard game={game} session={session} onChange={refresh} key={game.slug} />
-                ))}
+            {jogosFiltrados.map((game) => (
+              <GameCard game={game} session={session ?? null} onChange={refresh} key={game.slug} />
+            ))}
           </div>
           {session !== undefined && jogosFiltrados.length === 0 && (
             <p style={{ marginTop: 24 }}>Nenhum jogo encontrado com esses filtros.</p>

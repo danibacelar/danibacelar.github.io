@@ -12,11 +12,18 @@ export default function Reveal({
   delay?: number;
 }) {
   const ref = useRef<HTMLDivElement>(null);
+  const [jsAtivo, setJsAtivo] = useState(false);
   const [visivel, setVisivel] = useState(false);
 
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
+    if (typeof IntersectionObserver === "undefined") {
+      // Navegador sem suporte: mostra direto, sem animação.
+      setVisivel(true);
+      return;
+    }
+    setJsAtivo(true);
     const observer = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {
@@ -33,7 +40,7 @@ export default function Reveal({
   return (
     <div
       ref={ref}
-      className={`reveal${visivel ? " in-view" : ""}${className ? ` ${className}` : ""}`}
+      className={`reveal${jsAtivo ? " reveal-js" : ""}${visivel ? " in-view" : ""}${className ? ` ${className}` : ""}`}
       style={delay ? { transitionDelay: `${delay}ms` } : undefined}
     >
       {children}

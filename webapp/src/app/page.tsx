@@ -190,11 +190,9 @@ export default function HomePage() {
             </div>
           </Reveal>
           <div className="game-grid">
-            {session === undefined
-              ? null
-              : destaques.map((game) => (
-                  <GameCard game={game} session={session} onChange={refresh} key={game.slug} />
-                ))}
+            {destaques.map((game) => (
+              <GameCard game={game} session={session ?? null} onChange={refresh} key={game.slug} />
+            ))}
           </div>
           <p style={{ marginTop: 28 }}>
             <a className="link-inline" href="/jogos">

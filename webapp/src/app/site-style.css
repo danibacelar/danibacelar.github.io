@@ -385,14 +385,18 @@ hr.rule{ border: none; border-top: 1px solid var(--line); margin: 0; }
 /* =========================================================
    REVEAL AO ROLAR A PÁGINA (home)
    ========================================================= */
-.reveal{
+/* Visível por padrão: se o JavaScript não rodar (navegador muito
+   antigo, falha de rede, etc.) o conteúdo continua aparecendo normalmente,
+   só sem a animação. A classe "reveal-js" só é adicionada pelo próprio
+   componente quando o JS realmente rodou — é ela que ativa o efeito. */
+.reveal.reveal-js{
   opacity: 0;
   transform: translateY(24px);
   transition: opacity 0.6s ease, transform 0.6s ease;
 }
-.reveal.in-view{ opacity: 1; transform: none; }
+.reveal.reveal-js.in-view{ opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce){
-  .reveal{ opacity: 1; transform: none; transition: none; }
+  .reveal.reveal-js{ opacity: 1; transform: none; transition: none; }
 }
 
 /* =========================================================
